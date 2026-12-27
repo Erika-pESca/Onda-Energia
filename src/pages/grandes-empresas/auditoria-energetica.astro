@@ -1,0 +1,210 @@
+---
+/**
+ * Grandes empresas · Auditoría energética  →  /grandes-empresas/auditoria-energetica/
+ *
+ * Página generada a partir del diseño original. Los atributos {...b(...)} y {...bt(...)}
+ * enlazan el HTML con el estado de la lógica de la página (src/scripts/logica/paginas/grandes-empresas-auditoria-energetica.js).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BotonContacto from '@components/comun/BotonContacto.astro';
+import Cabecera from '@components/comun/Cabecera.astro';
+import Cookies from '@components/comun/Cookies.astro';
+import DefinicionesHero from '@components/decoracion/DefinicionesHero.astro';
+import FormularioFactura from '@components/formularios/FormularioFactura.astro';
+import IconoOndaBlanca from '@components/iconos/IconoOndaBlanca.astro';
+import IsotipoOnda from '@components/iconos/IsotipoOnda.astro';
+import OlasHero from '@components/decoracion/OlasHero.astro';
+import PieDePagina from '@components/comun/PieDePagina.astro';
+import SeparadorOnda from '@components/decoracion/SeparadorOnda.astro';
+import Logica from '@scripts/logica/paginas/grandes-empresas-auditoria-energetica.js';
+import { valoresIniciales, crearEnlazador } from '@scripts/motor/plantilla.js';
+import '@styles/temas/grandes-empresas-servicios.css';
+import contadorElectricoAntiguo from '@imagenes/instalaciones/contador-electrico-antiguo.jpg';
+import costaDeVigoYBarcelonaAlAtardecer from '@imagenes/paisajes/costa-de-vigo-y-barcelona-al-atardecer.jpg';
+import electricistaRevisandoCuadroElectrico from '@imagenes/instalaciones/electricista-revisando-cuadro-electrico.jpg';
+import ingenieroConTabletEnPlantaIndustrial from '@imagenes/industria/ingeniero-con-tablet-en-planta-industrial.jpg';
+import mujerAnalizandoInformesDeConsumo from '@imagenes/equipo/mujer-analizando-informes-de-consumo.jpg';
+import profesionalRevisandoPlanosEnOficina from '@imagenes/equipo/profesional-revisando-planos-en-oficina.jpg';
+import tecnicaRevisandoCuadrosEnNave from '@imagenes/industria/tecnica-revisando-cuadros-en-nave.jpg';
+import tecnicaRevisandoMaquinariaEnNave from '@imagenes/industria/tecnica-revisando-maquinaria-en-nave.jpg';
+
+const v = valoresIniciales(Logica);
+const { b, bt, txt } = crearEnlazador(v);
+---
+<BaseLayout pagina="grandes-empresas-auditoria-energetica">
+  <BotonContacto />
+
+  <FormularioFactura v={v} />
+
+  <Cookies v={v} />
+
+  {/* ── Que tu auditoría obligatoria no se quede en un informe en un cajón ── */}
+  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
+<div class="ph" aria-hidden="true" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url(${tecnicaRevisandoCuadrosEnNave.src}) center / cover no-repeat;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,50,58,.90) 0%,rgba(30,78,88,.78) 44%,rgba(38,112,125,.32) 100%)"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>&quot;);opacity:.07;mix-blend-mode:overlay"></div>
+<DefinicionesHero estilo="position:absolute" />
+<div style="position:absolute;inset:0;clip-path:url(#wclip);-webkit-clip-path:url(#wclip)">
+      <div class="ph" role="img" aria-label="Mujer revisando un informe" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url(${tecnicaRevisandoCuadrosEnNave.src}) center / cover no-repeat`}></div>
+    </div>
+<OlasHero estilo="position:absolute;inset:0;width:1440px;height:760px;filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
+<Cabecera pagina="grandes-empresas-auditoria-energetica" />
+<div style="position:absolute;left:72px;top:190px;width:620px;color:#fff">
+<nav aria-label="Ruta" style="font-size:13.5px;margin-bottom:24px"><a href="/" style="color:#D7EEF2">Inicio</a><span aria-hidden="true" style="margin:0 8px;opacity:.6">›</span><a href="/grandes-empresas/" style="color:#D7EEF2">Grandes empresas</a></nav>
+<p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
+        <IsotipoOnda estilo="width:23px;height:21px;flex:none" />Auditoría energética para grandes empresas</p>
+<h1 class="dsp" style="margin:22px 0 0;font-size:50px;line-height:1.04;letter-spacing:-0.03em;color:#fff">Que tu auditoría obligatoria no se quede en un informe en un cajón</h1>
+<p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">Si tu empresa está obligada a auditarse cada 4 años, hagámoslo bien: cumplir con la norma y, de paso, encontrar dónde se va tu energía y cuánto puedes ahorrar.</p>
+<div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+        <button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">Solicita tu auditoría</button>
+        <a href="tel:+34900000000" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+            <path class="ln" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" style="stroke-width:1.7"></path>
+          </svg>Habla con un gestor</a>
+      </div></div>
+</section>
+
+  {/* ── ¿Tu empresa tiene que hacer la auditoría? Compruébalo en 30 segundos ── */}
+  <section style="position:relative;margin:24px 24px 0;padding:110px 72px;border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#1E4E58 45%,#16323A 100%);color:#fff;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:560px;height:370px;opacity:1.0;" /></div>
+    <div style="display:grid;grid-template-columns:1fr 480px;gap:64px">
+<div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:720px">¿Tu empresa tiene que hacer la auditoría? Compruébalo en 30 segundos</h2><div style="margin-top:28px">
+          <div style="padding:22px 0;border-top:1px solid rgba(255,255,255,.18)">
+            <p style="margin:0 0 14px;font-size:17px;font-weight:600">1. ¿Tu empresa tiene 250 empleados o más?</p>
+            <div style="display:flex;gap:10px">
+              <button type="button" class="tb" data-ev-click="q0_0" {...b('aria-pressed', `{{qp0_0}}`)} {...b('style', `{{qs0_0}}`)}>Sí</button>
+              <button type="button" class="tb" data-ev-click="q0_1" {...b('aria-pressed', `{{qp0_1}}`)} {...b('style', `{{qs0_1}}`)}>No</button>
+            </div>
+          </div>
+          <div style="padding:22px 0;border-top:1px solid rgba(255,255,255,.18)">
+            <p style="margin:0 0 14px;font-size:17px;font-weight:600">2. ¿Facturación de más de 50 millones de euros y balance de más de 43 millones?</p>
+            <div style="display:flex;gap:10px">
+              <button type="button" class="tb" data-ev-click="q1_0" {...b('aria-pressed', `{{qp1_0}}`)} {...b('style', `{{qs1_0}}`)}>Sí</button>
+              <button type="button" class="tb" data-ev-click="q1_1" {...b('aria-pressed', `{{qp1_1}}`)} {...b('style', `{{qs1_1}}`)}>No</button>
+            </div>
+          </div>
+          <div style="padding:22px 0;border-top:1px solid rgba(255,255,255,.18)">
+            <p style="margin:0 0 14px;font-size:17px;font-weight:600">3. ¿Consumes más de 10 TJ al año (unos 2,78 GWh)?</p>
+            <div style="display:flex;gap:10px">
+              <button type="button" class="tb" data-ev-click="q2_0" {...b('aria-pressed', `{{qp2_0}}`)} {...b('style', `{{qs2_0}}`)}>Sí</button>
+              <button type="button" class="tb" data-ev-click="q2_1" {...b('aria-pressed', `{{qp2_1}}`)} {...b('style', `{{qs2_1}}`)}>No</button>
+              <button type="button" class="tb" data-ev-click="q2_2" {...b('aria-pressed', `{{qp2_2}}`)} {...b('style', `{{qs2_2}}`)}>No lo sé</button>
+            </div>
+          </div>
+        </div></div>
+<div style="align-self:center;padding:36px;border-radius:26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)">
+<span {...b('style', `display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:20px;background:{{resBg}}`)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:30px;height:30px">
+            <circle cx="11" cy="11" r="5" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
+            <path d="M11 18a7 7 0 100-14 7 7 0 000 14z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+            <path d="M16.2 16.2l4.3 4.3" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+            <path d="M8 9.2a3.6 3.6 0 013.2-2" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+          </svg>
+        </span>
+<p class="dsp" style="margin:22px 0 0;font-size:32px;line-height:1.1" {...bt(`{{resT}}`)}>{txt(`{{resT}}`)}</p>
+<div style="margin-top:26px"><button type="button" data-ev-click="fmOpenE" class="b bw" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#fff;color:#16323A;border:1.5px solid #fff;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">¿Estoy obligado? Te lo decimos gratis</button></div>
+<p style="margin:18px 0 0;font-size:13.5px;color:#BFDCE2">Orientativo. No es asesoramiento legal.</p></div>
+    </div>
+  </section>
+
+  <section style="padding:120px 72px 100px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div class="lift" style="padding:36px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
+        <p style="margin:0;font:800 14px Sora,sans-serif;color:#26707D">HOY · RD 56/2016</p>
+        <p style="margin:14px 0 0;font-size:17px;line-height:1.62;color:#2A4148">Están obligadas las grandes empresas, es decir, las que tienen 250 empleados o más, o una facturación de más de 50 millones de euros y un balance de más de 43 millones. Deben auditar al menos el 85 % de su consumo cada 4 años, salvo que tengan un sistema de gestión de la energía certificado (ISO 50001) que la incluya.</p>
+      </div>
+<div class="lift" style="padding:36px;border-radius:24px;background:linear-gradient(160deg,#26707D 0%,#16323A 100%);color:#fff">
+        <p style="margin:0;font:800 14px Sora,sans-serif;color:#7FD3E4">LO QUE VIENE · DIRECTIVA (UE) 2023/1791</p>
+        <p style="margin:14px 0 0;font-size:17px;line-height:1.62;color:#EAF8FB">El criterio pasa a ser cuánta energía consumes, no tu tamaño. Más de 10 TJ al año (unos 2,78 GWh) obliga a auditoría cada 4 años si no tienes sistema de gestión. Más de 85 TJ (unos 23,6 GWh) obliga a tener un sistema de gestión certificado. España aún no la ha trasladado a su normativa, así que mientras tanto rige el RD 56/2016.</p>
+        <div aria-hidden="true" style="position:relative;margin-top:26px;height:12px;border-radius:6px;background:linear-gradient(90deg,#3EADC7,#EB701C)">
+          <span style="position:absolute;left:28%;top:-8px;width:3px;height:28px;background:#fff"></span>
+          <span style="position:absolute;left:78%;top:-8px;width:3px;height:28px;background:#fff"></span>
+        </div>
+        <div style="position:relative;height:22px;margin-top:10px;font-size:13px;color:#D7EEF2">
+          <span style="position:absolute;left:28%;transform:translateX(-50%)">10 TJ</span>
+          <span style="position:absolute;left:78%;transform:translateX(-50%)">85 TJ</span>
+        </div>
+      </div>
+    </div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+<div style="padding:26px 30px;border-radius:20px;background:#EAF3F5;font-size:16.5px;line-height:1.6;color:#2A4148"><strong style="color:#16323A">Por qué te importa:</strong> algunas empresas medianas que consumen mucha energía entrarán en la obligación, y algunas grandes que consumen poco podrían salir.</div>
+<div style="padding:26px 30px;border-radius:20px;background:#FCEBDF;font-size:16.5px;line-height:1.6;color:#3F332B"><strong style="color:#16323A">Sanciones:</strong> no cumplir puede suponer multas desde 300 euros hasta 60.000 euros, y más en algunos casos (Ley 18/2014, art. 82).</div>
+    </div>
+  </section>
+
+  {/* ── Una auditoría que sirve para algo más que para cumplir ── */}
+  <section style="padding:110px 72px;background:linear-gradient(180deg,#EAF3F5,#FFFFFF)"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">Una auditoría que sirve para algo más que para cumplir</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px">
+      <div class="lift" style="border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
+        <div style="margin:0;height:190px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${contadorElectricoAntiguo.src}) center / cover no-repeat`}></div></div>
+        <div style="padding:22px 26px 26px"><h3 class="dsp" style="margin:0;font-size:19px;color:#16323A">Inventario de consumos</h3><p style="margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#40575F">Por centro, proceso y fuente de energía.</p></div>
+      </div>
+      <div class="lift" style="border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
+        <div style="margin:0;height:190px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${electricistaRevisandoCuadroElectrico.src}) center / cover no-repeat`}></div></div>
+        <div style="padding:22px 26px 26px"><h3 class="dsp" style="margin:0;font-size:19px;color:#16323A">Medición y análisis</h3><p style="margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#40575F">De la curva de consumo.</p></div>
+      </div>
+      <div class="lift" style="border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
+        <div style="margin:0;height:190px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${ingenieroConTabletEnPlantaIndustrial.src}) center / cover no-repeat`}></div></div>
+        <div style="padding:22px 26px 26px"><h3 class="dsp" style="margin:0;font-size:19px;color:#16323A">Medidas de ahorro</h3><p style="margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#40575F">Con su inversión, su ahorro y su plazo de retorno.</p></div>
+      </div>
+      <div class="lift" style="border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
+        <div style="margin:0;height:190px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${tecnicaRevisandoMaquinariaEnNave.src}) center / cover no-repeat`}></div></div>
+        <div style="padding:22px 26px 26px"><h3 class="dsp" style="margin:0;font-size:19px;color:#16323A">CAEs y autoconsumo</h3><p style="margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#40575F">Qué medidas pueden generar CAEs y cuáles encajan con autoconsumo.</p></div>
+      </div>
+      <div class="lift" style="border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
+        <div style="margin:0;height:190px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${mujerAnalizandoInformesDeConsumo.src}) center / cover no-repeat`}></div></div>
+        <div style="padding:22px 26px 26px"><h3 class="dsp" style="margin:0;font-size:19px;color:#16323A">Optimización inmediata del contrato</h3><p style="margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#40575F">Potencias, tarifas y penalizaciones.</p></div>
+      </div>
+      <div class="lift" style="border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
+        <div style="margin:0;height:190px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${profesionalRevisandoPlanosEnOficina.src}) center / cover no-repeat`}></div></div>
+        <div style="padding:22px 26px 26px"><h3 class="dsp" style="margin:0;font-size:19px;color:#16323A">Toda la documentación</h3><p style="margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#40575F">Que pide la normativa.</p></div>
+      </div>
+    </div></section>
+
+  <section style="padding:0 72px 40px"><div class="lift" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:40px 48px;border-radius:28px;background:linear-gradient(120deg,#16323A,#26707D);color:#fff">
+      <p style="margin:0;font-size:18px;line-height:1.6;color:#EAF8FB">La auditoría gratuita de pymes revisa tus facturas. Esta es una auditoría energética completa, con visita, medición y plan de medidas. Te preparamos un presupuesto a medida.</p>
+      <button type="button" data-ev-click="fmOpenE" class="b bw" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#fff;color:#16323A;border:1.5px solid #fff;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">Solicita tu auditoría</button>
+    </div></section>
+
+  <SeparadorOnda />
+
+  {/* ── Preguntas frecuentes ── */}
+  <section style="display:grid;grid-template-columns:380px 1fr;gap:72px;padding:130px 72px 120px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
+<h2 class="dsp" style="margin:0;font-size:42px;line-height:1.1;letter-spacing:-0.02em;color:#16323A">Preguntas frecuentes</h2>
+    <div><div class="fq" style="padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx0}}`)} data-ev-click="ft0" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
+          <span style="font-size:17.5px;font-weight:600;color:#16323A">Ya tengo ISO 50001, ¿necesito la auditoría?</span>
+          <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi0}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
+        </button>
+<div {...b('style', `overflow:hidden;max-height:{{fh0}};transition:max-height .45s cubic-bezier(.22,1,.36,1)`)}>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#40575F">Si tu sistema de gestión certificado incluye una auditoría energética, cumples con la obligación.</p>
+        </div></div><div class="fq" style="padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx1}}`)} data-ev-click="ft1" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
+          <span style="font-size:17.5px;font-weight:600;color:#16323A">¿Cada cuánto hay que repetirla?</span>
+          <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi1}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
+        </button>
+<div {...b('style', `overflow:hidden;max-height:{{fh1}};transition:max-height .45s cubic-bezier(.22,1,.36,1)`)}>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#40575F">Cada 4 años.</p>
+        </div></div><div class="fq" style="padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx2}}`)} data-ev-click="ft2" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
+          <span style="font-size:17.5px;font-weight:600;color:#16323A">¿Qué pasa con la nueva directiva?</span>
+          <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi2}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
+        </button>
+<div {...b('style', `overflow:hidden;max-height:{{fh2}};transition:max-height .45s cubic-bezier(.22,1,.36,1)`)}>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#40575F">España aún no la ha trasladado. Te avisamos cuando cambie y revisamos si te afecta.</p>
+        </div></div></div>
+  </section>
+
+  {/* ── Cumple con la norma y convierte el informe en ahorro ── */}
+  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
+<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt="Costas de Vigo y Barcelona al atardecer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
+<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">Cumple con la norma y convierte el informe en ahorro</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+        <button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">Solicita tu auditoría</button>
+        <a href="tel:+34900000000" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+            <path class="ln" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" style="stroke-width:1.7"></path>
+          </svg>Habla con un gestor</a>
+      </div>
+<p class="dsp" style="margin:26px 0 0;display:flex;align-items:center;gap:12px;font-size:16px;color:#16323A">
+        <IsotipoOnda estilo="width:36px;height:32px;flex:none" />Onda Energía. Tu energía, a buen puerto.</p></div>
+  </section>
+
+  <PieDePagina />
+</BaseLayout>

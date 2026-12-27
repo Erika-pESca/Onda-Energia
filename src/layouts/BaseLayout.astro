@@ -1,0 +1,55 @@
+---
+/**
+ * Estructura común de todas las páginas: <head>, fuentes, navegación sin recarga
+ * (ClientRouter) y el lienzo de 1440 px que se escala al ancho de la ventana.
+ */
+import { ClientRouter } from 'astro:transitions';
+import { paginas } from '@data/paginas.js';
+import '@styles/base.css';
+
+interface Props {
+  /** Identificador de la página (clave de src/data/paginas.js). */
+  pagina: string;
+}
+
+const { pagina } = Astro.props;
+const datos = paginas[pagina];
+if (!datos) throw new Error(`Página desconocida: ${pagina}`);
+
+/** Contenedor raíz según la variante de color de la página. */
+const raices: Record<string, { clase?: string; estilo: string }> = {
+  luz: { clase: undefined, estilo: "position:relative;width:1440px;background:#fff;color:#16323A;font-family:'Outfit',system-ui,sans-serif" },
+  gas: { clase: undefined, estilo: "position:relative;width:1440px;background:#fff;color:#3D2213;font-family:'Outfit',system-ui,sans-serif" },
+  colaboradores: { clase: 'coldark', estilo: "position:relative;width:1440px;background:#0F2329;color:#16323A;font-family:'Outfit',system-ui,sans-serif" },
+};
+const raiz = raices[datos.variante];
+---
+<!doctype html>
+<html lang="es" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Onda Energía, compañía de luz y gas para empresas, comunidades y hogares. Tu energía, a buen puerto." />
+    <title>{`${datos.titulo} · Onda Energía`}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" />
+    <!-- Si ya se aceptaron/rechazaron las cookies, el aviso no llega a pintarse -->
+    <script is:inline>try{if(localStorage.getItem('onda_cookies_v1'))document.documentElement.dataset.cookies='guardadas'}catch(e){}</script>
+    <ClientRouter />
+  </head>
+  <body>
+    <div id="app" data-pagina={pagina} data-logica={datos.logica}>
+      <div data-root="1" class={raiz.clase} style={raiz.estilo}>
+        <slot />
+      </div>
+    </div>
+    <!-- Escala el diseño de 1440 px al ancho de la ventana antes de pintar -->
+    <script is:inline>(function(){var a=document.getElementById('app');if(a)a.style.zoom=document.documentElement.clientWidth/1440;})();</script>
+    <script>
+      import '../scripts/app.js';
+    </script>
+  </body>
+</html>

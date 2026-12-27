@@ -1,0 +1,264 @@
+---
+/**
+ * Formulario emergente «Descubre si tu mejora genera CAEs» (5 pasos).
+ * Lo abren los botones con data-ev-click="fmOpenC".
+ */
+import { crearEnlazador } from '@scripts/motor/plantilla.js';
+import IconoLlama from '@components/iconos/IconoLlama.astro';
+
+interface Props {
+  /** Valores calculados por la lógica de la página (estado inicial). */
+  v: Record<string, unknown>;
+}
+
+const { v } = Astro.props;
+const { b, bt, txt } = crearEnlazador(v);
+---
+<div {...b('style', `{{C_ov}}`)}>
+  <div style="position:absolute;inset:0;z-index:80;background:rgba(12,30,35,.55)"></div>
+<div role="dialog" aria-modal="true" aria-label="Descubre si tu mejora genera CAEs" {...b('style', `position:absolute;left:50%;top:{{fmTop}};z-index:81;transform:translateX(-50%);width:1000px;border-radius:34px;background:#fff;overflow:hidden;box-shadow:0 60px 120px -50px rgba(0,0,0,.7);font-family:Outfit,sans-serif`)}>
+<div style="padding:44px 60px 34px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <p class="dsp" style="margin:0;font-size:22px;color:#26707D">Descubre si tu mejora genera CAEs</p>
+        <div style="display:flex;align-items:center;gap:22px">
+          <span {...b('style', `{{C_ps}}`)} {...bt(`Paso {{C_n}} de 5`)}>{txt(`Paso {{C_n}} de 5`)}</span>
+          <button type="button" aria-label="Cerrar" data-ev-click="fmClose" style="width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+              <path d="M6 6l12 12M18 6L6 18" style="fill:none;stroke:#40575F;stroke-width:2;stroke-linecap:round"></path>
+            </svg></button>
+        </div>
+      </div>
+<div {...b('style', `{{C_pb}}`)}>
+        <div style="height:8px;border-radius:4px;background:#EAF3F5;margin-top:18px;overflow:hidden">
+          <div {...b('style', `height:100%;width:{{C_pw}};border-radius:4px;background:linear-gradient(90deg,#3EADC7,#26707D);transition:width .5s cubic-bezier(.22,1,.36,1)`)}></div>
+        </div>
+      </div>
+<div {...b('style', `{{C_fm}}`)}>
+        <div style="margin-top:34px">
+          <div {...b('style', `{{C_st0}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">¿Quién eres?</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+              <button type="button" data-ev-click="C_oc0_0" {...b('aria-pressed', `{{C_op0_0}}`)} {...b('style', `{{C_os0_0}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                    <rect x="5" y="3.5" width="7" height="17.5" style="fill:#EB701C;opacity:.3;stroke:none"></rect>
+                    <path d="M5 21V3.5h14V21" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    <path d="M9 7.5h2M13 7.5h2M9 11.5h2M13 11.5h2M9 15.5h2M13 15.5h2" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    <path d="M3 21h18" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                  </svg>
+                </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Comunidad</span><span {...b('style', `{{C_rd0_0}}`)}></span></button>
+              <button type="button" data-ev-click="C_oc0_1" {...b('aria-pressed', `{{C_op0_1}}`)} {...b('style', `{{C_os0_1}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                    <path d="M3.5 9.5h17v2.5a2.8 2.8 0 01-5.7 0 2.8 2.8 0 01-5.6 0 2.8 2.8 0 01-5.7 0z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
+                    <path d="M3.5 9.5l2-5h13l2 5" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    <path d="M3.5 9.5h17V20h-17z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    <path d="M9.5 20v-6h5v6" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                  </svg>
+                </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Pyme o autónomo</span><span {...b('style', `{{C_rd0_1}}`)}></span></button>
+              <button type="button" data-ev-click="C_oc0_2" {...b('aria-pressed', `{{C_op0_2}}`)} {...b('style', `{{C_os0_2}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                    <path d="M15 5.5h6V21h-6z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
+                    <path d="M3 21V10.5l6 3.7v-3.7l6 3.7V5.5h6V21z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    <path d="M6.5 17.5h2M11 17.5h2" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                  </svg>
+                </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Gran empresa</span><span {...b('style', `{{C_rd0_2}}`)}></span></button>
+            </div></div>
+          <div {...b('style', `{{C_st1}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">¿Qué actuación?</h2><div {...b('style', `{{C_gr1_0}}`)}>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+                <button type="button" data-ev-click="C_oc1_00" {...b('aria-pressed', `{{C_op1_00}}`)} {...b('style', `{{C_os1_00}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <circle cx="12" cy="12" r="3.5" style="fill:#EB701C;opacity:.3;stroke:none"></circle>
+                      <path d="M4 5h16v14H4z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 8.5v7M8.5 12h7" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Aerotermia o bomba de calor</span><span {...b('style', `{{C_rd1_00}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_01" {...b('aria-pressed', `{{C_op1_01}}`)} {...b('style', `{{C_os1_01}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
+                      <path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M5 19l7.5-7.5" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Aislamiento</span><span {...b('style', `{{C_rd1_01}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_02" {...b('aria-pressed', `{{C_op1_02}}`)} {...b('style', `{{C_os1_02}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <rect x="4.5" y="3.5" width="7.5" height="8.5" style="fill:#EB701C;opacity:.3;stroke:none"></rect>
+                      <path d="M4.5 3.5h15v17h-15zM12 3.5v17M4.5 12h15" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Ventanas</span><span {...b('style', `{{C_rd1_02}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_03" {...b('aria-pressed', `{{C_op1_03}}`)} {...b('style', `{{C_os1_03}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <path d="M14 4l6 6-3 3-6-6z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
+                      <path d="M14 4l6 6-3 3-6-6z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M11 7l-8 8 3 3 8-8" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Rehabilitación</span><span {...b('style', `{{C_rd1_03}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_04" {...b('aria-pressed', `{{C_op1_04}}`)} {...b('style', `{{C_os1_04}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <path d="M5 12h.01M12 12h.01M19 12h.01" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Otra</span><span {...b('style', `{{C_rd1_04}}`)}></span></button>
+              </div>
+            </div><div {...b('style', `{{C_gr1_1}}`)}>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+                <button type="button" data-ev-click="C_oc1_10" {...b('aria-pressed', `{{C_op1_10}}`)} {...b('style', `{{C_os1_10}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <circle cx="12" cy="12" r="3.5" style="fill:#EB701C;opacity:.3;stroke:none"></circle>
+                      <path d="M4 5h16v14H4z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 8.5v7M8.5 12h7" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Aerotermia o bomba de calor</span><span {...b('style', `{{C_rd1_10}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_11" {...b('aria-pressed', `{{C_op1_11}}`)} {...b('style', `{{C_os1_11}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
+                      <path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M5 19l7.5-7.5" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Aislamiento</span><span {...b('style', `{{C_rd1_11}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_12" {...b('aria-pressed', `{{C_op1_12}}`)} {...b('style', `{{C_os1_12}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <rect x="4.5" y="3.5" width="7.5" height="8.5" style="fill:#EB701C;opacity:.3;stroke:none"></rect>
+                      <path d="M4.5 3.5h15v17h-15zM12 3.5v17M4.5 12h15" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Ventanas</span><span {...b('style', `{{C_rd1_12}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_13" {...b('aria-pressed', `{{C_op1_13}}`)} {...b('style', `{{C_os1_13}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <circle cx="12" cy="12" r="6" style="fill:#EB701C;opacity:.3;stroke:none"></circle>
+                      <path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Procesos industriales</span><span {...b('style', `{{C_rd1_13}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_14" {...b('aria-pressed', `{{C_op1_14}}`)} {...b('style', `{{C_os1_14}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <path d="M5 12h.01M12 12h.01M19 12h.01" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Otra</span><span {...b('style', `{{C_rd1_14}}`)}></span></button>
+              </div>
+            </div><div {...b('style', `{{C_gr1_2}}`)}>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+                <button type="button" data-ev-click="C_oc1_20" {...b('aria-pressed', `{{C_op1_20}}`)} {...b('style', `{{C_os1_20}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <circle cx="12" cy="12" r="6" style="fill:#EB701C;opacity:.3;stroke:none"></circle>
+                      <path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Procesos industriales</span><span {...b('style', `{{C_rd1_20}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_21" {...b('aria-pressed', `{{C_op1_21}}`)} {...b('style', `{{C_os1_21}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#FCEBDF">
+                    <IconoLlama estilo="width:13.5px;height:28px;flex:none;" />
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Recuperación de calor</span><span {...b('style', `{{C_rd1_21}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_22" {...b('aria-pressed', `{{C_op1_22}}`)} {...b('style', `{{C_os1_22}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <circle cx="12" cy="12" r="3.5" style="fill:#EB701C;opacity:.3;stroke:none"></circle>
+                      <path d="M4 5h16v14H4z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M12 8.5v7M8.5 12h7" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Aerotermia o bomba de calor</span><span {...b('style', `{{C_rd1_22}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_23" {...b('aria-pressed', `{{C_op1_23}}`)} {...b('style', `{{C_os1_23}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
+                      <path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                      <path d="M5 19l7.5-7.5" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Aislamiento</span><span {...b('style', `{{C_rd1_23}}`)}></span></button>
+                <button type="button" data-ev-click="C_oc1_24" {...b('aria-pressed', `{{C_op1_24}}`)} {...b('style', `{{C_os1_24}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                      <path d="M5 12h.01M12 12h.01M19 12h.01" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    </svg>
+                  </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Otra</span><span {...b('style', `{{C_rd1_24}}`)}></span></button>
+              </div>
+            </div></div>
+          <div {...b('style', `{{C_st2}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">¿En qué punto está?</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+              <button type="button" data-ev-click="C_oc2_0" {...b('aria-pressed', `{{C_op2_0}}`)} {...b('style', `{{C_os2_0}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                    <rect x="4" y="5.5" width="16" height="4.5" style="fill:#EB701C;opacity:.3;stroke:none"></rect>
+                    <path d="M4 5.5h16V21H4zM4 10h16M8 3v4M16 3v4" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                  </svg>
+                </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Planificada</span><span {...b('style', `{{C_rd2_0}}`)}></span></button>
+              <button type="button" data-ev-click="C_oc2_1" {...b('aria-pressed', `{{C_op2_1}}`)} {...b('style', `{{C_os2_1}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                    <path d="M14 4l6 6-3 3-6-6z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
+                    <path d="M14 4l6 6-3 3-6-6z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                    <path d="M11 7l-8 8 3 3 8-8" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                  </svg>
+                </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">En obra</span><span {...b('style', `{{C_rd2_1}}`)}></span></button>
+              <button type="button" data-ev-click="C_oc2_2" {...b('aria-pressed', `{{C_op2_2}}`)} {...b('style', `{{C_os2_2}}`)}><span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#EAF3F5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path>
+                  </svg>
+                </span><span style="flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:#16323A;line-height:1.25">Terminada</span><span {...b('style', `{{C_rd2_2}}`)}></span></button>
+            </div><div {...b('style', `{{C_dt2}}`)}><label style="display:block;margin-top:20px;max-width:320px"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">Fecha aproximada</span><input type="text" placeholder="mm/aaaa" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;box-sizing:border-box"></label></div></div>
+          <div {...b('style', `{{C_st3}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">Documentación (opcional)</h2><label style="display:block;padding:34px;border-radius:22px;border:2px dashed #BFDCE2;background:#F4F9FA;text-align:center;cursor:pointer"><input type="file" accept="image/*,.pdf" data-ev-change="C_file" style="position:absolute;width:1px;height:1px;opacity:0"><span style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#3EADC7,#26707D)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px">
+                  <rect x="4" y="17" width="16" height="3" rx="1" style="fill:#FFFFFF;opacity:.24;stroke:none"></rect>
+                  <path d="M12 16V4.5M7.5 9l4.5-4.5L16.5 9" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
+                  <path d="M4 15.5V19a1 1 0 001 1h14a1 1 0 001-1v-3.5" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
+                </svg>
+              </span>
+<span style="display:block;margin-top:14px;font-size:18px;font-weight:700;color:#16323A">Presupuesto, factura de la obra o certificado energético</span><span style="display:block;margin-top:4px;font-size:15px;color:#5F6672">Archivo o foto con el móvil</span><span {...b('style', `{{C_fnS}}`)} {...bt(`{{C_fn}}`)}>{txt(`{{C_fn}}`)}</span></label>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+              <button type="button" data-ev-click="C_nx" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #D5E3E6;background:#fff;color:#16323A;font:600 15px Outfit,sans-serif;cursor:pointer">Ahora no la tengo</button>
+            </div></div>
+          <div {...b('style', `{{C_st4}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">Tus datos</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">Nombre</span><input type="text" placeholder="Tu nombre" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
+              <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">Empresa o comunidad</span><input type="text" placeholder="Nombre de la empresa o comunidad" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
+              <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">Email</span><input type="email" placeholder="tu@email.com" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
+              <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">Teléfono</span><input type="tel" placeholder="600 000 000" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
+            </div><div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #E3ECEE">
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#2A4148;cursor:pointer">
+                <input type="checkbox" data-priv="C" style="width:20px;height:20px;margin-top:1px;accent-color:#26707D;flex:none">
+                <span>He leído y acepto la <a href="/legal/privacidad/" style="color:#16323A;font-weight:600">política de privacidad</a>. <span style="color:#B03F0E">(obligatorio)</span></span>
+              </label>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#2A4148;cursor:pointer">
+                <input type="checkbox" style="width:20px;height:20px;margin-top:1px;accent-color:#26707D;flex:none">
+                <span>Quiero que me llaméis.</span>
+              </label>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#2A4148;cursor:pointer">
+                <input type="checkbox" style="width:20px;height:20px;margin-top:1px;accent-color:#26707D;flex:none">
+                <span>Quiero recibir comunicaciones comerciales de Onda (opcional).</span>
+              </label>
+<p {...b('style', `{{C_err}}`)}>Para enviar el formulario, acepta la política de privacidad.</p>
+            </div></div>
+        </div>
+      </div>
+<div {...b('style', `{{C_dn}}`)}>
+        <div style="text-align:center;padding:30px 0 10px"><div style="display:flex;justify-content:center;margin-bottom:18px">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:72px;height:72px">
+              <circle cx="12" cy="12" r="11" style="fill:#EAF3F5"></circle>
+              <path d="M7 12.5l3.5 3.5L17 9" style="fill:none;stroke:#26707D;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path>
+            </svg>
+          </div><h2 class="dsp" style="margin:0;font-size:36px;line-height:1.1;color:#16323A">¡Recibido! Vamos a ver cuánto vale tu ahorro.</h2><p style="margin:16px auto 0;font-size:18px;line-height:1.6;color:#40575F;max-width:620px">Revisaremos tu actuación y la documentación que nos has enviado, y te contactaremos en un máximo de 24 horas.</p></div>
+      </div>
+    </div>
+<div style="padding:26px 60px 30px;background:#F4F8F9;border-top:1px solid #E3ECEE">
+<div {...b('style', `{{C_fm}}`)}>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <button type="button" data-ev-click="C_bk" {...b('style', `{{C_bkS}}`)}>← Atrás</button>
+          <div style="display:flex;gap:12px">
+            <button type="button" data-ev-click="C_nx" {...b('style', `{{C_nxS}}`)}>Siguiente <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;margin-left:8px;vertical-align:-4px">
+                <path d="M5 12h14M13 6l6 6-6 6" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path>
+              </svg></button>
+            <button type="button" data-ev-click="C_send" {...b('style', `{{C_sdS}}`)}>Enviar</button>
+          </div>
+        </div>
+      </div>
+<div {...b('style', `{{C_dn}}`)}>
+        <div style="display:flex;justify-content:center">
+          <button type="button" data-ev-click="fmClose" style="height:56px;padding:0 30px;border-radius:999px;border:0;background:#B03F0E;color:#fff;font:800 17px Sora,sans-serif;cursor:pointer">Cerrar</button>
+        </div>
+      </div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;font-size:16px">
+        <div style="display:flex;align-items:center;gap:22px;color:#40575F">¿Prefieres hablar?<a href="tel:+34900000000" style="color:#26707D;font-weight:700;text-decoration:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px">
+              <path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linejoin:round"></path>
+            </svg>Llámanos</a>
+          <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#26707D;font-weight:700;text-decoration:none"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px">
+              <path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1z" style="fill:none;stroke:#26707D;stroke-width:1.8;stroke-linejoin:round"></path>
+            </svg>WhatsApp</a>
+        </div>
+        <span style="font-size:14.5px;color:#5F6672"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;margin-right:6px;vertical-align:-2px">
+            <rect x="5.5" y="11" width="13" height="5" style="fill:#EB701C;opacity:.3;stroke:none"></rect>
+            <path d="M5.5 11h13v10h-13z" style="fill:none;stroke:#5F6672;stroke-width:1.8"></path>
+            <path d="M8 11V8a4 4 0 018 0v3" style="fill:none;stroke:#5F6672;stroke-width:1.8"></path>
+            <path d="M12 15v2" style="fill:none;stroke:#5F6672;stroke-width:1.8"></path>
+          </svg>Tus datos viajan cifrados</span>
+      </div>
+    </div>
+  </div>
+</div>

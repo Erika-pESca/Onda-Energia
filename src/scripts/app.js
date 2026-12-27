@@ -1,0 +1,87 @@
+/**
+ * Punto de entrada en el navegador (lo carga BaseLayout.astro).
+ * En cada página: escala el lienzo, anima el logo, carga la lógica de la página,
+ * repinta los enlaces de estado y conecta los eventos.
+ * Con <ClientRouter /> la navegación no recarga: se monta en astro:page-load
+ * y se desmonta en astro:before-swap.
+ */
+import { aplicarEnlaces } from './motor/enlaces.js';
+import { conectarEventos } from './motor/eventos.js';
+import { ajustarEscala } from './motor/escala.js';
+import { OndaLogoIgnite } from './animaciones/estela-logo.js';
+
+/** Lógica de cada página, cargada bajo demanda: { './logica/paginas/inicio.js': () => import(...) } */
+const logicas = import.meta.glob('./logica/paginas/*.js');
+
+let primeraCarga = true;
+let paginaActual = null;
+
+function marcarCookiesGuardadas() {
+  try {
+    if (localStorage.getItem('onda_cookies_v1')) document.documentElement.dataset.cookies = 'guardadas';
+  } catch (e) { /* almacenamiento no disponible */ }
+}
+
+/** La estela recorre el logo al entrar en la web y cada vez que se vuelve al inicio. */
+function animarLogo(app) {
+  if (!(primeraCarga || app.dataset.pagina === 'inicio')) return;
+  primeraCarga = false;
+  const svg = app.querySelector('header svg.ondalogo');
+  if (!svg) return;
+  try { new OndaLogoIgnite(svg).play(1); } catch (error) { console.error(error); }
+}
+
+/** Onda de fondo (svg.ondabg), si la página la tiene: se repite cada 6 s. */
+function animarFondo(app) {
+  const svg = app.querySelector('svg.ondabg');
+  if (!svg) return null;
+  let temporizador = 0;
+  const animacion = new OndaLogoIgnite(svg);
+  animacion.onDone = () => {
+    temporizador = setTimeout(() => { if (document.contains(svg)) animacion.play(0.7); }, 6000);
+  };
+  temporizador = setTimeout(() => animacion.play(0.7), 900);
+  return () => { clearTimeout(temporizador); animacion.stop(); };
+}
+
+async function montarPagina() {
+  const app = document.getElementById('app');
+  if (!app) return;
+  const limpiezas = [];
+  paginaActual = { desmontar: () => limpiezas.forEach((limpiar) => limpiar && limpiar()) };
+
+  ajustarEscala(app);
+  animarLogo(app);
+  limpiezas.push(animarFondo(app));
+
+  const cargar = logicas[`./logica/paginas/${app.dataset.logica}.js`];
+  if (!cargar) { console.error(`No existe la lógica «${app.dataset.logica}»`); return; }
+  const { default: Logica } = await cargar();
+  if (document.getElementById('app') !== app) return; // se navegó mientras cargaba
+
+  const pagina = new Logica({});
+  let valores = {};
+  let pendiente = false;
+  const pintar = () => {
+    pendiente = false;
+    try { valores = pagina.renderVals() || {}; } catch (error) { console.error(error); valores = {}; }
+    aplicarEnlaces(app, valores);
+  };
+  pagina.alCambiar = () => {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
+  };
+  pintar();
+  limpiezas.push(conectarEventos(app, () => valores));
+  if (pagina.componentDidMount) { try { pagina.componentDidMount(); } catch (error) { console.error(error); } }
+}
+
+document.addEventListener('astro:page-load', montarPagina);
+document.addEventListener('astro:before-swap', () => {
+  if (paginaActual) paginaActual.desmontar();
+  paginaActual = null;
+});
+document.addEventListener('astro:after-swap', () => {
+  marcarCookiesGuardadas();
+  ajustarEscala();
+});
+window.addEventListener('resize', () => ajustarEscala());

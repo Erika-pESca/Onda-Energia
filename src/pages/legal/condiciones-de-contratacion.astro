@@ -1,0 +1,44 @@
+---
+/**
+ * Condiciones generales de contratación  →  /legal/condiciones-de-contratacion/
+ *
+ * Página generada a partir del diseño original. Los atributos {...b(...)} y {...bt(...)}
+ * enlazan el HTML con el estado de la lógica de la página (src/scripts/logica/paginas/legal.js).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BotonContacto from '@components/comun/BotonContacto.astro';
+import Cabecera from '@components/comun/Cabecera.astro';
+import Cookies from '@components/comun/Cookies.astro';
+import FormularioFactura from '@components/formularios/FormularioFactura.astro';
+import IconoOndaBlanca from '@components/iconos/IconoOndaBlanca.astro';
+import PieDePagina from '@components/comun/PieDePagina.astro';
+import TextoEnRevision from '@components/secciones/legal/TextoEnRevision.astro';
+import Logica from '@scripts/logica/paginas/legal.js';
+import { valoresIniciales } from '@scripts/motor/plantilla.js';
+import '@styles/temas/paginas-informativas.css';
+
+const v = valoresIniciales(Logica);
+---
+<BaseLayout pagina="legal-condiciones-de-contratacion">
+  <BotonContacto />
+
+  <FormularioFactura v={v} />
+
+  <Cookies v={v} />
+
+  {/* ── Condiciones generales de contratación ── */}
+  <section style="position:relative;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%);padding:190px 96px 110px;color:#fff"><Cabecera pagina="legal-condiciones-de-contratacion" />
+<div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10"><IconoOndaBlanca estilo="width:520px;height:344px;opacity:1.0;" /></div>
+<p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);font-size:14.5px;font-weight:600;color:#BFEAF3">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px">
+        <circle cx="11" cy="11" r="5" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
+        <path d="M11 18a7 7 0 100-14 7 7 0 000 14z" class="ln" stroke="#BFEAF3" style="stroke-width:1.8"></path>
+        <path d="M16.2 16.2l4.3 4.3" class="ln" stroke="#BFEAF3" style="stroke-width:1.8"></path>
+        <path d="M8 9.2a3.6 3.6 0 013.2-2" class="ln" stroke="#BFEAF3" style="stroke-width:1.8"></path>
+      </svg>Texto legal en revisión</p>
+<h1 class="dsp" style="position:relative;margin:22px 0 0;font-size:54px;line-height:1.06">Condiciones generales de contratación</h1></section>
+
+  <TextoEnRevision />
+
+  <PieDePagina />
+</BaseLayout>

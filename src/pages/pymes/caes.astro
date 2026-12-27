@@ -1,0 +1,155 @@
+---
+/**
+ * Pymes · CAEs  →  /pymes/caes/
+ *
+ * Página generada a partir del diseño original. Los atributos {...b(...)} y {...bt(...)}
+ * enlazan el HTML con el estado de la lógica de la página (src/scripts/logica/paginas/pymes-caes.js).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BotonContacto from '@components/comun/BotonContacto.astro';
+import Cabecera from '@components/comun/Cabecera.astro';
+import Cookies from '@components/comun/Cookies.astro';
+import DefinicionesHero from '@components/decoracion/DefinicionesHero.astro';
+import FormularioCaes from '@components/formularios/FormularioCaes.astro';
+import FormularioFactura from '@components/formularios/FormularioFactura.astro';
+import IsotipoOnda from '@components/iconos/IsotipoOnda.astro';
+import OlasHero from '@components/decoracion/OlasHero.astro';
+import PieDePagina from '@components/comun/PieDePagina.astro';
+import SeparadorOnda from '@components/decoracion/SeparadorOnda.astro';
+import Logica from '@scripts/logica/paginas/pymes-caes.js';
+import { valoresIniciales, crearEnlazador } from '@scripts/motor/plantilla.js';
+import '@styles/temas/pymes-servicios.css';
+import bombaDeCalorEnTerraza from '@imagenes/instalaciones/bomba-de-calor-en-terraza.jpg';
+import contadorElectricoAntiguo from '@imagenes/instalaciones/contador-electrico-antiguo.jpg';
+import costaDeVigoYBarcelonaAlAtardecer from '@imagenes/paisajes/costa-de-vigo-y-barcelona-al-atardecer.jpg';
+import tecnicaRevisandoMaquinariaEnNave from '@imagenes/industria/tecnica-revisando-maquinaria-en-nave.jpg';
+import tecnicoInstalandoAireAcondicionado from '@imagenes/instalaciones/tecnico-instalando-aire-acondicionado.jpg';
+
+const v = valoresIniciales(Logica);
+const { b } = crearEnlazador(v);
+---
+<BaseLayout pagina="pymes-caes">
+  <BotonContacto />
+
+  <FormularioCaes v={v} />
+
+  <FormularioFactura v={v} />
+
+  <Cookies v={v} />
+
+  {/* ── Tu mejora de eficiencia se paga, en parte, sola ── */}
+  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
+<div class="ph" aria-hidden="true" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url(${tecnicoInstalandoAireAcondicionado.src}) center / cover no-repeat;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,50,58,.86) 0%,rgba(30,78,88,.70) 42%,rgba(38,112,125,.30) 100%)"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>&quot;);opacity:.07;mix-blend-mode:overlay"></div>
+<DefinicionesHero estilo="position:absolute" />
+<div style="position:absolute;inset:0;clip-path:url(#wclip);-webkit-clip-path:url(#wclip)">
+      <div class="ph" role="img" aria-label="Técnicos revisando una instalación" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url(${tecnicoInstalandoAireAcondicionado.src}) center / cover no-repeat`}></div>
+    </div>
+<OlasHero estilo="position:absolute;inset:0;width:1440px;height:760px;filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
+<Cabecera pagina="pymes-caes" />
+<div style="position:absolute;left:72px;top:190px;width:620px;color:#fff">
+<nav aria-label="Ruta" style="font-size:13.5px;margin-bottom:24px"><a href="/" style="color:#D7EEF2">Inicio</a><span aria-hidden="true" style="margin:0 8px;opacity:.6">›</span><a href="/pymes/" style="color:#D7EEF2">Pymes</a></nav>
+<p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
+        <IsotipoOnda estilo="width:23px;height:21px;flex:none" />Certificados de Ahorro Energético para pymes</p>
+<h1 class="dsp" style="margin:22px 0 0;font-size:62px;line-height:1.02;letter-spacing:-0.03em;color:#fff">Tu mejora de eficiencia se paga, en parte, sola</h1>
+<p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">Si cambias la climatización, aíslas tu local o mejoras tus equipos, ahorras energía. Con los CAEs, ese ahorro se convierte en dinero. Nosotros nos encargamos del papeleo.</p>
+<div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+        <button type="button" data-ev-click="fmOpenC" class="b bw" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">Descubre si tu mejora genera CAEs</button>
+        <a href="tel:+34900000000" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+            <path class="ln" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" style="stroke-width:1.7"></path>
+          </svg>Llámanos</a>
+        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+            <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
+          </svg>WhatsApp</a>
+      </div></div>
+</section>
+
+  {/* ── Un CAE, explicado en 20 segundos ── */}
+  <section style="padding:130px 72px 110px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+<div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:560px">Un CAE, explicado en 20 segundos</h2><p style="margin:24px 0 0;font-size:18.5px;line-height:1.65;color:#2A4148">Un CAE es un certificado oficial que acredita que has ahorrado energía. Cada CAE equivale a 1 kWh ahorrado. Hay empresas obligadas por ley a conseguir ahorros de energía, y pueden comprar esos certificados. Así, tu ahorro tiene valor económico.</p></div>
+<div aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:24px">
+<div style="padding:34px 30px;border-radius:26px;background:#EAF3F5;text-align:center"><span class="dsp" style="display:block;font-size:52px;color:#26707D">1 kWh</span><span style="font-size:15px;color:#40575F">ahorrado</span></div>
+<span class="dsp" style="font-size:48px;color:#3EADC7">=</span>
+<div style="padding:34px 30px;border-radius:26px;background:linear-gradient(160deg,#26707D,#16323A);color:#fff;text-align:center;animation:cert 3s ease-in-out infinite"><span class="dsp" style="display:block;font-size:52px">1 CAE</span><span style="font-size:15px;color:#EAF8FB">certificado oficial</span></div>
+    </div>
+  </section>
+
+  {/* ── Mejoras habituales en negocios ── */}
+  <section style="padding:110px 72px;background:linear-gradient(180deg,#EAF3F5,#FFFFFF)"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">Mejoras habituales en negocios</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px">
+      <div class="lift" style="padding:0 30px 30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05);overflow:hidden">
+        <div style="margin:0 -30px 22px;height:200px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${tecnicaRevisandoMaquinariaEnNave.src}) center / cover no-repeat`}></div></div>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#40575F">Cambiar la climatización o la producción de calor por una bomba de calor.</p>
+      </div>
+      <div class="lift" style="padding:0 30px 30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05);overflow:hidden">
+        <div style="margin:0 -30px 22px;height:200px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${bombaDeCalorEnTerraza.src}) center / cover no-repeat`}></div></div>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#40575F">Aislar el local: fachada, cubierta o ventanas.</p>
+      </div>
+      <div class="lift" style="padding:0 30px 30px;border-radius:24px;background:linear-gradient(160deg,#26707D 0%,#16323A 100%);overflow:hidden">
+        <div style="margin:0 -30px 22px;height:200px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url(${contadorElectricoAntiguo.src}) center / cover no-repeat`}></div></div>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#EAF8FB">Otras medidas del catálogo oficial para comercios, oficinas y pequeña industria.</p>
+      </div>
+    </div>
+<p style="margin:28px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:16.5px;color:#2A4148">
+      <span style="padding:12px 18px;border-radius:14px;background:#FCEBDF">Las placas solares no generan CAEs. Para eso tienes el autoconsumo.</span>
+      <a href="/pymes/autoconsumo/" style="color:#16323A;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px">Ver autoconsumo<svg viewBox="0 0 16 16" aria-hidden="true" style="width:15px;height:15px;margin-left:8px;vertical-align:-2px">
+          <path class="ln" d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" style="stroke-width:1.8"></path>
+        </svg></a>
+    </p></section>
+
+  {/* ── Cuatro pasos, y nosotros llevamos el expediente ── */}
+  <section style="padding:120px 72px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">Cuatro pasos, y nosotros llevamos el expediente</h2><div style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px">
+<svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;top:30px;width:100%;height:20px">
+        <path class="ln" pathLength="1" d="M20,10 L980,10" stroke="#3EADC7" style="stroke-width:3;stroke-dasharray:1;animation:drawW 6s ease-in-out infinite"></path>
+      </svg>
+<div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">1</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">Diagnóstico:</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">vemos si tu mejora encaja en el catálogo y qué documentación hace falta.</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">2</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">Actuación:</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">haces la mejora (o ya la has hecho). Mejor si nos avisas antes de empezar.</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">3</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">Verificación:</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">una entidad acreditada comprueba el ahorro.</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#EB701C,#B03F0E);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">4</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">Cobro:</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">se emiten los CAEs y se venden.</p></div>
+    </div>
+<p style="margin:40px 0 0;font-size:16px;line-height:1.6;color:#2A4148;max-width:820px;padding:16px 20px;border-radius:14px;background:#EAF3F5">El valor de los CAEs se negocia en el mercado y no hay precio oficial. Te damos una estimación con tu caso concreto.</p></section>
+
+  <section style="padding:0 72px 30px"><div class="lift" style="display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;padding:36px 44px;border-radius:28px;background:linear-gradient(120deg,#FCEBDF,#F8D3B5 70%,#F2A65A 140%)">
+      <span style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:30px;height:30px">
+          <circle cx="11" cy="11" r="5" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
+          <path d="M11 18a7 7 0 100-14 7 7 0 000 14z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+          <path d="M16.2 16.2l4.3 4.3" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+          <path d="M8 9.2a3.6 3.6 0 013.2-2" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+        </svg>
+      </span>
+      <p style="margin:0;font-size:17.5px;line-height:1.6;color:#3F332B">Si pides la auditoría gratuita de tus facturas, también te diremos si hay mejoras en tu negocio que podrían generar CAEs.</p>
+      <a href="/pymes/auditoria-energetica/" style="color:#16323A;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px">Pide tu auditoría<svg viewBox="0 0 16 16" aria-hidden="true" style="width:15px;height:15px;margin-left:8px;vertical-align:-2px">
+          <path class="ln" d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" style="stroke-width:1.8"></path>
+        </svg></a>
+    </div></section>
+
+  <SeparadorOnda />
+
+  {/* ── Preguntas frecuentes ── */}
+  <section style="display:grid;grid-template-columns:380px 1fr;gap:72px;padding:130px 72px 120px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
+<h2 class="dsp" style="margin:0;font-size:42px;line-height:1.1;letter-spacing:-0.02em;color:#16323A">Preguntas frecuentes</h2>
+    <div><div class="fq" style="padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx0}}`)} data-ev-click="ft0" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
+          <span style="font-size:17.5px;font-weight:600;color:#16323A">¿Cuánto voy a cobrar?</span>
+          <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi0}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
+        </button>
+<div {...b('style', `overflow:hidden;max-height:{{fh0}};transition:max-height .45s cubic-bezier(.22,1,.36,1)`)}>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#40575F">Depende del ahorro de tu mejora y del precio del mercado. No hay precio oficial, así que te lo calculamos con tu caso.</p>
+        </div></div></div>
+  </section>
+
+  {/* ── Convierte tu ahorro en impulso ── */}
+  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
+<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt="Costas de Vigo y Barcelona al atardecer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
+<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">Convierte tu ahorro en impulso</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+        <button type="button" data-ev-click="fmOpenC" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">Descubre si tu mejora genera CAEs</button>
+      </div>
+<p class="dsp" style="margin:26px 0 0;display:flex;align-items:center;gap:12px;font-size:16px;color:#16323A">
+        <IsotipoOnda estilo="width:36px;height:32px;flex:none" />Onda Energía. Tu energía, a buen puerto.</p></div>
+  </section>
+
+  <PieDePagina />
+</BaseLayout>

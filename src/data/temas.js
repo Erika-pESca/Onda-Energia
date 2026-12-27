@@ -1,0 +1,53 @@
+/**
+ * Paletas de color. 'luz' es la paleta azul general; 'gas', la naranja de las páginas de gas.
+ * Los componentes compartidos (cabecera, pie, formularios, cookies) usan estos tokens.
+ */
+/** @type {Record<'luz' | 'gas', Record<string, string>>} */
+export const temas = {
+  luz: {
+    tinta: '#16323A',
+    acento: '#26707D',
+    acentoVivo: '#3EADC7',
+    acentoLinea: '#318B9C',
+    fondoSuave: '#EAF3F5',
+    fondoSeleccion: '#F2F9FA',
+    fondoClaro: '#F4F9FA',
+    fondoPanel: '#F4F8F9',
+    borde: '#D5E3E6',
+    bordeSuave: '#E3ECEE',
+    bordeArchivo: '#BFDCE2',
+    interruptorApagado: '#C9D6DA',
+    textoSecundario: '#40575F',
+    textoMedio: '#2A4148',
+    textoLema: '#38505A',
+    textoTenue: '#7FA8AF',
+    iconoTenue: '#6E9EA6',
+    grisBoton: '#557780',
+    textoPie: '#D7E8EC',
+    lineaPie: 'rgba(127,211,228,.25)',
+    halo: 'rgba(62,173,199,.15)',
+  },
+  gas: {
+    tinta: '#3D2213',
+    acento: '#B03F0E',
+    acentoVivo: '#EB701C',
+    acentoLinea: '#C9521A',
+    fondoSuave: '#FCEBDF',
+    fondoSeleccion: '#FBF5F1',
+    fondoClaro: '#FAF6F4',
+    fondoPanel: '#FDF6F1',
+    borde: '#E7DBD4',
+    bordeSuave: '#EFE7E2',
+    bordeArchivo: '#E5CBBC',
+    interruptorApagado: '#DBCFC8',
+    textoSecundario: '#614B3E',
+    textoMedio: '#4A3428',
+    textoLema: '#5D4435',
+    textoTenue: '#B3907B',
+    iconoTenue: '#AA816A',
+    grisBoton: '#836452',
+    textoPie: '#F4DDCF',
+    lineaPie: 'rgba(246,168,110,.25)',
+    halo: 'rgba(235,112,28,.15)',
+  },
+};

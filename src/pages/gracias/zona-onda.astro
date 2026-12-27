@@ -1,0 +1,49 @@
+---
+/**
+ * Gracias · Zona Onda  →  /gracias/zona-onda/
+ *
+ * Página generada a partir del diseño original. Los atributos {...b(...)} y {...bt(...)}
+ * enlazan el HTML con el estado de la lógica de la página (src/scripts/logica/paginas/informativa.js).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BotonContacto from '@components/comun/BotonContacto.astro';
+import Cabecera from '@components/comun/Cabecera.astro';
+import Cookies from '@components/comun/Cookies.astro';
+import FormularioFactura from '@components/formularios/FormularioFactura.astro';
+import IlustracionOndaDePuntos from '@components/decoracion/IlustracionOndaDePuntos.astro';
+import IsotipoOnda from '@components/iconos/IsotipoOnda.astro';
+import PieDePagina from '@components/comun/PieDePagina.astro';
+import Logica from '@scripts/logica/paginas/informativa.js';
+import { valoresIniciales } from '@scripts/motor/plantilla.js';
+import '@styles/temas/paginas-informativas.css';
+
+const v = valoresIniciales(Logica);
+---
+<BaseLayout pagina="gracias-zona-onda">
+  <BotonContacto />
+
+  <FormularioFactura v={v} />
+
+  <Cookies v={v} />
+
+  {/* ── ¡Gracias por querer sumarte a Zona Onda! ── */}
+  <section style="position:relative;min-height:860px;overflow:hidden;background:radial-gradient(70% 110% at 88% 85%,#3E8E9C 0%,#26707D 38%,#1A3F48 72%,#16323A 100%)">
+    <Cabecera pagina="gracias-zona-onda" />
+
+<div data-ev-mousemove="pvm" data-ev-mouseleave="pvl" style="position:absolute;right:-150px;bottom:-140px;width:900px;height:595px;padding:50px;z-index:1;cursor:crosshair"><IlustracionOndaDePuntos estilo="width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(127,211,228,.45))" /></div>
+    <div style="position:relative;z-index:2;padding:200px 96px 140px;max-width:760px">
+<div style="color:#fff"><h1 class="dsp" style="margin:0;font-size:52px;line-height:1.06;letter-spacing:-0.025em">¡Gracias por querer sumarte a Zona Onda!</h1><p style="margin:20px 0 0;font-size:18.5px;line-height:1.62;color:#EAF8FB;max-width:620px">Hemos recibido tu propuesta. Te contactaremos en un máximo de 24 horas para contarte cómo funcionará el programa y qué necesitamos de tu empresa.</p>
+<div style="display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap">
+          <a href="/" style="color:#fff;font-weight:600">Volver al inicio</a>
+          <a href="https://wa.me/34600000000" target="_blank" rel="noopener" class="b bp" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;text-decoration:none;font:800 15px Sora,sans-serif">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+              <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
+            </svg>WhatsApp</a>
+        </div>
+<p class="dsp" style="margin:40px 0 0;display:flex;align-items:center;gap:12px;font-size:18px;color:#BFEAF3">
+          <IsotipoOnda estilo="width:36px;height:32px;flex:none" />Tu energía, a buen puerto.</p></div>
+    </div>
+  </section>
+
+  <PieDePagina />
+</BaseLayout>
