@@ -24,9 +24,13 @@ export function rellenar(plantilla, valores) {
   });
 }
 
-/** Estado inicial de una página: instancia su lógica y devuelve renderVals(). */
-export function valoresIniciales(Logica) {
-  const pagina = new Logica({});
+/**
+ * Estado inicial de una página: instancia su lógica en el idioma indicado y devuelve renderVals().
+ * @param {new (props: { idioma: string }) => { renderVals(): any }} Logica
+ * @param {string} [idioma]
+ */
+export function valoresIniciales(Logica, idioma = 'es') {
+  const pagina = new Logica({ idioma });
   return pagina.renderVals() || {};
 }
 

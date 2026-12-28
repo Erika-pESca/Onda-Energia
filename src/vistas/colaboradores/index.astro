@@ -1,0 +1,253 @@
+---
+/**
+ * Colaboradores (principal)  →  /colaboradores/ (y /ca/…, /gl/…)
+ *
+ * Contenido de la página en los tres idiomas. Los textos están en src/i18n/<idioma>/paginas/colaboradores.json
+ * y se insertan con t('clave'). Los atributos {...b(...)} y {...bt(...)} enlazan el HTML con el
+ * estado de la lógica de la página (src/scripts/logica/paginas/colaboradores.js).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BotonContacto from '@components/comun/BotonContacto.astro';
+import Cabecera from '@components/comun/Cabecera.astro';
+import CaptamosBien from '@components/secciones/colaboradores/CaptamosBien.astro';
+import Cookies from '@components/comun/Cookies.astro';
+import FormularioColaborar from '@components/formularios/FormularioColaborar.astro';
+import FormularioFactura from '@components/formularios/FormularioFactura.astro';
+import IconoLlama from '@components/iconos/IconoLlama.astro';
+import IconoOnda from '@components/iconos/IconoOnda.astro';
+import IconoOndaBlanca from '@components/iconos/IconoOndaBlanca.astro';
+import IconoOndaNaranja from '@components/iconos/IconoOndaNaranja.astro';
+import IsotipoOnda from '@components/iconos/IsotipoOnda.astro';
+import PieDePagina from '@components/comun/PieDePagina.astro';
+import SeparadorOnda from '@components/decoracion/SeparadorOnda.astro';
+import Logica from '@scripts/logica/paginas/colaboradores.js';
+import { valoresIniciales, crearEnlazador } from '@scripts/motor/plantilla.js';
+import { idiomaDeUrl } from '@i18n/idiomas.js';
+import { crearTraductor } from '@i18n/traductor.js';
+import { rutaDe } from '@data/paginas.js';
+import '@styles/temas/colaboradores.css';
+import administradorDeFincasEnPortal from '@imagenes/colaboradores/administrador-de-fincas-en-portal.jpg';
+import agenteInmobiliarioEntregandoLlaves from '@imagenes/colaboradores/agente-inmobiliario-entregando-llaves.jpg';
+import apretonDeManosCierreDeAcuerdo from '@imagenes/colaboradores/apreton-de-manos-cierre-de-acuerdo.jpg';
+import asesorEnergeticoConClientes from '@imagenes/colaboradores/asesor-energetico-con-clientes.jpg';
+import asesoraAtendiendoACliente from '@imagenes/colaboradores/asesora-atendiendo-a-cliente.jpg';
+import costaDeVigoYBarcelonaAlAtardecer from '@imagenes/paisajes/costa-de-vigo-y-barcelona-al-atardecer.jpg';
+import equipoDeAgenciaDeMarketing from '@imagenes/colaboradores/equipo-de-agencia-de-marketing.jpg';
+
+const idioma = idiomaDeUrl(Astro.url);
+const t = crearTraductor(idioma, 'paginas/colaboradores');
+const enlace = (id: string) => rutaDe(id, idioma);
+const v = valoresIniciales(Logica, idioma);
+const { b } = crearEnlazador(v);
+---
+<BaseLayout pagina="colaboradores">
+  <BotonContacto accion="colaborar" />
+
+  <FormularioFactura v={v} />
+
+  <FormularioColaborar v={v} />
+
+  <Cookies v={v} />
+
+  {/* ── Tus clientes pagan luz y gas . Rememos juntos. ── */}
+  <section class="hc2" style="position:relative;height:760px;overflow:hidden;background:#0F2329">
+<div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(127,211,228,.16) 1.2px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%)"></div>
+<div aria-hidden="true" style="position:absolute;right:120px;top:120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(235,112,28,.30),rgba(235,112,28,0))"></div>
+<div class="rib" aria-hidden="true" style="position:absolute;left:640px;top:330px;opacity:.95;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))"><IconoOndaNaranja estilo="width:760px;height:503px;overflow:visible" /></div>
+<div style="position:absolute;right:96px;top:120px;width:460px;height:600px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px rgba(242,166,90,.45),0 40px 90px -40px rgba(235,112,28,.65)">
+      <div class="pf" role="img" aria-label={t('persona-del-equipo-atendiendo-por-telefono')} style={`position:absolute;inset:0;background:url('${apretonDeManosCierreDeAcuerdo.src}') center / cover no-repeat`}></div>
+      <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,41,0) 55%,rgba(15,35,41,.55))"></div>
+    </div>
+<Cabecera pagina="colaboradores" />
+<div style="position:absolute;left:72px;top:186px;width:640px;color:#fff;z-index:3"><nav aria-label={t('ruta')} style="font-size:13.5px;margin-bottom:24px"><a href={enlace('inicio')} style="color:#D7EEF2">{t('inicio')}</a></nav><p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
+        <IsotipoOnda estilo="width:23px;height:21px;flex:none" />{t('programa-de-colaboradores')}</p><h1 class="dsp" style="margin:22px 0 0;font-size:50px;line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('tus-clientes-pagan')} <span style="white-space:nowrap">{t('luz')}<IconoOnda estilo="width:16.4px;height:12px;flex:none;display:inline-block;vertical-align:.05em;margin:0 0 0 .2em;height:.5em;width:auto" /></span> {t('y')} <span style="white-space:nowrap">{t('gas')}<IconoLlama estilo="width:8.2px;height:17px;flex:none;display:inline-block;vertical-align:-0.05em;margin:0 0 0 .14em;height:.92em;width:auto" /></span>{t('rememos-juntos')}</h1><p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">{t('asesores-energeticos-administradores-de-fincas-i')}</p><div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+        <button type="button" data-ev-click="fmOpenK" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('quiero-colaborar-con-onda')}</button>
+        <a href="tel:+34900000000" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+            <path class="ln" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" style="stroke-width:1.7"></path>
+          </svg>{t('llamanos')}</a>
+        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+            <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
+          </svg>{t('whatsapp')}</a>
+      </div></div>
+  </section>
+
+  {/* ── ¿Qué tipo de negocio tienes? ── */}
+  <section style="padding:130px 72px 100px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:860px">{t('que-tipo-de-negocio-tienes')}</h2><div role="tablist" aria-label={t('tipo-de-negocio')} style="display:flex;gap:12px;margin-top:44px">
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps0}}`)} aria-label={t('asesor-o-asesoria-energetica')} data-ev-mouseenter="pg0" data-ev-click="pg0" data-ev-focus="pg0" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf0}};background:url('${asesorEnergeticoConClientes.src}') center / cover no-repeat`)}>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
+<div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt0}};line-height:1.15;transition:font-size .4s`)}>{t('asesor-o-asesoria-energetica-2')}</h3>
+<div {...b('style', `overflow:hidden;max-height:{{pm0}};opacity:{{po0}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('tu-cartera-tus-clientes-nuestro-back-office')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
+      </div>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps1}}`)} aria-label={t('administrador-de-fincas')} data-ev-mouseenter="pg1" data-ev-click="pg1" data-ev-focus="pg1" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf1}};background:url('${administradorDeFincasEnPortal.src}') center / cover no-repeat`)}>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
+<div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt1}};line-height:1.15;transition:font-size .4s`)}>{t('administrador-de-fincas-2')}</h3>
+<div {...b('style', `overflow:hidden;max-height:{{pm1}};opacity:{{po1}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px" set:html={t('la-energia-de-todas-tus-comunidades-en')}></p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
+      </div>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps2}}`)} aria-label={t('inmobiliaria')} data-ev-mouseenter="pg2" data-ev-click="pg2" data-ev-focus="pg2" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf2}};background:url('${agenteInmobiliarioEntregandoLlaves.src}') center / cover no-repeat`)}>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
+<div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt2}};line-height:1.15;transition:font-size .4s`)}>{t('inmobiliaria-2')}</h3>
+<div {...b('style', `overflow:hidden;max-height:{{pm2}};opacity:{{po2}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('luz-y-gas-listos-el-dia-de')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
+      </div>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps3}}`)} aria-label={t('empresa-de-servicios-telecomunicaciones-seguros')} data-ev-mouseenter="pg3" data-ev-click="pg3" data-ev-focus="pg3" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf3}};background:url('${asesoraAtendiendoACliente.src}') center / cover no-repeat`)}>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
+<div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt3}};line-height:1.15;transition:font-size .4s`)}>{t('empresa-de-servicios-telecomunicaciones-seguros-2')}</h3>
+<div {...b('style', `overflow:hidden;max-height:{{pm3}};opacity:{{po3}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('completa-tu-oferta-con-energia')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
+      </div>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps4}}`)} aria-label={t('agencia-de-marketing')} data-ev-mouseenter="pg4" data-ev-click="pg4" data-ev-focus="pg4" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf4}};background:url('${equipoDeAgenciaDeMarketing.src}') center / cover no-repeat`)}>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
+<div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt4}};line-height:1.15;transition:font-size .4s`)}>{t('agencia-de-marketing-2')}</h3>
+<div {...b('style', `overflow:hidden;max-height:{{pm4}};opacity:{{po4}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('convierte-tus-contactos-en-negocio')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
+      </div>
+    </div></section>
+
+  {/* ── Lo que ganas colaborando con Onda ── */}
+  <section style="padding:110px 72px;background:#13303A">
+    <div style="display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center">
+<div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:600px">{t('lo-que-ganas-colaborando-con-onda')}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px">
+          <div class="lift" style="padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.10);"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#EB701C,#B03F0E)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
+                <circle cx="14.2" cy="10.2" r="5.6" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
+                <path d="M12 21a9 9 0 100-18 9 9 0 000 18z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+                <path d="M15.2 8.7a4.2 4.2 0 100 6.6" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+                <path d="M7.6 10.9h5.6M7.6 13.2h5.6" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+              </svg>
+            </span><p style="margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#A9CBD2" set:html={t('condiciones-competitivas-por-cada-cliente-que-te')}></p></div>
+          <div class="lift" style="padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.10);"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
+                <rect x="8.9" y="5" width="3.2" height="15" rx="1.4" style="fill:#FFFFFF;opacity:.24;stroke:none"></rect>
+                <path d="M17.5 4.5l2.5 2.5-2.5 2.5" style="fill:#FFFFFF;opacity:.24;stroke:none"></path>
+                <path d="M5 20v-8M10.5 20V5M16 20v-6" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+                <path d="M2.5 20.5h19" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+              </svg>
+            </span><p style="margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#A9CBD2" set:html={t('crm-propio-para-seguir-a-tus-clientes')}></p></div>
+          <div class="lift" style="padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.10);"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
+                <path class="ln" d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" style="stroke-width:1.8"></path>
+              </svg>
+            </span><p style="margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#A9CBD2" set:html={t('back-office-y-tramitacion-nosotros-hacemos-los')}></p></div>
+          <div class="lift" style="padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.10);"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
+                <circle cx="11" cy="11" r="5" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
+                <path d="M11 18a7 7 0 100-14 7 7 0 000 14z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+                <path d="M16.2 16.2l4.3 4.3" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+                <path d="M8 9.2a3.6 3.6 0 013.2-2" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+              </svg>
+            </span><p style="margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#A9CBD2" set:html={t('acceso-a-las-facturas-de-tus-clientes')}></p></div>
+          <div class="lift" style="padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.10);grid-column:span 2"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
+                <circle cx="12" cy="12" r="4.2" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
+                <path d="M12 16.2a4.2 4.2 0 100-8.4 4.2 4.2 0 000 8.4z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+                <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
+              </svg>
+            </span><p style="margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#A9CBD2" set:html={t('un-producto-facil-de-recomendar-revision-gratis')}></p></div>
+        </div></div>
+<div aria-hidden="true" class="lift" style="padding:24px 26px;border-radius:24px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.10)">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px">
+          <span style="display:flex;align-items:center;gap:10px">
+            <IsotipoOnda estilo="width:36px;height:32px;flex:none" />
+            <span style="width:110px;height:12px;border-radius:6px;background:#16323A"></span>
+          </span>
+          <span style="display:flex;gap:6px">
+            <span style="width:60px;height:26px;border-radius:999px;background:rgba(127,211,228,.10)"></span>
+            <span style="width:26px;height:26px;border-radius:50%;background:rgba(127,211,228,.10)"></span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)">
+          <span style="width:30px;height:30px;border-radius:50%;background:rgba(127,211,228,.10)"></span>
+          <span style="flex:1"><span style="display:block;width:160px;height:9px;border-radius:5px;background:#16323A;opacity:.7"></span><span style="display:block;margin-top:6px;width:110px;height:7px;border-radius:4px;background:rgba(255,255,255,.18)"></span></span>
+          <span style="padding:4px 10px;border-radius:999px;background:#DDF0F4;width:44px;height:10px"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)">
+          <span style="width:30px;height:30px;border-radius:50%;background:rgba(235,112,28,.14)"></span>
+          <span style="flex:1"><span style="display:block;width:130px;height:9px;border-radius:5px;background:#16323A;opacity:.7"></span><span style="display:block;margin-top:6px;width:80px;height:7px;border-radius:4px;background:rgba(255,255,255,.18)"></span></span>
+          <span style="padding:4px 10px;border-radius:999px;background:#FFE8D6;width:44px;height:10px"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)">
+          <span style="width:30px;height:30px;border-radius:50%;background:rgba(127,211,228,.10)"></span>
+          <span style="flex:1"><span style="display:block;width:180px;height:9px;border-radius:5px;background:#16323A;opacity:.7"></span><span style="display:block;margin-top:6px;width:130px;height:7px;border-radius:4px;background:rgba(255,255,255,.18)"></span></span>
+          <span style="padding:4px 10px;border-radius:999px;background:#DDF0F4;width:44px;height:10px"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)">
+          <span style="width:30px;height:30px;border-radius:50%;background:rgba(235,112,28,.14)"></span>
+          <span style="flex:1"><span style="display:block;width:120px;height:9px;border-radius:5px;background:#16323A;opacity:.7"></span><span style="display:block;margin-top:6px;width:70px;height:7px;border-radius:4px;background:rgba(255,255,255,.18)"></span></span>
+          <span style="padding:4px 10px;border-radius:999px;background:#DDF0F4;width:44px;height:10px"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)">
+          <span style="width:30px;height:30px;border-radius:50%;background:rgba(127,211,228,.10)"></span>
+          <span style="flex:1"><span style="display:block;width:150px;height:9px;border-radius:5px;background:#16323A;opacity:.7"></span><span style="display:block;margin-top:6px;width:100px;height:7px;border-radius:4px;background:rgba(255,255,255,.18)"></span></span>
+          <span style="padding:4px 10px;border-radius:999px;background:#FFE8D6;width:44px;height:10px"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)">
+          <span style="width:30px;height:30px;border-radius:50%;background:rgba(235,112,28,.14)"></span>
+          <span style="flex:1"><span style="display:block;width:140px;height:9px;border-radius:5px;background:#16323A;opacity:.7"></span><span style="display:block;margin-top:6px;width:90px;height:7px;border-radius:4px;background:rgba(255,255,255,.18)"></span></span>
+          <span style="padding:4px 10px;border-radius:999px;background:#DDF0F4;width:44px;height:10px"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Empezar es sencillo ── */}
+  <section style="padding:110px 72px 60px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:860px">{t('empezar-es-sencillo')}</h2><div style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px">
+<svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;top:30px;width:100%;height:20px">
+        <path class="ln" pathLength="1" d="M20,10 L980,10" stroke="#3EADC7" style="stroke-width:3;stroke-dasharray:1;animation:drawW 6s ease-in-out infinite"></path>
+      </svg>
+<div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">1</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('rellenas-el-formulario')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('en-1-minuto')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">2</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('te-llamamos-en-un-maximo-de-24')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-te-explicamos-las-condiciones-para-tu')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">3</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('firmamos-el-acuerdo')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-te-damos-acceso-a-las-herramientas')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#EB701C,#B03F0E);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">4</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('recomiendas-onda')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-nosotros-nos-ocupamos-del-resto')}</p></div>
+    </div><div style="margin-top:40px"><button type="button" data-ev-click="fmOpenK" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('quiero-colaborar-con-onda')}</button></div></section>
+
+  {/* ── Recomendar Onda te deja bien con tus clientes ── */}
+  <section style="position:relative;margin:24px 24px 0;padding:110px 72px;border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#7A2C0A 0%,#3A1C10 50%,#1A1512 100%);color:#fff;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:560px;height:370px;opacity:1.0;" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+      <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:560px">{t('recomendar-onda-te-deja-bien-con-tus')}</h2></div>
+      <p style="margin:0;font-size:19px;line-height:1.65;color:#EAF8FB" set:html={t('primero-revisamos-la-factura-y-despues-proponemo')}></p>
+    </div>
+  </section>
+
+  <CaptamosBien />
+
+  <SeparadorOnda color="naranja" />
+
+  {/* ── Preguntas frecuentes ── */}
+  <section style="display:grid;grid-template-columns:380px 1fr;gap:72px;padding:130px 72px 120px;background:#13303A">
+<h2 class="dsp" style="margin:0;font-size:42px;line-height:1.1;letter-spacing:-0.02em;color:#F2FAFB">{t('preguntas-frecuentes')}</h2>
+    <div><div class="fq" style="padding:22px 26px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx0}}`)} data-ev-click="ft0" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
+          <span style="font-size:17.5px;font-weight:600;color:#F2FAFB">{t('cuanto-gano')}</span>
+          <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi0}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
+        </button>
+<div {...b('style', `overflow:hidden;max-height:{{fh0}};transition:max-height .45s cubic-bezier(.22,1,.36,1)`)}>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('depende-de-tu-tipo-de-negocio-y')}</p>
+        </div></div><div class="fq" style="padding:22px 26px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx1}}`)} data-ev-click="ft1" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
+          <span style="font-size:17.5px;font-weight:600;color:#F2FAFB">{t('puedo-colaborar-como-autonomo')}</span>
+          <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi1}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
+        </button>
+<div {...b('style', `overflow:hidden;max-height:{{fh1}};transition:max-height .45s cubic-bezier(.22,1,.36,1)`)}>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('si-puedes-colaborar-como-persona-fisica-o')}</p>
+        </div></div><div class="fq" style="padding:22px 26px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx2}}`)} data-ev-click="ft2" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
+          <span style="font-size:17.5px;font-weight:600;color:#F2FAFB">{t('tengo-que-dedicarme-en-exclusiva')}</span>
+          <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi2}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
+        </button>
+<div {...b('style', `overflow:hidden;max-height:{{fh2}};transition:max-height .45s cubic-bezier(.22,1,.36,1)`)}>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('el-programa-es-para-colaborar-con-onda')}</p>
+        </div></div></div>
+  </section>
+
+  {/* ── Una ola sola no llega lejos. Muchas, en la misma dirección, mueven el  ── */}
+  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
+<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
+<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('una-ola-sola-no-llega-lejos-muchas')}</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+        <button type="button" data-ev-click="fmOpenK" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('quiero-colaborar-con-onda')}</button>
+        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+            <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
+          </svg>{t('whatsapp')}</a>
+      </div>
+<p class="dsp" style="margin:26px 0 0;display:flex;align-items:center;gap:12px;font-size:16px;color:#16323A">
+        <IsotipoOnda estilo="width:36px;height:32px;flex:none" />{t('onda-energia-tu-energia-a-buen-puerto')}</p></div>
+  </section>
+
+  <PieDePagina />
+</BaseLayout>

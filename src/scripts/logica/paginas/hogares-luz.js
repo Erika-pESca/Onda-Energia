@@ -7,6 +7,7 @@ import { ComponenteBase } from '../../motor/componente-base.js';
 import { logicaCookies } from '../comun/cookies.js';
 import { logicaFormularios } from '../comun/formularios.js';
 import { efectoHero } from '../comun/efectos.js';
+import { textoLogica } from '../../../i18n/logica.js';
 
 export default class PaginaHogaresLuz extends ComponenteBase {
   constructor(props){ super(props); this.state = { f: 0, m: 0, d: 0 }; }
@@ -27,5 +28,5 @@ export default class PaginaHogaresLuz extends ComponenteBase {
     for (let i = 0; i < 2; i++) { const on = i === d; v['d' + i] = () => this.setState({ d: i }); v['dS' + i] = on ? 'true' : 'false';
       v['dB' + i] = 'height:40px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;font:600 13.5px Outfit,sans-serif;' + (on ? 'background:#16323A;color:#fff' : 'background:transparent;color:#16323A');
       v['dO' + i] = on ? 1 : 0; }
-    v.dL = d === 0 ? 'de lunes a viernes' : 'todo el día en valle';
+    v.dL = d === 0 ? textoLogica(this.props.idioma, 'hogares-luz.de-lunes-a-viernes') : textoLogica(this.props.idioma, 'hogares-luz.todo-el-dia-en-valle');
     Object.assign(v, efectoHero()); Object.assign(v, logicaCookies(this)); Object.assign(v, logicaFormularios(this, {"forms": ["E"], "pre": {"E": {"0": "0", "2": "0"}}, "home": false, "auto": null})); return v; } }

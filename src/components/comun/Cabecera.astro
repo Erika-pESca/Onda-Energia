@@ -2,13 +2,16 @@
 /**
  * Cabecera flotante (cristal esmerilado) con logo animado, menú principal,
  * selector de idioma y desplegable «Colabora».
- * Marca como activa la sección y la página actuales, y usa la paleta naranja en las páginas de gas.
+ * Marca como activa la sección y la página actuales, usa la paleta naranja en las páginas de gas
+ * y lleva cada idioma a la misma página en ese idioma.
  */
 import LogoOnda from './LogoOnda.astro';
 import IconoDesplegable from '@components/iconos/IconoDesplegable.astro';
 import { paginas, rutaDe } from '@data/paginas.js';
-import { menuPrincipal, menuColabora, idiomas } from '@data/navegacion.js';
+import { menuPrincipal, menuColabora } from '@data/navegacion.js';
 import { temas } from '@data/temas.js';
+import { idiomas, nombresIdioma, idiomaDeUrl } from '@i18n/idiomas.js';
+import { crearTraductor } from '@i18n/traductor.js';
 
 interface Props {
   /** Identificador de la página actual (clave de src/data/paginas.js). */
@@ -18,7 +21,9 @@ interface Props {
 const { pagina } = Astro.props;
 const { seccion, variante } = paginas[pagina];
 const color = temas[variante === 'gas' ? 'gas' : 'luz'];
-const rutaActual = rutaDe(pagina);
+const idioma = idiomaDeUrl(Astro.url);
+const t = crearTraductor(idioma, 'navegacion');
+const enlace = (id: string) => rutaDe(id, idioma);
 
 const estiloEnlace = `display:inline-flex;align-items:center;color:${color.tinta};text-decoration:none`;
 const subrayado = `font-weight:600;border-bottom:2px solid ${color.acentoLinea};padding-bottom:4px`;
@@ -36,37 +41,37 @@ const actual = (id: string) => (id === pagina ? 'page' : undefined);
 ---
 <header style="position:absolute;left:24px;right:24px;top:20px;z-index:5;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
   <div style="display:flex;align-items:center;gap:10px;margin-right:10px">
-    <a href={rutaDe('inicio')} aria-label="Onda Energía, ir al inicio" style="display:inline-flex;line-height:0"><LogoOnda /></a>
-    <span style={`font-size:12px;color:${color.textoLema};padding-left:12px;border-left:1px solid rgba(22,50,58,.18);white-space:nowrap`}>Tu energía, a buen puerto</span>
+    <a href={enlace('inicio')} aria-label={t('ir-al-inicio')} style="display:inline-flex;line-height:0"><LogoOnda /></a>
+    <span style={`font-size:12px;color:${color.textoLema};padding-left:12px;border-left:1px solid rgba(22,50,58,.18);white-space:nowrap`}>{t('lema')}</span>
   </div>
 
-  <nav class="nv" aria-label="Principal" style="display:flex;gap:12px;font-size:14px;font-weight:500;white-space:nowrap">
+  <nav class="nv" aria-label={t('menu-principal')} style="display:flex;gap:12px;font-size:14px;font-weight:500;white-space:nowrap">
     {menuPrincipal.map((item) => {
       const activo = item.seccion === seccion ? 'page' : undefined;
       if (!item.submenu) {
-        return <a href={rutaDe(item.pagina)} aria-current={activo} style={estiloPrincipal(item)}>{item.texto}</a>;
+        return <a href={enlace(item.pagina)} aria-current={activo} style={estiloPrincipal(item)}>{t(item.clave)}</a>;
       }
       return (
-        <div class="dd"><a href={rutaDe(item.pagina)} aria-current={activo} style={estiloPrincipal(item)}>{item.texto}<IconoDesplegable /></a><div class={item.derecha ? 'ddp r' : 'ddp'}>{item.submenu.map((sub) => <a href={rutaDe(sub.pagina)} aria-current={actual(sub.pagina)}>{sub.texto}</a>)}</div></div>
+        <div class="dd"><a href={enlace(item.pagina)} aria-current={activo} style={estiloPrincipal(item)}>{t(item.clave)}<IconoDesplegable /></a><div class={item.derecha ? 'ddp r' : 'ddp'}>{item.submenu.map((sub) => <a href={enlace(sub.pagina)} aria-current={actual(sub.pagina)}>{t(sub.clave)}</a>)}</div></div>
       );
     })}
   </nav>
 
   <div style="display:flex;align-items:center;gap:10px;font-size:14.5px">
-    <div role="group" aria-label="Idioma" style="display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(22,50,58,.08)">
-      {idiomas.map((idioma, i) => (
+    <div role="group" aria-label={t('selector-idioma')} style="display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(22,50,58,.08)">
+      {idiomas.map((codigo) => (
         <a
-          href={rutaActual}
-          lang={idioma.codigo}
-          hreflang={idioma.codigo}
-          aria-current={i === 0 ? 'true' : undefined}
-          title={idioma.titulo}
-          style={i === 0
+          href={rutaDe(pagina, codigo)}
+          lang={codigo}
+          hreflang={codigo}
+          aria-current={codigo === idioma ? 'true' : undefined}
+          title={nombresIdioma[codigo as keyof typeof nombresIdioma]}
+          style={codigo === idioma
             ? `${estiloIdioma}background:${color.tinta};color:#fff;font:700 13px Outfit,sans-serif;text-decoration:none`
             : `${estiloIdioma}color:${color.tinta};font:700 13px Outfit,sans-serif;text-decoration:none`}
-        >{idioma.texto}</a>
+        >{codigo.toUpperCase()}</a>
       ))}
     </div>
-    <div class="dd"><a href={rutaDe(menuColabora.pagina)} style={`display:inline-flex;align-items:center;color:${color.tinta};font-weight:500;text-decoration:none`}>{menuColabora.texto}<IconoDesplegable /></a><div class="ddp r">{menuColabora.submenu.map((sub) => <a href={rutaDe(sub.pagina)} aria-current={actual(sub.pagina)}>{sub.texto}</a>)}</div></div>
+    <div class="dd"><a href={enlace(menuColabora.pagina)} style={`display:inline-flex;align-items:center;color:${color.tinta};font-weight:500;text-decoration:none`}>{t(menuColabora.clave)}<IconoDesplegable /></a><div class="ddp r">{menuColabora.submenu.map((sub) => <a href={enlace(sub.pagina)} aria-current={actual(sub.pagina)}>{t(sub.clave)}</a>)}</div></div>
   </div>
 </header>

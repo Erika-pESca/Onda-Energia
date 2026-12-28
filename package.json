@@ -7,10 +7,16 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node herramientas/i18n/validar.mjs",
     "build": "astro build",
+    "postbuild": "node herramientas/i18n/comprobar-sitio.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "i18n:validar": "node herramientas/i18n/validar.mjs",
+    "i18n:exportar": "node herramientas/i18n/exportar.mjs",
+    "i18n:importar": "node herramientas/i18n/importar.mjs",
+    "i18n:comprobar": "node herramientas/i18n/comprobar-sitio.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",

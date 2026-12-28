@@ -5,6 +5,9 @@
  */
 import { crearEnlazador } from '@scripts/motor/plantilla.js';
 import { temas } from '@data/temas.js';
+import { idiomaDeUrl } from '@i18n/idiomas.js';
+import { crearTraductor } from '@i18n/traductor.js';
+import { rutaDe } from '@data/paginas.js';
 
 interface Props {
   /** Valores calculados por la lógica de la página (estado inicial). */
@@ -13,10 +16,13 @@ interface Props {
 }
 
 const { v, tema = 'luz' } = Astro.props;
+const idioma = idiomaDeUrl(Astro.url);
+const t = crearTraductor(idioma, 'componentes/cookies');
+const enlace = (id: string) => rutaDe(id, idioma);
 const color = temas[tema];
 const { b } = crearEnlazador(v);
 ---
-<div role="region" aria-label="Aviso de cookies" data-aviso-cookies {...b('style', `{{ckB}}`)}>
+<div role="region" aria-label={t('aviso-de-cookies')} data-aviso-cookies {...b('style', `{{ckB}}`)}>
   <div style={`position:absolute;right:32px;top:112px;z-index:60;width:500px;padding:30px;border-radius:30px;background:#fff;border:1px solid ${color.bordeSuave};box-shadow:0 40px 80px -30px rgba(0,0,0,.5);font-family:Outfit,sans-serif`}>
     <div style="display:flex;gap:18px;align-items:flex-start">
       <span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#FCEBDF">
@@ -27,20 +33,20 @@ const { b } = crearEnlazador(v);
           <circle cx="15.5" cy="13.5" r="1.1" style="fill:#B03F0E"></circle>
         </svg>
       </span>
-      <div style="flex:1"><p class="dsp" style={`margin:6px 0 0;font-size:24px;color:${color.tinta}`}>¿Nos dejas usar cookies?</p><p style={`margin:12px 0 0;font-size:16.5px;line-height:1.6;color:${color.textoSecundario}`}>Usamos cookies técnicas para que la web funcione. Con tu permiso, también usaremos cookies de analítica para mejorarla y de marketing para medir nuestras campañas. <a href="/legal/cookies/" style={`color:${color.acento};font-weight:700`}>Más información</a></p></div>
+      <div style="flex:1"><p class="dsp" style={`margin:6px 0 0;font-size:24px;color:${color.tinta}`}>{t('nos-dejas-usar-cookies')}</p><p style={`margin:12px 0 0;font-size:16.5px;line-height:1.6;color:${color.textoSecundario}`}>{t('usamos-cookies-tecnicas-para-que-la-web')} <a href={enlace('legal-cookies')} style={`color:${color.acento};font-weight:700`}>{t('mas-informacion')}</a></p></div>
     </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
-      <button type="button" data-ev-click="ckReject" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.fondoSuave};color:${color.tinta};border:0`}>Rechazar</button>
-      <button type="button" data-ev-click="ckAccept" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.acento};color:#fff;border:0`}>Aceptar</button>
+      <button type="button" data-ev-click="ckReject" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.fondoSuave};color:${color.tinta};border:0`}>{t('rechazar')}</button>
+      <button type="button" data-ev-click="ckAccept" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.acento};color:#fff;border:0`}>{t('aceptar')}</button>
       <div style="grid-column:span 2;display:grid">
-        <button type="button" data-ev-click="ckOpen" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:#fff;color:${color.acento};border:2px solid ${color.iconoTenue}`}>Configurar</button>
+        <button type="button" data-ev-click="ckOpen" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:#fff;color:${color.acento};border:2px solid ${color.iconoTenue}`}>{t('configurar')}</button>
       </div>
     </div>
   </div>
 </div>
 <div {...b('style', `{{ckP}}`)}>
   <div style="position:absolute;inset:0;z-index:70;background:rgba(12,30,35,.55)"></div>
-<div role="dialog" aria-modal="true" aria-label="Configura tus cookies" {...b('style', `position:absolute;left:50%;top:{{ckTop}};z-index:71;transform:translateX(-50%);width:620px;padding:34px;border-radius:32px;background:#fff;box-shadow:0 60px 120px -50px rgba(0,0,0,.7);font-family:Outfit,sans-serif`)}>
+<div role="dialog" aria-modal="true" aria-label={t('configura-tus-cookies')} {...b('style', `position:absolute;left:50%;top:{{ckTop}};z-index:71;transform:translateX(-50%);width:620px;padding:34px;border-radius:32px;background:#fff;box-shadow:0 60px 120px -50px rgba(0,0,0,.7);font-family:Outfit,sans-serif`)}>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
       <div style="display:flex;gap:18px;align-items:flex-start">
         <span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#FCEBDF">
@@ -51,40 +57,40 @@ const { b } = crearEnlazador(v);
             <circle cx="15.5" cy="13.5" r="1.1" style="fill:#B03F0E"></circle>
           </svg>
         </span>
-        <div style="flex:1"><p class="dsp" style={`margin:6px 0 0;font-size:24px;color:${color.tinta}`}>Configura tus cookies</p><p style={`margin:12px 0 0;font-size:16.5px;line-height:1.6;color:${color.textoSecundario}`}>Usamos cookies técnicas para que la web funcione. Con tu permiso, también usaremos cookies de analítica para mejorarla y de marketing para medir nuestras campañas. <a href="/legal/cookies/" style={`color:${color.acento};font-weight:700`}>Más información</a></p></div>
+        <div style="flex:1"><p class="dsp" style={`margin:6px 0 0;font-size:24px;color:${color.tinta}`}>{t('configura-tus-cookies')}</p><p style={`margin:12px 0 0;font-size:16.5px;line-height:1.6;color:${color.textoSecundario}`}>{t('usamos-cookies-tecnicas-para-que-la-web')} <a href={enlace('legal-cookies')} style={`color:${color.acento};font-weight:700`}>{t('mas-informacion')}</a></p></div>
       </div>
-      <button type="button" aria-label="Cerrar" data-ev-click="ckClose" style="flex:none;width:40px;height:40px;border-radius:50%;border:0;background:transparent;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px">
+      <button type="button" aria-label={t('cerrar')} data-ev-click="ckClose" style="flex:none;width:40px;height:40px;border-radius:50%;border:0;background:transparent;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px">
           <path d="M6 6l12 12M18 6L6 18" style={`fill:none;stroke:${color.textoSecundario};stroke-width:2;stroke-linecap:round`}></path>
         </svg></button>
     </div>
 <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
       <div style={`display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 22px;border-radius:18px;background:${color.fondoPanel}`}>
         <div>
-          <p style={`margin:0;font-size:17px;font-weight:700;color:${color.tinta}`}>Técnicas</p>
-          <p style={`margin:4px 0 0;font-size:15px;line-height:1.45;color:${color.textoSecundario}`}>Necesarias para que la web funcione.</p>
+          <p style={`margin:0;font-size:17px;font-weight:700;color:${color.tinta}`}>{t('tecnicas')}</p>
+          <p style={`margin:4px 0 0;font-size:15px;line-height:1.45;color:${color.textoSecundario}`}>{t('necesarias-para-que-la-web-funcione')}</p>
         </div>
-        <span aria-label="Siempre activas" role="img" style={`position:relative;flex:none;width:60px;height:34px;border-radius:999px;background:${color.textoTenue}`}><span style="position:absolute;top:3px;left:29px;width:28px;height:28px;border-radius:50%;background:#fff"></span></span>
+        <span aria-label={t('siempre-activas')} role="img" style={`position:relative;flex:none;width:60px;height:34px;border-radius:999px;background:${color.textoTenue}`}><span style="position:absolute;top:3px;left:29px;width:28px;height:28px;border-radius:50%;background:#fff"></span></span>
       </div>
       <div style={`display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 22px;border-radius:18px;background:${color.fondoPanel}`}>
         <div>
-          <p style={`margin:0;font-size:17px;font-weight:700;color:${color.tinta}`}>Analítica</p>
-          <p style={`margin:4px 0 0;font-size:15px;line-height:1.45;color:${color.textoSecundario}`}>Nos ayudan a saber qué páginas se usan más (Google Analytics).</p>
+          <p style={`margin:0;font-size:17px;font-weight:700;color:${color.tinta}`}>{t('analitica')}</p>
+          <p style={`margin:4px 0 0;font-size:15px;line-height:1.45;color:${color.textoSecundario}`}>{t('nos-ayudan-a-saber-que-paginas-se')}</p>
         </div>
-        <button type="button" role="switch" aria-label="Analítica" {...b('aria-checked', `{{ckAa}}`)} data-ev-click="ckTa" {...b('style', `{{ckAs}}`)}><span {...b('style', `{{ckAk}}`)}></span></button>
+        <button type="button" role="switch" aria-label={t('analitica')} {...b('aria-checked', `{{ckAa}}`)} data-ev-click="ckTa" {...b('style', `{{ckAs}}`)}><span {...b('style', `{{ckAk}}`)}></span></button>
       </div>
       <div style={`display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 22px;border-radius:18px;background:${color.fondoPanel}`}>
         <div>
-          <p style={`margin:0;font-size:17px;font-weight:700;color:${color.tinta}`}>Marketing</p>
-          <p style={`margin:4px 0 0;font-size:15px;line-height:1.45;color:${color.textoSecundario}`}>Miden el resultado de nuestros anuncios.</p>
+          <p style={`margin:0;font-size:17px;font-weight:700;color:${color.tinta}`}>{t('marketing')}</p>
+          <p style={`margin:4px 0 0;font-size:15px;line-height:1.45;color:${color.textoSecundario}`}>{t('miden-el-resultado-de-nuestros-anuncios')}</p>
         </div>
-        <button type="button" role="switch" aria-label="Marketing" {...b('aria-checked', `{{ckMa}}`)} data-ev-click="ckTm" {...b('style', `{{ckMs}}`)}><span {...b('style', `{{ckMk}}`)}></span></button>
+        <button type="button" role="switch" aria-label={t('marketing')} {...b('aria-checked', `{{ckMa}}`)} data-ev-click="ckTm" {...b('style', `{{ckMs}}`)}><span {...b('style', `{{ckMk}}`)}></span></button>
       </div>
     </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
-      <button type="button" data-ev-click="ckReject" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.fondoSuave};color:${color.tinta};border:0`}>Rechazar</button>
-      <button type="button" data-ev-click="ckAccept" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.acento};color:#fff;border:0`}>Aceptar</button>
+      <button type="button" data-ev-click="ckReject" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.fondoSuave};color:${color.tinta};border:0`}>{t('rechazar')}</button>
+      <button type="button" data-ev-click="ckAccept" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.acento};color:#fff;border:0`}>{t('aceptar')}</button>
       <div style="grid-column:span 2;display:grid">
-        <button type="button" data-ev-click="ckSave" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:#fff;color:${color.acento};border:2px solid ${color.iconoTenue}`}>Guardar mi elección</button>
+        <button type="button" data-ev-click="ckSave" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:#fff;color:${color.acento};border:2px solid ${color.iconoTenue}`}>{t('guardar-mi-eleccion')}</button>
       </div>
     </div>
   </div>

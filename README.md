@@ -2,6 +2,7 @@
 
 Web de Onda Energía (luz y gas para pymes, grandes empresas, comunidades y hogares) hecha con [Astro](https://astro.build).
 Es la recreación exacta del prototipo original: mismo diseño, textos, imágenes, animaciones y comportamiento.
+Está disponible en **español, catalán y gallego**.
 
 ## Requisitos
 
@@ -13,9 +14,25 @@ Es la recreación exacta del prototipo original: mismo diseño, textos, imágene
 | --- | --- |
 | `npm install` | Instala las dependencias |
 | `npm run dev` | Servidor de desarrollo en `http://localhost:4321` |
-| `npm run build` | Genera el sitio estático en `dist/` |
+| `npm run build` | Valida las traducciones, genera el sitio en `dist/` y comprueba idiomas y enlaces |
 | `npm run preview` | Sirve `dist/` en local |
 | `npm run check` | Comprueba los tipos con `astro check` |
+| `npm run i18n:validar` | Comprueba que los tres idiomas tienen todos los textos y son coherentes |
+| `npm run i18n:exportar` | Crea `traducciones/revision.csv` para que lo revisen hablantes nativos |
+| `npm run i18n:importar` | Carga `traducciones/revision.csv` revisado en los diccionarios y los valida |
+| `npm run i18n:comprobar` | Revisa `dist/`: idioma de cada página, hreflang, selector de idioma y enlaces |
+
+## Idiomas y URLs
+
+| Idioma | Ejemplo de URL |
+| --- | --- |
+| Español (por defecto) | `/pymes/luz/` |
+| Catalán | `/ca/pymes/luz/` |
+| Gallego | `/gl/pymes/luz/` |
+
+- El selector **ES · CA · GL** de la cabecera lleva siempre a la misma página en el otro idioma.
+- No hay redirección automática por el idioma del navegador: manda la URL.
+- Cada página declara su idioma (`<html lang>`) y enlaza sus otras versiones con `hreflang`.
 
 ## Estructura
 
@@ -23,14 +40,23 @@ Es la recreación exacta del prototipo original: mismo diseño, textos, imágene
 public/
   favicon.svg                  Isotipo de Onda
 src/
-  pages/                       Una página .astro por URL (48 páginas)
-    index.astro                /                       Inicio
-    404.astro                  /404.html               Página no encontrada
-    pymes/ grandes-empresas/ comunidades/ hogares/ colaboradores/
-    sobre-onda/ legal/ gracias/
-    zona-onda.astro · preguntas-frecuentes.astro · atencion-al-cliente.astro · altas-luz-empresas.astro
+  pages/
+    [...ruta].astro            Genera las 144 páginas (48 × 3 idiomas) a partir de src/data/paginas.js
+    404.astro                  Página no encontrada en español (/404.html)
+  vistas/                      Contenido de cada página (una por URL, para los tres idiomas)
+    index.astro · pymes/ · grandes-empresas/ · comunidades/ · hogares/ · colaboradores/ · …
+  i18n/
+    es/ ca/ gl/                Diccionarios con las mismas claves en los tres idiomas
+      paginas/<pagina>.json    Textos de cada página
+      componentes/<nombre>.json  Textos de cabecera, pie, formularios, cookies…
+      navegacion.json          Menú de la cabecera
+      meta.json                Títulos de pestaña y descripción
+      logica.json              Textos que genera el JavaScript (resultados, «Archivo: …»)
+    idiomas.js                 Idiomas del sitio y cómo se deduce el idioma de la URL
+    traductor.js               t('clave'): busca el texto (y detiene la compilación si falta)
+    logica.js                  Textos de la lógica que se usan en el navegador
   layouts/
-    BaseLayout.astro           <head>, fuentes, ClientRouter y lienzo de 1440 px
+    BaseLayout.astro           <head> en el idioma de la página, hreflang, ClientRouter y lienzo de 1440 px
   components/
     comun/                     Cabecera, LogoOnda, PieDePagina, BotonContacto, Cookies
     formularios/               FormularioFactura, FormularioTejado, FormularioCaes, FormularioColaborar
@@ -39,8 +65,8 @@ src/
     secciones/                 Secciones que se repiten (colaboradores, legal)
   imagenes/                    Fotos y logo, por temática (ver abajo)
   data/
-    paginas.js                 Rutas, títulos, variante de color y lógica de cada página
-    navegacion.js              Menús de la cabecera
+    paginas.js                 Ruta, vista, variante de color y lógica de cada página; rutaDe(id, idioma)
+    navegacion.js              Estructura de los menús de la cabecera
     temas.js                   Paletas «luz» (azul) y «gas» (naranja)
   scripts/
     app.js                     Arranque en el navegador (montaje/desmontaje por página)
@@ -51,9 +77,11 @@ src/
   styles/
     base.css                   Estilos comunes
     temas/                     Estilos de cada familia de páginas (15 hojas)
+herramientas/i18n/             Validar, exportar, importar y comprobar las traducciones
+traducciones/                  Hoja de revisión para los nativos (revision.csv)
 ```
 
-Alias de importación (en `tsconfig.json`): `@components`, `@layouts`, `@imagenes`, `@styles`, `@data`, `@scripts`.
+Alias de importación (en `tsconfig.json`): `@components`, `@layouts`, `@vistas`, `@i18n`, `@imagenes`, `@styles`, `@data`, `@scripts`.
 
 ## Imágenes
 
@@ -78,22 +106,41 @@ Astro la publica una única vez en `dist/_astro/` con un nombre con hash (caché
 
 ## Cómo funciona
 
-1. **HTML estático.** Cada página `.astro` contiene su marcado. Al compilar, `valoresIniciales(Logica)` ejecuta la lógica
-   de la página y pinta el estado inicial: el HTML llega completo, sin esperar a JavaScript.
-2. **Estado.** Los atributos que cambian con la interacción se escriben con ``{...b('style', `…{{clave}}…`)}``.
+1. **Una vista, tres idiomas.** Cada archivo de `src/vistas/` contiene el marcado de una página. Los textos se piden con
+   `t('clave')` al diccionario del idioma de la URL (`src/i18n/<idioma>/paginas/<pagina>.json`). Los enlaces internos
+   usan `enlace('id-de-pagina')`, que devuelve la URL en el mismo idioma.
+2. **HTML estático.** Al compilar, `valoresIniciales(Logica, idioma)` ejecuta la lógica de la página y pinta el estado
+   inicial: el HTML llega completo, sin esperar a JavaScript.
+3. **Estado.** Los atributos que cambian con la interacción se escriben con ``{...b('style', `…{{clave}}…`)}``.
    Así se pinta el valor y se guarda la plantilla en `data-b-style`. Los textos usan `{...bt(…)}` y `{txt(…)}`.
-3. **Interacción.** En el navegador, `scripts/app.js` carga la lógica de la página (`data-logica` en `#app`). Los elementos
-   declaran sus manejadores con `data-ev-click`, `data-ev-mousemove`, etc. Cuando cambia el estado, `motor/enlaces.js`
-   actualiza solo los atributos afectados, y así las transiciones CSS se disparan igual que en el original.
-4. **Navegación.** `<ClientRouter />` cambia de página sin recargar (sin animación, como el original), y `prefetch`
+4. **Interacción.** En el navegador, `scripts/app.js` carga la lógica de la página (`data-logica` en `#app`) en su idioma
+   (`data-idioma`). Los elementos declaran sus manejadores con `data-ev-click`, `data-ev-mousemove`, etc. Cuando cambia
+   el estado, `motor/enlaces.js` actualiza solo los atributos afectados, y así las transiciones CSS se disparan igual que
+   en el original.
+5. **Navegación.** `<ClientRouter />` cambia de página sin recargar (sin animación, como el original), y `prefetch`
    precarga al pasar el ratón. La estela del logo se reproduce al entrar en la web y al volver al inicio.
-5. **Escala.** El diseño está maquetado a 1440 px y se escala con `zoom` al ancho de la ventana.
+6. **Escala.** El diseño está maquetado a 1440 px y se escala con `zoom` al ancho de la ventana.
+
+## Traducciones: cómo no fallar
+
+- **Mismas claves en los tres idiomas.** `npm run build` valida antes de compilar y se detiene si falta un texto,
+  si una traducción está vacía o si cambia una etiqueta HTML (`<strong>`, `<span …>`) o un marcador (`{{E_n}}`, `{nombre}`).
+- **Después de compilar** revisa que cada página tiene su idioma, que ningún enlace saca al visitante de su idioma y que el
+  selector lleva a la página equivalente.
+- **Revisión por nativos:**
+  1. `npm run i18n:exportar` crea `traducciones/revision.csv` (se abre con Excel): una fila por texto distinto,
+     con español, catalán, gallego y dónde se usa.
+  2. Los revisores corrigen **solo** las columnas `ca` y `gl`, sin tocar las etiquetas HTML ni los `{{…}}`.
+  3. `npm run i18n:importar` carga los cambios en todos los sitios donde aparece cada texto y valida el resultado.
+- Las traducciones actuales al catalán y al gallego son **borradores** pendientes de esa revisión.
 
 ## Tareas habituales
 
-- **Cambiar un texto:** edítalo en la página de `src/pages/…`, o en el componente si es común (cabecera, pie, formularios…).
-- **Cambiar un enlace del menú:** `src/data/navegacion.js`.
-- **Cambiar una URL:** `ruta` en `src/data/paginas.js` (y renombra el archivo de `src/pages/`).
+- **Cambiar un texto:** edítalo en `src/i18n/<idioma>/…` (en los tres idiomas). Las claves no cambian.
+- **Añadir un texto nuevo:** añade la clave a los diccionarios de `es`, `ca` y `gl`, y úsala con `t('clave')` en la vista.
+- **Cambiar un enlace del menú:** estructura en `src/data/navegacion.js`; texto en `src/i18n/<idioma>/navegacion.json`.
+- **Cambiar una URL:** `ruta` en `src/data/paginas.js` (las de catalán y gallego se derivan solas).
 - **Cambiar colores de luz/gas en los componentes comunes:** `src/data/temas.js`.
 - **Sustituir una foto:** reemplaza el archivo en `src/imagenes/` manteniendo el nombre.
-- **Publicar con sitemap:** pon el dominio en `site` dentro de `astro.config.mjs`.
+- **Publicar:** pon el dominio en `site` dentro de `astro.config.mjs`; así el sitemap y los enlaces `hreflang` usan
+  URLs absolutas.

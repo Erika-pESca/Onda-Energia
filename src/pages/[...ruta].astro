@@ -1,0 +1,27 @@
+---
+/**
+ * Genera todas las páginas del sitio en los tres idiomas a partir de src/data/paginas.js:
+ *   /pymes/luz/ (español) · /ca/pymes/luz/ (catalán) · /gl/pymes/luz/ (gallego)
+ * El contenido de cada página está en src/vistas/. La página 404 en español es src/pages/404.astro.
+ */
+import type { GetStaticPaths } from 'astro';
+import { paginas, rutaDe } from '@data/paginas.js';
+import { idiomas, idiomaPorDefecto } from '@i18n/idiomas.js';
+
+export const getStaticPaths = (() => {
+  const vistas = import.meta.glob<{ default: any }>('../vistas/**/*.astro', { eager: true });
+  return Object.entries(paginas).flatMap(([id, pagina]) =>
+    idiomas
+      .filter((idioma) => !(id === 'error-404' && idioma === idiomaPorDefecto))
+      .map((idioma) => {
+        const vista = vistas[`../vistas/${pagina.vista}.astro`];
+        if (!vista) throw new Error(`Falta la vista src/vistas/${pagina.vista}.astro`);
+        const ruta = rutaDe(id, idioma).replace(/^\/|\/$/g, '');
+        return { params: { ruta: ruta || undefined }, props: { Vista: vista.default } };
+      }),
+  );
+}) satisfies GetStaticPaths;
+
+const { Vista } = Astro.props;
+---
+<Vista />

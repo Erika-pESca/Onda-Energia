@@ -3,14 +3,18 @@
  * Ilustración «la onda de Onda hecha de puntos de luz» (reacciona al ratón).
  * estilo: tamaño/posición (atributo style del <svg>).
  */
+import { idiomaDeUrl } from '@i18n/idiomas.js';
+import { crearTraductor } from '@i18n/traductor.js';
 
 interface Props {
   estilo?: string;
 }
 
 const { estilo } = Astro.props;
+const idioma = idiomaDeUrl(Astro.url);
+const t = crearTraductor(idioma, 'componentes/ilustracion-onda-de-puntos');
 ---
-<svg style={estilo} class="rp" viewBox="0 0 1040 688" aria-label="La onda de Onda hecha de puntos de luz" role="img">
+<svg style={estilo} class="rp" viewBox="0 0 1040 688" aria-label={t('la-onda-de-onda-hecha-de-puntos')} role="img">
   <circle data-x="805" data-y="35" cx="805" cy="35" r="5" style="fill:#7FD3E4"></circle>
   <circle data-x="819" data-y="35" cx="819" cy="35" r="5" style="fill:#3EADC7"></circle>
   <circle data-x="833" data-y="35" cx="833" cy="35" r="5" style="fill:#BFF0FA"></circle>

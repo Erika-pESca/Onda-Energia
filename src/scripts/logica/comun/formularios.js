@@ -5,6 +5,7 @@
  * CFG.home: selector de segmento del inicio · CFG.auto: formulario abierto al cargar.
  */
 import { temas } from '../../../data/temas.js';
+import { textoLogica } from '../../../i18n/logica.js';
 
 export function logicaFormularios(c, CFG, tema = 'luz') {
   const color = temas[tema];
@@ -44,7 +45,7 @@ export function logicaFormularios(c, CFG, tema = 'luz') {
     v[F + '_send'] = (e) => { const root = e.currentTarget.closest('[role=dialog]'); const p = root && root.querySelector('input[data-priv]'); if (p && !p.checked) { c._fm.err = 1; R(); return; } c._fm.done = 1; c._fm.err = 0; R(); };
     v[F + '_err'] = fm.err ? 'display:block;margin:2px 0 0;font-size:14px;font-weight:700;color:#B03F0E' : 'display:none';
     v[F + '_file'] = (e) => { const f = e && e.target && e.target.files && e.target.files[0]; c._fm.fn = f ? f.name : ''; R(); };
-    v[F + '_fn'] = fm.fn ? ('Archivo: ' + fm.fn) : ''; v[F + '_fnS'] = fm.fn ? 'display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid ' + color.bordeArchivo + ';font-size:14.5px;font-weight:600;color:' + color.tinta : 'display:none';
+    v[F + '_fn'] = fm.fn ? textoLogica(c.props.idioma, 'formularios.archivo').replace('{nombre}', fm.fn) : ''; v[F + '_fnS'] = fm.fn ? 'display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid ' + color.bordeArchivo + ';font-size:14.5px;font-weight:600;color:' + color.tinta : 'display:none';
     v[F + '_emp'] = a[2] === '0' ? 'display:none' : 'display:block'; v[F + '_rs2'] = a[1] === '1' ? 'display:block' : 'display:none';
   });
   if (CFG.home) { ['0','1','2'].forEach(k => { const on = c._hs === k; v['hs' + k] = () => { c._hs = k; R(); };
