@@ -3,6 +3,7 @@
  * Formulario emergente «Calcula tu tejado» (autoconsumo, 5 pasos).
  * Lo abren los botones con data-ev-click="fmOpenA".
  */
+import MapaTejado from '@components/comun/MapaTejado.astro';
 import { crearEnlazador } from '@scripts/motor/plantilla.js';
 import { idiomaDeUrl } from '@i18n/idiomas.js';
 import { crearTraductor } from '@i18n/traductor.js';
@@ -16,6 +17,7 @@ interface Props {
 const { v } = Astro.props;
 const idioma = idiomaDeUrl(Astro.url);
 const t = crearTraductor(idioma, 'componentes/formulario-tejado');
+const tMapa = crearTraductor(idioma, 'componentes/mapa-tejado');
 const enlace = (id: string) => rutaDe(id, idioma);
 const { b, bt, txt } = crearEnlazador(v);
 ---
@@ -106,19 +108,15 @@ const { b, bt, txt } = crearEnlazador(v);
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
               <button type="button" data-ev-click="A_nx" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #D5E3E6;background:#fff;color:#16323A;font:600 15px Outfit,sans-serif;cursor:pointer">{t('ahora-no-la-tengo')}</button>
             </div></div>
-          <div {...b('style', `{{A_st3}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">{t('tu-tejado')}</h2><label style="display:block"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">{t('escribe-tu-direccion')}</span><input type="text" placeholder={t('calle-numero-municipio')} style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;box-sizing:border-box"></label>
-<div style="position:relative;height:220px;margin-top:16px;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(45deg,#C7DCE0 0 22px,#BCD4D9 22px 44px)">
-              <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.9)">
-                <p style="margin:0;font-size:13.5px;line-height:1.45;color:#16323A">{t('para-ver-el-mapa-pulsa-cargar-mapa')}</p>
-                <button type="button" style="flex:none;height:42px;padding:0 18px;border-radius:999px;border:0;background:#16323A;color:#fff;font:600 14px Outfit,sans-serif">{t('cargar-mapa')}</button>
-              </div>
-            </div>
+          <div {...b('style', `{{A_st3}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">{t('tu-tejado')}</h2><label style="display:block"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">{t('escribe-tu-direccion')}</span><div style="display:flex;gap:10px"><input type="text" data-tejado-direccion autocomplete="street-address" placeholder={t('calle-numero-municipio')} style="flex:1;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;box-sizing:border-box"><button type="button" data-tejado-buscar-btn style="flex:none;height:52px;padding:0 20px;border-radius:14px;border:0;background:#16323A;color:#fff;font:600 15px Outfit,sans-serif;cursor:pointer;white-space:nowrap">{tMapa('buscar')}</button></div></label>
+<input type="hidden" name="tejado_coordenadas" data-tejado-coords />
+<MapaTejado modo="modal" alto={250} radio={20} />
 <button type="button" data-ev-click="A_nx" style="margin-top:14px;background:none;border:0;padding:0;color:#16323A;font:600 15px Outfit,sans-serif;text-decoration:underline;cursor:pointer">{t('prefiero-no-indicarlo-ahora')}</button></div>
           <div {...b('style', `{{A_st4}}`)}><h2 class="dsp" style="margin:0 0 26px;font-size:38px;line-height:1.1;color:#16323A">{t('tus-datos')}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
               <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">{t('nombre')}</span><input type="text" placeholder={t('tu-nombre')} style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
               <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">{t('email')}</span><input type="email" placeholder={t('tu-email-com')} style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
               <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">{t('telefono')}</span><input type="tel" placeholder="600 000 000" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
-              <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">{t('codigo-postal')}</span><input type="text" placeholder="08001" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
+              <label style="display:block;"><span style="display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:#16323A">{t('codigo-postal')}</span><input type="text" data-tejado-cp placeholder="08001" style="width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #D5E3E6;font:500 16px Outfit,sans-serif;color:#16323A;box-sizing:border-box"></label>
             </div><div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #E3ECEE">
 <label style="display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#2A4148;cursor:pointer">
                 <input type="checkbox" data-priv="A" style="width:20px;height:20px;margin-top:1px;accent-color:#26707D;flex:none">

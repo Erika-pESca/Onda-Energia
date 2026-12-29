@@ -1,0 +1,9 @@
+{
+  "aviso-mapa": "Para ver el mapa, pulsa 'Cargar mapa'. Usa Google Maps, que instala sus propias cookies.",
+  "cargar-mapa": "Cargar mapa",
+  "buscar-direccion": "Escribe tu dirección (calle, número, municipio)",
+  "buscar": "Buscar en Maps",
+  "mi-ubicacion": "Usar mi ubicación",
+  "error-ubicacion": "No se pudo obtener tu ubicación. Escribe tu dirección en el buscador.",
+  "continuar-con-tejado": "Continuar con este tejado"
+}

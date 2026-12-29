@@ -9,6 +9,7 @@ import { aplicarEnlaces } from './motor/enlaces.js';
 import { conectarEventos } from './motor/eventos.js';
 import { ajustarEscala } from './motor/escala.js';
 import { OndaLogoIgnite } from './animaciones/estela-logo.js';
+import { iniciarMapasTejado } from './componentes/mapa-tejado.js';
 
 /** Lógica de cada página, cargada bajo demanda: { './logica/paginas/inicio.js': () => import(...) } */
 const logicas = import.meta.glob('./logica/paginas/*.js');
@@ -53,6 +54,7 @@ async function montarPagina() {
   ajustarEscala(app);
   animarLogo(app);
   limpiezas.push(animarFondo(app));
+  limpiezas.push(iniciarMapasTejado(app));
 
   const cargar = logicas[`./logica/paginas/${app.dataset.logica}.js`];
   if (!cargar) { console.error(`No existe la lógica «${app.dataset.logica}»`); return; }
