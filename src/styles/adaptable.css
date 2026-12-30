@@ -140,6 +140,13 @@ html.con-ventana { overflow: hidden; }
     padding: 8px; box-sizing: border-box; border-radius: 20px; background: #fff; box-shadow: 0 30px 60px -20px rgba(22, 50, 58, .5), 0 0 0 1px rgba(22, 50, 58, .07);
   }
 }
+/* Móviles muy estrechos: el selector de idioma se aprieta para que entre el botón del menú */
+@media (max-width: 365px) {
+  .cab { padding: 0 6px 0 12px !important; }
+  .cab [role='group'] a { min-width: 0 !important; padding-left: 8px !important; padding-right: 8px !important; font-size: 12px !important; }
+  .cab > div:first-child { zoom: .88; }
+  .cab > div { gap: 6px !important; margin-right: 0 !important; }
+}
 .menu-movil a, .menu-movil summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 12px; font: 600 17px Outfit, sans-serif; color: #16323A; text-decoration: none; cursor: pointer; }
 .menu-movil summary { justify-content: space-between; list-style: none; }
 .menu-movil summary::-webkit-details-marker { display: none; }
@@ -164,6 +171,9 @@ html.con-ventana { overflow: hidden; }
 @media (min-width: 901px) { .hc2 .hero-texto { max-width: calc(100% - var(--lado) - min(460px, 34vw) - 7vw - 24px); } .hc2 > div:has(> .pf) { right: max(clamp(32px, 6.6vw, 96px), calc((100% - 1248px) / 2)) !important; width: min(460px, 34vw) !important; } }
 
 /* Inicio */
+/* «¿Prefieres hablar?» + teléfono + WhatsApp: siempre juntos, en su propia línea */
+.hablar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #D7EEF2; }
+.hablar a { white-space: nowrap; }
 @media (max-width: 900px) { .portada-inicio .hero-texto { padding-bottom: 130px; } }
 @media (max-width: 640px) { [data-root] [style*='width:min('] { box-sizing: border-box; } }
 .solo-escritorio { margin-left: 0; }
