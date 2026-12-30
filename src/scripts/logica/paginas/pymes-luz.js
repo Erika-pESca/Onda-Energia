@@ -21,7 +21,7 @@ export default class PaginaPymesLuz extends ComponenteBase {
     const t = this.state.t;
     for (let i = 0; i < 2; i++) { const on = i === t;
       v['t' + i] = () => { if (this.state.t !== i) this.setState({ t: i }); }; v['tS' + i] = on ? 'true' : 'false';
-      v['tZ' + i] = on ? 'background:#F4F9FA' : 'background:#fff'; v['tC' + i] = on ? '#26707D' : '#9DB9BF'; v['tH' + i] = on ? '200px' : '0px';
+      v['tZ' + i] = on ? 'background:#F4F9FA' : 'background:#fff'; v['tC' + i] = on ? '#26707D' : '#6A8B93'; v['tH' + i] = on ? '520px' : '0px';
     }
     const r = this.state.r;
     for (let i = 0; i < 4; i++) { const on = i === r;
@@ -32,7 +32,7 @@ export default class PaginaPymesLuz extends ComponenteBase {
     for (let i = 0; i < 3; i++) { const on = this.state.f === i;
       v['ft' + i] = () => this.setState({ f: this.state.f === i ? -1 : i });
       v['fx' + i] = on ? 'true' : 'false';
-      v['fh' + i] = on ? '260px' : '0px';
+      v['fh' + i] = on ? '520px' : '0px';
       v['fi' + i] = on ? 'background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;transform:rotate(45deg)' : 'background:#EAF3F5;color:#26707D';
     }
 

@@ -7,6 +7,8 @@
  * estado de la lógica de la página (src/scripts/logica/paginas/hogares-kit-solar.js).
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { contacto } from '@data/contacto.js';
+import Foto from '@components/comun/Foto.astro';
 import BotonContacto from '@components/comun/BotonContacto.astro';
 import Cabecera from '@components/comun/Cabecera.astro';
 import Cookies from '@components/comun/Cookies.astro';
@@ -35,7 +37,7 @@ const enlace = (id: string) => rutaDe(id, idioma);
 const v = valoresIniciales(Logica, idioma);
 const { b } = crearEnlazador(v);
 ---
-<BaseLayout pagina="hogares-kit-solar">
+<BaseLayout pagina="hogares-kit-solar" descripcion={t('placas-solares-para-tu-casa-con-o')}>
   <BotonContacto />
 
   <FormularioTejado v={v} />
@@ -45,25 +47,25 @@ const { b } = crearEnlazador(v);
   <Cookies v={v} />
 
   {/* ── Que tu tejado trabaje para ti ── */}
-  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
-<div class="ph" aria-hidden="true" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${tejadoConPanelesSolares.src}') center / cover no-repeat;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}></div>
+  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;min-height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
+<div class="ph" aria-hidden="true" style={`position:absolute;inset:-40px -60px;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}><Foto src={tejadoConPanelesSolares} alt="" prioridad /></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,50,58,.90) 0%,rgba(30,78,88,.78) 44%,rgba(38,112,125,.32) 100%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>&quot;);opacity:.07;mix-blend-mode:overlay"></div>
 <DefinicionesHero estilo="position:absolute" />
-<div style="position:absolute;inset:0;clip-path:url(#wclip);-webkit-clip-path:url(#wclip)">
-      <div class="ph" role="img" aria-label={t('sol-sobre-la-ciudad')} style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${tejadoConPanelesSolares.src}') center / cover no-repeat`}></div>
+<div class="ola-foto">
+      <div class="ph" role="img" aria-label={t('sol-sobre-la-ciudad')} style={`position:absolute;inset:-40px -60px;`}><Foto src={tejadoConPanelesSolares} alt="" prioridad /></div>
     </div>
-<OlasHero estilo="position:absolute;inset:0;width:1440px;height:760px;filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
+<OlasHero estilo="filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
 <Cabecera pagina="hogares-kit-solar" />
-<div style="position:absolute;left:72px;top:190px;width:620px;color:#fff">
+<div class="hero-texto" style="--arriba:190px;--ancho:620px;color:#fff">
 <nav aria-label={t('ruta')} style="font-size:13.5px;margin-bottom:24px"><a href={enlace('inicio')} style="color:#D7EEF2">{t('inicio')}</a><span aria-hidden="true" style="margin:0 8px;opacity:.6">›</span><a href={enlace('hogares')} style="color:#D7EEF2">{t('hogares')}</a></nav>
 <p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
         <IsotipoOnda estilo="width:23px;height:21px;flex:none" />{t('kit-solar-llave-en-mano')}</p>
-<h1 class="dsp" style="margin:22px 0 0;font-size:62px;line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('que-tu-tejado-trabaje-para-ti')}</h1>
+<h1 class="dsp" style="margin:22px 0 0;font-size:var(--f-62);line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('que-tu-tejado-trabaje-para-ti')}</h1>
 <p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">{t('placas-solares-para-tu-casa-con-o')}</p>
-<div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:24px;margin-top:var(--e-34);flex-wrap:wrap">
         <button type="button" data-ev-click="fmOpenA" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('calcula-tu-tejado')}</button>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
         <span style="flex-basis:100%;font-size:14px;color:#D7EEF2">{t('financiacion-hasta-5-anos-25-anos-de')}</span>
@@ -71,32 +73,32 @@ const { b } = crearEnlazador(v);
 </section>
 
   {/* ── Convierte cada rayo en ahorro ── */}
-  <section style="padding:130px 72px 100px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('convierte-cada-rayo-en-ahorro')}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px">
-      <div class="lift" style="padding:30px;border-radius:24px;background:linear-gradient(160deg,#B03F0E,#8E3209);color:#fff"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16)">
+  <section style="padding:var(--e-130) var(--lado) var(--e-100)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('convierte-cada-rayo-en-ahorro')}</h2><div style="display:grid;--cols:repeat(3,minmax(0,1fr));--red:tres-uno;gap:22px;margin-top:var(--e-44)">
+      <div class="lift" style="padding:var(--e-30);border-radius:24px;background:linear-gradient(160deg,#B03F0E,#8E3209);color:#fff"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
             <circle cx="12" cy="12" r="4.2" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
             <path d="M12 16.2a4.2 4.2 0 100-8.4 4.2 4.2 0 000 8.4z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
             <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
           </svg>
-        </span><h3 class="dsp" style="margin:20px 0 0;font-size:20px;color:#fff">{t('la-energia-que-produces-no-la-compras')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#FFF4EC">{t('cada-kwh-de-tus-placas-es-uno')}</p></div>
-      <div class="lift" style="padding:30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
+        </span><h3 class="dsp" style="margin:20px 0 0;font-size:var(--f-20);color:#fff">{t('la-energia-que-produces-no-la-compras')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#FFF4EC">{t('cada-kwh-de-tus-placas-es-uno')}</p></div>
+      <div class="lift" style="padding:var(--e-30);border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
             <circle cx="14.2" cy="10.2" r="5.6" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
             <path d="M12 21a9 9 0 100-18 9 9 0 000 18z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
             <path d="M15.2 8.7a4.2 4.2 0 100 6.6" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
             <path d="M7.6 10.9h5.6M7.6 13.2h5.6" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
           </svg>
-        </span><h3 class="dsp" style="margin:20px 0 0;font-size:20px;color:#16323A">{t('lo-que-te-sobra-no-se-pierde')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#40575F">{t('lo-valoramos-al-precio-del-mercado-omie')}</p></div>
-      <div class="lift" style="padding:30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
+        </span><h3 class="dsp" style="margin:20px 0 0;font-size:var(--f-20);color:#16323A">{t('lo-que-te-sobra-no-se-pierde')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#40575F">{t('lo-valoramos-al-precio-del-mercado-omie')}</p></div>
+      <div class="lift" style="padding:var(--e-30);border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
             <path class="ln" d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" style="stroke-width:1.8"></path>
           </svg>
-        </span><h3 class="dsp" style="margin:20px 0 0;font-size:20px;color:#16323A">{t('ventajas-fiscales')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#40575F">{t('en-2026-hay-una-deduccion-en-el')}</p></div>
+        </span><h3 class="dsp" style="margin:20px 0 0;font-size:var(--f-20);color:#16323A">{t('ventajas-fiscales')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#40575F">{t('en-2026-hay-una-deduccion-en-el')}</p></div>
     </div></section>
 
   {/* ── Llave en mano significa que no te preocupas de nada ── */}
-  <section style="padding:100px 72px;background:linear-gradient(180deg,#FFF6F0,#FFFFFF)"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('llave-en-mano-significa-que-no-te')}</h2>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px">
+  <section style="padding:var(--e-100) var(--lado);background:linear-gradient(180deg,#FFF6F0,#FFFFFF)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('llave-en-mano-significa-que-no-te')}</h2>
+<div style="display:grid;--cols:repeat(4,minmax(0,1fr));--red:dos-uno;gap:18px;margin-top:var(--e-44)">
       <div class="lift" style="padding:24px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -30px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="dsp" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:17px">1</span><h3 class="dsp" style="margin:14px 0 0;font-size:18px;color:#16323A">{t('estudio')}</h3><p style='margin:6px 0 0;font-size:15px;line-height:1.5;color:#40575F'>{t('de-tu-consumo-y-tu-tejado')}</p></div>
       <div class="lift" style="padding:24px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -30px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="dsp" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:17px">2</span><h3 class="dsp" style="margin:14px 0 0;font-size:18px;color:#16323A">{t('placas')}</h3><p style='margin:6px 0 0;font-size:15px;line-height:1.5;color:#40575F'>{t('y-si-lo-eliges-bateria')}</p></div>
       <div class="lift" style="padding:24px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -30px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="dsp" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:17px">3</span><h3 class="dsp" style="margin:14px 0 0;font-size:18px;color:#16323A">{t('instalacion')}</h3><p style='margin:6px 0 0;font-size:15px;line-height:1.5;color:#40575F'>{t('con-nuestro-propio-equipo')}</p></div>
@@ -105,23 +107,23 @@ const { b } = crearEnlazador(v);
       <div class="lift" style="padding:24px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -30px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="dsp" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:17px">6</span><h3 class="dsp" style="margin:14px 0 0;font-size:18px;color:#16323A">{t('financiacion')}</h3><p style='margin:6px 0 0;font-size:15px;line-height:1.5;color:#40575F'>{t('hasta-5-anos')}</p></div>
       <div class="lift" style="padding:24px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -30px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="dsp" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#EB701C,#B03F0E);color:#fff;font-size:17px">7</span><h3 class="dsp" style="margin:14px 0 0;font-size:18px;color:#16323A">{t('garantias')}</h3><p style='margin:6px 0 0;font-size:15px;line-height:1.5;color:#40575F'>{t('25-anos-en-el-material-y-2')}</p></div>
 <div class="lift" style="border-radius:22px;overflow:hidden">
-        <div style="margin:0;height:200px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url('${tecnicoRevisandoPlanosEnAzotea.src}') center / cover no-repeat`}></div></div>
+        <div style="margin:0;height:200px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" aria-hidden="true" style={`width:100%;height:100%;position:relative;`}><Foto src={tecnicoRevisandoPlanosEnAzotea} alt="" /></div></div>
       </div>
     </div></section>
 
   {/* ── Solo placas ── */}
-  <section style="padding:110px 72px">
+  <section style="padding:var(--e-110) var(--lado)">
 <div role="tablist" aria-label={t('opciones')} style="display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#EAF3F5">
       <button type="button" role="tab" {...b('aria-selected', `{{kS0}}`)} data-ev-click="k0" {...b('style', `{{kB0}}`)}>{t('solo-placas')}</button>
       <button type="button" role="tab" {...b('aria-selected', `{{kS1}}`)} data-ev-click="k1" {...b('style', `{{kB1}}`)}>{t('placas-con-bateria')}</button>
     </div>
-<div style="display:grid;grid-template-columns:1fr 560px;gap:56px;margin-top:30px;align-items:center">
+<div style="display:grid;--cols:minmax(0,672fr) minmax(0,560fr);--red:uno-uno;gap:var(--e-56);margin-top:var(--e-30);align-items:center">
 <div>
-        <div {...b('style', `{{kT0}}`)}><h3 class="dsp" style="margin:0;font-size:32px;color:#16323A">{t('solo-placas')}</h3><p style="margin:14px 0 0;font-size:18px;line-height:1.62;color:#2A4148">{t('la-opcion-mas-sencilla-aprovechas-la-energia')}</p><p style="margin:18px 0 0;padding:14px 18px;border-radius:14px;background:#EAF3F5;font-size:16px;color:#16323A">{t('ideal-si-hay-alguien-en-casa-de')}</p></div>
-<div {...b('style', `{{kT1}}`)}><h3 class="dsp" style="margin:0;font-size:32px;color:#16323A">{t('placas-con-bateria')}</h3><p style="margin:14px 0 0;font-size:18px;line-height:1.62;color:#2A4148">{t('guardas-la-energia-del-dia-para-usarla')}</p><p style="margin:18px 0 0;padding:14px 18px;border-radius:14px;background:#FCEBDF;font-size:16px;color:#16323A">{t('ideal-si-consumes-sobre-todo-por-la')}</p></div>
+        <div {...b('style', `{{kT0}}`)}><h3 class="dsp" style="margin:0;font-size:var(--f-32);color:#16323A">{t('solo-placas')}</h3><p style="margin:14px 0 0;font-size:18px;line-height:1.62;color:#2A4148">{t('la-opcion-mas-sencilla-aprovechas-la-energia')}</p><p style="margin:18px 0 0;padding:14px 18px;border-radius:14px;background:#EAF3F5;font-size:16px;color:#16323A">{t('ideal-si-hay-alguien-en-casa-de')}</p></div>
+<div {...b('style', `{{kT1}}`)}><h3 class="dsp" style="margin:0;font-size:var(--f-32);color:#16323A">{t('placas-con-bateria')}</h3><p style="margin:14px 0 0;font-size:18px;line-height:1.62;color:#2A4148">{t('guardas-la-energia-del-dia-para-usarla')}</p><p style="margin:18px 0 0;padding:14px 18px;border-radius:14px;background:#FCEBDF;font-size:16px;color:#16323A">{t('ideal-si-consumes-sobre-todo-por-la')}</p></div>
 <p style="margin:22px 0 0;font-size:15.5px;color:#40575F">{t('no-lo-tienes-claro-elige-quiero-que')}</p>
       </div>
-<div aria-hidden="true" {...b('style', `position:relative;height:340px;border-radius:30px;overflow:hidden;background:{{kBg}};transition:background .6s`)}>
+<div aria-hidden="true" {...b('style', `position:relative;height:var(--h-340);border-radius:30px;overflow:hidden;background:{{kBg}};transition:background .6s`)}>
 <span {...b('style', `position:absolute;right:70px;top:50px;width:84px;height:84px;border-radius:50%;background:{{kOrb}};box-shadow:0 0 0 18px rgba(255,255,255,.12);transition:background .6s`)}></span>
 <svg viewBox="0 0 560 340" style="position:absolute;inset:0;width:100%;height:100%">
           <path d="M90,340 L90,220 L230,140 L370,220 L370,340 Z" style="fill:#16323A"></path>
@@ -143,11 +145,11 @@ const { b } = crearEnlazador(v);
     </div></section>
 
   {/* ── La batería que no ocupa sitio ── */}
-  <section style="position:relative;margin:24px 24px 0;padding:110px 72px;border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#1E4E58 45%,#16323A 100%);color:#fff;overflow:hidden">
-    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:560px;height:370px;opacity:1.0;" /></div>
-    <div style="display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:center">
-      <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:620px">{t('la-bateria-que-no-ocupa-sitio')}</h2><p style="margin:22px 0 0;font-size:18px;line-height:1.62;color:#EAF8FB">{t('en-verano-tus-placas-producen-mas-de')}</p><p style="margin:22px 0 0;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:15.5px;line-height:1.6;color:#EAF8FB">{t('el-descuento-es-sobre-la-energia-la')}</p></div>
-<div aria-hidden="true" style="position:relative;width:180px;height:300px;margin:0 auto;border-radius:32px;border:4px solid rgba(255,255,255,.75);box-sizing:border-box">
+  <section style="position:relative;margin:24px var(--margen) 0;padding:var(--e-110) var(--lado-panel);border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#1E4E58 45%,#16323A 100%);color:#fff;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:min(560px,100%);height:var(--h-370);opacity:1.0;" /></div>
+    <div style="display:grid;--cols:minmax(0,848fr) minmax(0,320fr);--red:uno-uno;gap:var(--e-80);align-items:center">
+      <div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:620px">{t('la-bateria-que-no-ocupa-sitio')}</h2><p style="margin:22px 0 0;font-size:18px;line-height:1.62;color:#EAF8FB">{t('en-verano-tus-placas-producen-mas-de')}</p><p style="margin:22px 0 0;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:15.5px;line-height:1.6;color:#EAF8FB">{t('el-descuento-es-sobre-la-energia-la')}</p></div>
+<div aria-hidden="true" style="position:relative;width:180px;height:var(--h-300);margin:0 auto;border-radius:32px;border:4px solid rgba(255,255,255,.75);box-sizing:border-box">
         <span style="position:absolute;left:60px;top:-18px;width:60px;height:14px;border-radius:6px 6px 0 0;background:rgba(255,255,255,.75)"></span>
         <div style="position:absolute;left:12px;right:12px;bottom:12px;border-radius:22px;background:linear-gradient(180deg,#7FD3E4,#318B9C);animation:fillb 4s cubic-bezier(.22,1,.36,1) infinite alternate"></div>
         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
@@ -162,9 +164,9 @@ const { b } = crearEnlazador(v);
   </section>
 
   {/* ── Marca tu casa en el mapa y empezamos ── */}
-  <section style="padding:110px 72px 40px">
-    <div style="display:grid;grid-template-columns:1fr 680px;gap:56px;align-items:center;padding:48px;border-radius:32px;background:#EAF3F5">
-      <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:520px">{t('marca-tu-casa-en-el-mapa-y')}</h2><p style="margin:20px 0 0;font-size:17.5px;line-height:1.62;color:#2A4148">{t('escribe-tu-direccion-y-senala-tu-tejado')}</p></div>
+  <section style="padding:var(--e-110) var(--lado) var(--e-40)">
+    <div style="display:grid;--cols:minmax(0,464fr) minmax(0,680fr);--red:uno-uno;gap:var(--e-56);align-items:center;padding:var(--e-48);border-radius:32px;background:#EAF3F5">
+      <div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:520px">{t('marca-tu-casa-en-el-mapa-y')}</h2><p style="margin:20px 0 0;font-size:17.5px;line-height:1.62;color:#2A4148">{t('escribe-tu-direccion-y-senala-tu-tejado')}</p></div>
       <MapaTejado modo="seccion" alto={360} radio={24} />
     </div>
   </section>
@@ -172,8 +174,8 @@ const { b } = crearEnlazador(v);
   <SeparadorOnda />
 
   {/* ── Preguntas frecuentes ── */}
-  <section style="display:grid;grid-template-columns:380px 1fr;gap:72px;padding:130px 72px 120px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
-<h2 class="dsp" style="margin:0;font-size:42px;line-height:1.1;letter-spacing:-0.02em;color:#16323A">{t('preguntas-frecuentes')}</h2>
+  <section style="display:grid;--cols:minmax(0,380fr) minmax(0,844fr);--red:uno-uno;gap:var(--e-72);padding:var(--e-130) var(--lado) var(--e-120);background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-42);line-height:1.1;letter-spacing:-0.02em;color:#16323A">{t('preguntas-frecuentes')}</h2>
     <div><div class="fq" style="padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx0}}`)} data-ev-click="ft0" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
           <span style="font-size:17.5px;font-weight:600;color:#16323A">{t('vivo-en-un-piso-puedo-poner-placas')}</span>
           <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi0}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
@@ -196,13 +198,13 @@ const { b } = crearEnlazador(v);
   </section>
 
   {/* ── Que el sol empuje a favor de tu casa ── */}
-  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
-<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
-<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
-<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('que-el-sol-empuje-a-favor-de')}</h2>
-<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+  <section class="cierre" style="--alto:560px;border-radius:32px">
+<Foto src={costaDeVigoYBarcelonaAlAtardecer} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%" />
+<div class="cierre-tarjeta" style="--ancho:620px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-40);line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('que-el-sol-empuje-a-favor-de')}</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:var(--e-28)">
         <button type="button" data-ev-click="fmOpenA" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('calcula-tu-tejado')}</button>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
       </div>

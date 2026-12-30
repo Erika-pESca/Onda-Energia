@@ -1,7 +1,7 @@
 ---
 /**
  * Cabecera flotante (cristal esmerilado) con logo animado, menú principal,
- * selector de idioma y desplegable «Colabora».
+ * selector de idioma y desplegable «Colabora». Por debajo de 1200 px, menú plegable (.menu-movil).
  * Marca como activa la sección y la página actuales, usa la paleta naranja en las páginas de gas
  * y lleva cada idioma a la misma página en ese idioma.
  */
@@ -39,10 +39,10 @@ function estiloPrincipal(item: { pagina: string; seccion?: string; submenu?: unk
 const estiloIdioma = 'display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;';
 const actual = (id: string) => (id === pagina ? 'page' : undefined);
 ---
-<header style="position:absolute;left:24px;right:24px;top:20px;z-index:5;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<header class="cab" style="position:absolute;top:20px;z-index:5;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
   <div style="display:flex;align-items:center;gap:10px;margin-right:10px">
     <a href={enlace('inicio')} aria-label={t('ir-al-inicio')} style="display:inline-flex;line-height:0"><LogoOnda /></a>
-    <span style={`font-size:12px;color:${color.textoLema};padding-left:12px;border-left:1px solid rgba(22,50,58,.18);white-space:nowrap`}>{t('lema')}</span>
+    <span class="cab-lema" style={`font-size:12px;color:${color.textoLema};padding-left:12px;border-left:1px solid rgba(22,50,58,.18);white-space:nowrap`}>{t('lema')}</span>
   </div>
 
   <nav class="nv" aria-label={t('menu-principal')} style="display:flex;gap:12px;font-size:14px;font-weight:500;white-space:nowrap">
@@ -72,6 +72,17 @@ const actual = (id: string) => (id === pagina ? 'page' : undefined);
         >{codigo.toUpperCase()}</a>
       ))}
     </div>
-    <div class="dd"><a href={enlace(menuColabora.pagina)} style={`display:inline-flex;align-items:center;color:${color.tinta};font-weight:500;text-decoration:none`}>{t(menuColabora.clave)}<IconoDesplegable /></a><div class="ddp r">{menuColabora.submenu.map((sub) => <a href={enlace(sub.pagina)} aria-current={actual(sub.pagina)}>{t(sub.clave)}</a>)}</div></div>
+    <div class="dd cab-colabora"><a href={enlace(menuColabora.pagina)} style={`display:inline-flex;align-items:center;color:${color.tinta};font-weight:500;text-decoration:none`}>{t(menuColabora.clave)}<IconoDesplegable /></a><div class="ddp r">{menuColabora.submenu.map((sub) => <a href={enlace(sub.pagina)} aria-current={actual(sub.pagina)}>{t(sub.clave)}</a>)}</div></div>
+    <button type="button" class="cab-boton" aria-expanded="false" aria-controls="menu-movil" aria-label={t('menu-principal')} data-menu>
+      <svg viewBox="0 0 24 24" aria-hidden="true" style={`width:24px;height:24px;fill:none;stroke:${color.tinta};stroke-width:2;stroke-linecap:round`}><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+    </button>
   </div>
+  <nav id="menu-movil" class="menu-movil" aria-label={t('menu-principal')}>
+    {[...menuPrincipal, menuColabora].map((item) => (item.submenu ? (
+      <details name="menu">
+        <summary>{t(item.clave)}</summary>
+        {item.submenu.map((sub) => <a href={enlace(sub.pagina)} aria-current={actual(sub.pagina)}>{t(sub.clave)}</a>)}
+      </details>
+    ) : <a href={enlace(item.pagina)} aria-current={actual(item.pagina)}>{t(item.clave)}</a>))}
+  </nav>
 </header>

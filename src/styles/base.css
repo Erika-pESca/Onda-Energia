@@ -1,39 +1,41 @@
 /* Estilos base comunes a todas las páginas (los de cada página están en styles/temas/). */
+@import './medidas.css';
+
+/* Fuentes servidas desde la propia web (sin Google Fonts: más rápido y sin enviar datos a terceros) */
+@font-face {
+  font-family: 'Sora';
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/sora/files/sora-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2');
+}
+/* Sustitutas con las mismas proporciones: el texto no salta cuando llega la fuente */
+@font-face { font-family: 'Sora sustituta'; src: local('Arial'); size-adjust: 114%; ascent-override: 85%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: 'Outfit sustituta'; src: local('Arial'); size-adjust: 97%; ascent-override: 103%; descent-override: 27%; line-gap-override: 0%; }
+
 :root {
   color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  /* Margen lateral del contenido: 72 px en el diseño, 20 px en el móvil y centrado (1296 px) en monitores grandes */
+  --lado: max(clamp(20px, 5vw, 72px), calc((100% - 1296px) / 2));
+  /* Lo mismo dentro de los paneles redondeados */
+  --lado-panel: max(clamp(20px, 5vw, 72px), calc((100vw - 1296px) / 2 - 24px));
+  /* Separación de los paneles con el borde de la ventana */
+  --margen: clamp(10px, 1.7vw, 24px);
 }
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-  overflow-x: hidden;
-}
-html,
-body {
-  margin: 0;
-  background: #fff;
-}
-body {
-  padding: 0;
-  font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #000;
-}
-img {
-  max-width: 100%;
-}
-[hidden]:not([hidden='until-found' i]) {
-  display: none !important;
-}
-
-/* Lienzo de 1440 px que se escala con zoom (ver scripts/motor/escala.js) */
-#app {
-  width: 1440px;
-  margin: 0;
-  overflow-x: hidden;
-}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; background: #fff; }
+body { padding: 0; font: 14px 'Outfit', 'Outfit sustituta', system-ui, sans-serif; color: #000; }
+img { max-width: 100%; }
+[hidden]:not([hidden='until-found' i]) { display: none !important; }
+#app { width: 100%; margin: 0; overflow-x: clip; }
 
 /* Si las cookies ya se configuraron, el aviso no se pinta ni un instante */
-html[data-cookies='guardadas'] [data-aviso-cookies] {
-  display: none !important;
-}
+html[data-cookies='guardadas'] [data-aviso-cookies] { display: none !important; }

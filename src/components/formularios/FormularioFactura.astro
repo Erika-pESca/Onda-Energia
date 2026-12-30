@@ -4,6 +4,7 @@
  * Lo abren los botones con data-ev-click="fmOpenE".
  */
 import { crearEnlazador } from '@scripts/motor/plantilla.js';
+import { contacto } from '@data/contacto.js';
 import { temas } from '@data/temas.js';
 import { idiomaDeUrl } from '@i18n/idiomas.js';
 import { crearTraductor } from '@i18n/traductor.js';
@@ -31,11 +32,11 @@ const color = temas[tema];
 const { b, bt, txt } = crearEnlazador(v);
 ---
 <div {...b('style', `{{E_ov}}`)}>
-  <div style="position:absolute;inset:0;z-index:80;background:rgba(12,30,35,.55)"></div>
-<div role="dialog" aria-modal="true" aria-label={t('revisa-tu-factura-gratis')} {...b('style', `position:absolute;left:50%;top:{{fmTop}};z-index:81;transform:translateX(-50%);width:1000px;border-radius:34px;background:#fff;overflow:hidden;box-shadow:0 60px 120px -50px rgba(0,0,0,.7);font-family:Outfit,sans-serif`)}>
-<div style="padding:44px 60px 34px">
+  <div style="position:fixed;inset:0;z-index:100;background:rgba(12,30,35,.55)"></div>
+<div role="dialog" tabindex="-1" class="ventana" aria-modal="true" aria-label={t('revisa-tu-factura-gratis')} {...b('style', `--ancho:1000px;border-radius:34px;background:#fff;overflow:hidden;box-shadow:0 60px 120px -50px rgba(0,0,0,.7);font-family:Outfit,sans-serif`)}>
+<div style="padding:var(--e-44) var(--e-60) var(--e-34)">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <p class="dsp" style={`margin:0;font-size:22px;color:${color.acento}`}>{t('revisa-tu-factura-gratis')}</p>
+        <p class="dsp" style={`margin:0;font-size:var(--f-22);color:${color.acento}`}>{t('revisa-tu-factura-gratis')}</p>
         <div style="display:flex;align-items:center;gap:22px">
           <span {...b('style', `{{E_ps}}`)} {...bt(t('paso-de-5'))}>{txt(t('paso-de-5'))}</span>
           <button type="button" aria-label={t('cerrar')} data-ev-click="fmClose" style="width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
@@ -49,8 +50,8 @@ const { b, bt, txt } = crearEnlazador(v);
         </div>
       </div>
 <div {...b('style', `{{E_fm}}`)}>
-        <div style="margin-top:34px">
-          <div {...b('style', `{{E_st0}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:38px;line-height:1.1;color:${color.tinta}`}>{t('que-quieres-revisar')}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="margin-top:var(--e-34)">
+          <div {...b('style', `{{E_st0}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:var(--f-38);line-height:1.1;color:${color.tinta}`}>{t('que-quieres-revisar')}</h2><div style="display:grid;--cols:repeat(3,minmax(0,1fr));--red:tres-uno;gap:16px">
               <button type="button" data-ev-click="E_oc0_0" {...b('aria-pressed', `{{E_op0_0}}`)} {...b('style', `{{E_os0_0}}`)}><span style={`flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:${color.fondoSuave}`}>
                   <IconoOnda estilo={`width:${icono.anchoOnda};height:${icono.altoOnda};flex:none;`} />
                 </span><span style={`flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:${color.tinta};line-height:1.25`}>{t('luz')}</span><span {...b('style', `{{E_rd0_0}}`)}></span></button>
@@ -64,7 +65,7 @@ const { b, bt, txt } = crearEnlazador(v);
                   </span>
                 </span><span style={`flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:${color.tinta};line-height:1.25`}>{t('luz-y-gas')}</span><span {...b('style', `{{E_rd0_2}}`)}></span></button>
             </div></div>
-          <div {...b('style', `{{E_st1}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:38px;line-height:1.1;color:${color.tinta}`}>{t('que-prefieres')}</h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+          <div {...b('style', `{{E_st1}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:var(--f-38);line-height:1.1;color:${color.tinta}`}>{t('que-prefieres')}</h2><div style="display:grid;--cols:repeat(2,minmax(0,1fr));--red:dos-uno;gap:16px">
               <button type="button" data-ev-click="E_oc1_0" {...b('aria-pressed', `{{E_op1_0}}`)} {...b('style', `{{E_os1_0}}`)}><span style={`flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:${color.fondoSuave}`}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
                     <circle cx="6" cy="17" r="3" style="fill:#EB701C;opacity:.3;stroke:none"></circle>
@@ -81,7 +82,7 @@ const { b, bt, txt } = crearEnlazador(v);
                   </svg>
                 </span><span style={`flex:1;text-align:left;font:700 18px Outfit,sans-serif;color:${color.tinta};line-height:1.25`}>{t('estudio-completo-de-mi-factura')}</span><span {...b('style', `{{E_rd1_1}}`)}></span></button>
             </div></div>
-          <div {...b('style', `{{E_st2}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:38px;line-height:1.1;color:${color.tinta}`}>{t('para-quien-es')}</h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+          <div {...b('style', `{{E_st2}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:var(--f-38);line-height:1.1;color:${color.tinta}`}>{t('para-quien-es')}</h2><div style="display:grid;--cols:repeat(2,minmax(0,1fr));--red:dos-uno;gap:16px">
               <button type="button" data-ev-click="E_oc2_0" {...b('aria-pressed', `{{E_op2_0}}`)} {...b('style', `{{E_os2_0}}`)}><span style={`flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:${color.fondoSuave}`}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
                     <path d="M3 11l9-7 9 7v1H3z" style="fill:#EB701C;opacity:.3;stroke:none"></path>
@@ -114,14 +115,14 @@ const { b, bt, txt } = crearEnlazador(v);
             </div><div {...b('style', `{{E_sb2}}`)}>
               <div style="margin-top:22px;padding:22px;border-radius:20px;background:#FCEBDF">
                 <p style={`margin:0 0 14px;font-size:17px;font-weight:700;color:${color.tinta}`}>{t('te-interesa-tambien-un-ppa-contrato-de')}</p>
-                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+                <div style="display:grid;--cols:repeat(3,minmax(0,1fr));--red:tres-uno;gap:12px">
                   <button type="button" data-ev-click="E_oc2_s0" {...b('aria-pressed', `{{E_op2_s0}}`)} {...b('style', `{{E_os2_s0}}`)}>{t('si')}</button>
                   <button type="button" data-ev-click="E_oc2_s1" {...b('aria-pressed', `{{E_op2_s1}}`)} {...b('style', `{{E_os2_s1}}`)}>{t('no')}</button>
                   <button type="button" data-ev-click="E_oc2_s2" {...b('aria-pressed', `{{E_op2_s2}}`)} {...b('style', `{{E_os2_s2}}`)}>{t('quiero-informacion')}</button>
                 </div>
               </div>
             </div></div>
-          <div {...b('style', `{{E_st3}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:38px;line-height:1.1;color:${color.tinta}`}>{t('adjunta-tu-factura')}</h2><label style={`display:block;padding:34px;border-radius:22px;border:2px dashed ${color.bordeArchivo};background:${color.fondoClaro};text-align:center;cursor:pointer`}><input type="file" accept="image/*,.pdf" data-ev-change="E_file" style="position:absolute;width:1px;height:1px;opacity:0"><span style={`display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,${color.acentoVivo},${color.acento})`}>
+          <div {...b('style', `{{E_st3}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:var(--f-38);line-height:1.1;color:${color.tinta}`}>{t('adjunta-tu-factura')}</h2><label style={`display:block;padding:var(--e-34);border-radius:22px;border:2px dashed ${color.bordeArchivo};background:${color.fondoClaro};text-align:center;cursor:pointer`}><input name="factura" type="file" accept="image/*,.pdf" data-ev-change="E_file" style="position:absolute;width:1px;height:1px;opacity:0"><span style={`display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,${color.acentoVivo},${color.acento})`}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px">
                   <rect x="4" y="17" width="16" height="3" rx="1" style="fill:#FFFFFF;opacity:.24;stroke:none"></rect>
                   <path d="M12 16V4.5M7.5 9l4.5-4.5L16.5 9" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
@@ -131,44 +132,45 @@ const { b, bt, txt } = crearEnlazador(v);
 <span style={`display:block;margin-top:14px;font-size:18px;font-weight:700;color:${color.tinta}`}>{t('adjunta-tu-factura')}</span><span style="display:block;margin-top:4px;font-size:15px;color:#5F6672">{t('archivo-o-foto-con-el-movil')}</span><span {...b('style', `{{E_fnS}}`)} {...bt(`{{E_fn}}`)}>{txt(`{{E_fn}}`)}</span></label>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
               <button type="button" data-ev-click="E_nx" style={`height:46px;padding:0 20px;border-radius:999px;border:1.5px solid ${color.borde};background:#fff;color:${color.tinta};font:600 15px Outfit,sans-serif;cursor:pointer`}>{t('ahora-no-la-tengo')}</button>
-              <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style={`display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid ${color.borde};background:#fff;color:${color.tinta};font:600 15px Outfit,sans-serif;text-decoration:none`}>
+              <a href={contacto.whatsapp} target="_blank" rel="noopener" style={`display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid ${color.borde};background:#fff;color:${color.tinta};font:600 15px Outfit,sans-serif;text-decoration:none`}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px">
                   <path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1z" style={`fill:none;stroke:${color.acento};stroke-width:1.8;stroke-linejoin:round`}></path>
                 </svg>{t('mandala-por-whatsapp')}</a>
             </div></div>
-          <div {...b('style', `{{E_st4}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:38px;line-height:1.1;color:${color.tinta}`}>{t('tus-datos')}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('nombre')}</span><input type="text" placeholder={t('tu-nombre')} style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
-              <label {...b('style', `{{E_emp}};`)}><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('empresa-o-comunidad')}</span><input type="text" placeholder={t('nombre-de-la-empresa-o-comunidad')} style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
-              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('email')}</span><input type="email" placeholder={t('tu-email-com')} style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
-              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('telefono')}</span><input type="tel" placeholder="600 000 000" style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
-              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('codigo-postal')}</span><input type="text" placeholder="08001" style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
+          <div {...b('style', `{{E_st4}}`)}><h2 class="dsp" style={`margin:0 0 26px;font-size:var(--f-38);line-height:1.1;color:${color.tinta}`}>{t('tus-datos')}</h2><div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:14px">
+              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('nombre')}</span><input name="nombre" autocomplete="name" type="text" placeholder={t('tu-nombre')} style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
+              <label {...b('style', `{{E_emp}};`)}><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('empresa-o-comunidad')}</span><input name="empresa" autocomplete="organization" type="text" placeholder={t('nombre-de-la-empresa-o-comunidad')} style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
+              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('email')}</span><input name="email" autocomplete="email" type="email" placeholder={t('tu-email-com')} style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
+              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('telefono')}</span><input name="telefono" autocomplete="tel" type="tel" placeholder="600 000 000" style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
+              <label style="display:block;"><span style={`display:block;margin-bottom:6px;font-size:14.5px;font-weight:600;color:${color.tinta}`}>{t('codigo-postal')}</span><input name="cp" autocomplete="postal-code" type="text" placeholder="08001" style={`width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid ${color.borde};font:500 16px Outfit,sans-serif;color:${color.tinta};box-sizing:border-box`}></label>
             </div><div style={`display:flex;flex-direction:column;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid ${color.bordeSuave}`}>
 <label style={`display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:${color.textoMedio};cursor:pointer`}>
-                <input type="checkbox" data-priv="E" style={`width:20px;height:20px;margin-top:1px;accent-color:${color.acento};flex:none`}>
+                <input name="consentimiento" type="checkbox" data-priv="E" style={`width:20px;height:20px;margin-top:1px;accent-color:${color.acento};flex:none`}>
                 <span>{t('he-leido-y-acepto-la')} <a href={enlace('legal-privacidad')} style={`color:${color.tinta};font-weight:600`}>{t('politica-de-privacidad')}</a>. <span style="color:#B03F0E">{t('obligatorio')}</span></span>
               </label>
 <label style={`display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:${color.textoMedio};cursor:pointer`}>
-                <input type="checkbox" style={`width:20px;height:20px;margin-top:1px;accent-color:${color.acento};flex:none`}>
+                <input name="llamar" type="checkbox" style={`width:20px;height:20px;margin-top:1px;accent-color:${color.acento};flex:none`}>
                 <span>{t('quiero-que-me-llameis')}</span>
               </label>
 <label style={`display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:${color.textoMedio};cursor:pointer`}>
-                <input type="checkbox" style={`width:20px;height:20px;margin-top:1px;accent-color:${color.acento};flex:none`}>
+                <input name="comercial" type="checkbox" style={`width:20px;height:20px;margin-top:1px;accent-color:${color.acento};flex:none`}>
                 <span>{t('quiero-recibir-comunicaciones-comerciales-de-ond')}</span>
               </label>
-<p {...b('style', `{{E_err}}`)}>{t('para-enviar-el-formulario-acepta-la-politica')}</p>
+<p role="alert" {...b('style', `{{E_err}}`)} {...bt(`{{E_msg}}`)}>{txt(`{{E_msg}}`)}</p>
+<input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr">
             </div></div>
         </div>
       </div>
 <div {...b('style', `{{E_dn}}`)}>
-        <div style="text-align:center;padding:30px 0 10px"><div style="display:flex;justify-content:center;margin-bottom:18px">
+        <div style="text-align:center;padding:var(--e-30) 0 10px"><div style="display:flex;justify-content:center;margin-bottom:18px">
             <svg viewBox="0 0 24 24" aria-hidden="true" style="width:72px;height:72px">
               <circle cx="12" cy="12" r="11" style={`fill:${color.fondoSuave}`}></circle>
               <path d="M7 12.5l3.5 3.5L17 9" style={`fill:none;stroke:${color.acento};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round`}></path>
             </svg>
-          </div><h2 class="dsp" style={`margin:0;font-size:36px;line-height:1.1;color:${color.tinta}`}>{t('hecho-tu-factura-ya-esta-en-buenas')}</h2><p style={`margin:16px auto 0;font-size:18px;line-height:1.6;color:${color.textoSecundario};max-width:620px`}>{t('hemos-recibido-tu-solicitud-un-gestor-de')}</p></div>
+          </div><h2 class="dsp" style={`margin:0;font-size:var(--f-36);line-height:1.1;color:${color.tinta}`}>{t('hecho-tu-factura-ya-esta-en-buenas')}</h2><p style={`margin:16px auto 0;font-size:18px;line-height:1.6;color:${color.textoSecundario};max-width:620px`}>{t('hemos-recibido-tu-solicitud-un-gestor-de')}</p></div>
       </div>
     </div>
-<div style={`padding:26px 60px 30px;background:${color.fondoPanel};border-top:1px solid ${color.bordeSuave}`}>
+<div style={`padding:26px var(--e-60) var(--e-30);background:${color.fondoPanel};border-top:1px solid ${color.bordeSuave}`}>
 <div {...b('style', `{{E_fm}}`)}>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <button type="button" data-ev-click="E_bk" {...b('style', `{{E_bkS}}`)}>{t('atras')}</button>
@@ -176,20 +178,20 @@ const { b, bt, txt } = crearEnlazador(v);
             <button type="button" data-ev-click="E_nx" {...b('style', `{{E_nxS}}`)}>{t('siguiente')} <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;margin-left:8px;vertical-align:-4px">
                 <path d="M5 12h14M13 6l6 6-6 6" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"></path>
               </svg></button>
-            <button type="button" data-ev-click="E_send" {...b('style', `{{E_sdS}}`)}>{t('enviar')}</button>
+            <button type="button" data-ev-click="E_send" {...b('style', `{{E_sdS}}`)} {...b('aria-disabled', `{{E_env}}`)} {...bt(`{{E_btn}}`)}>{txt(`{{E_btn}}`)}</button>
           </div>
         </div>
       </div>
 <div {...b('style', `{{E_dn}}`)}>
         <div style="display:flex;justify-content:center">
-          <button type="button" data-ev-click="fmClose" style="height:56px;padding:0 30px;border-radius:999px;border:0;background:#B03F0E;color:#fff;font:800 17px Sora,sans-serif;cursor:pointer">{t('cerrar')}</button>
+          <button type="button" data-ev-click="fmClose" style="height:56px;padding:0 var(--e-30);border-radius:999px;border:0;background:#B03F0E;color:#fff;font:800 17px Sora,sans-serif;cursor:pointer">{t('cerrar')}</button>
         </div>
       </div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;font-size:16px">
-        <div style={`display:flex;align-items:center;gap:22px;color:${color.textoSecundario}`}>{t('prefieres-hablar')}<a href="tel:+34900000000" style={`color:${color.acento};font-weight:700;text-decoration:none`}><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px">
+        <div style={`display:flex;align-items:center;gap:22px;color:${color.textoSecundario}`}>{t('prefieres-hablar')}<a href={contacto.telefono} style={`color:${color.acento};font-weight:700;text-decoration:none`}><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px">
               <path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z" style={`fill:none;stroke:${color.acento};stroke-width:1.8;stroke-linejoin:round`}></path>
             </svg>{t('llamanos')}</a>
-          <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style={`color:${color.acento};font-weight:700;text-decoration:none`}><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px">
+          <a href={contacto.whatsapp} target="_blank" rel="noopener" style={`color:${color.acento};font-weight:700;text-decoration:none`}><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px">
               <path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1z" style={`fill:none;stroke:${color.acento};stroke-width:1.8;stroke-linejoin:round`}></path>
             </svg>{t('whatsapp')}</a>
         </div>

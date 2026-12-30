@@ -56,7 +56,7 @@ src/
     traductor.js               t('clave'): busca el texto (y detiene la compilación si falta)
     logica.js                  Textos de la lógica que se usan en el navegador
   layouts/
-    BaseLayout.astro           <head> en el idioma de la página, hreflang, ClientRouter y lienzo de 1440 px
+    BaseLayout.astro           <head> en el idioma de la página, datos para buscadores y ClientRouter
   components/
     comun/                     Cabecera, LogoOnda, PieDePagina, BotonContacto, Cookies
     formularios/               FormularioFactura, FormularioTejado, FormularioCaes, FormularioColaborar
@@ -70,7 +70,7 @@ src/
     temas.js                   Paletas «luz» (azul) y «gas» (naranja)
   scripts/
     app.js                     Arranque en el navegador (montaje/desmontaje por página)
-    motor/                     Plantillas {{ }}, enlaces de estado, eventos, escala y clase base
+    motor/                     Plantillas {{ }}, enlaces de estado, eventos, menú del móvil, ventanas y clase base
     logica/comun/              Cookies, formularios por pasos y efectos de ratón
     logica/paginas/            Estado de cada página (pestañas, acordeones, calculadoras…)
     animaciones/estela-logo.js Animación «la estela que enciende la marca»
@@ -119,7 +119,9 @@ Astro la publica una única vez en `dist/_astro/` con un nombre con hash (caché
    en el original.
 5. **Navegación.** `<ClientRouter />` cambia de página sin recargar (sin animación, como el original), y `prefetch`
    precarga al pasar el ratón. La estela del logo se reproduce al entrar en la web y al volver al inicio.
-6. **Escala.** El diseño está maquetado a 1440 px y se escala con `zoom` al ancho de la ventana.
+6. **Diseño adaptable.** El diseño es de 1440 px y se adapta a cualquier ancho. `styles/medidas.css` tiene los tamaños
+   de letra (`--f-*`), espacios (`--e-*`) y alturas (`--h-*`), que crecen solos; `styles/adaptable.css`, los cambios de
+   disposición en tablet y móvil. En las rejillas, `--cols` son las columnas de escritorio y `--red` cómo se reducen.
 
 ## Traducciones: cómo no fallar
 
@@ -144,3 +146,13 @@ Astro la publica una única vez en `dist/_astro/` con un nombre con hash (caché
 - **Sustituir una foto:** reemplaza el archivo en `src/imagenes/` manteniendo el nombre.
 - **Publicar:** pon el dominio en `site` dentro de `astro.config.mjs`; así el sitemap y los enlaces `hreflang` usan
   URLs absolutas.
+
+## Publicar
+
+- **Web pública:** `SITE_URL=https://dominio.com npm run build` y se sube el contenido de `dist/`. Sin `SITE_URL` no hay sitemap ni URL canónicas.
+- **Copia de revisión (no se indexa):** `npm run build:revision -- https://new.dominio.com`.
+- **Teléfono y WhatsApp:** `src/data/contacto.js` (ahora son números de ejemplo).
+- **Formularios:** envían a `public/api/enviar-formulario.php` (PHP 8.1+, Resend o SMTP). La configuración va fuera de
+  `public_html`: copiar `config/onda-forms-config.example.php` como `onda-forms-config.php` y rellenarla. Nunca se sube
+  al repositorio. Mientras no exista, el formulario avisa de que no se ha podido enviar.
+- En `npm run dev` no hay PHP: los formularios muestran ese mismo aviso.

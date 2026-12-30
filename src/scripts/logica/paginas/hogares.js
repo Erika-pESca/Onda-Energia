@@ -14,7 +14,7 @@ export default class PaginaHogares extends ComponenteBase {
     for (let i = 0; i < 5; i++) { const on = this.state.f === i;
       v['ft' + i] = () => this.setState({ f: this.state.f === i ? -1 : i });
       v['fx' + i] = on ? 'true' : 'false';
-      v['fh' + i] = on ? '260px' : '0px';
+      v['fh' + i] = on ? '520px' : '0px';
       v['fi' + i] = on ? 'background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;transform:rotate(45deg)' : 'background:#EAF3F5;color:#26707D';
     }
     Object.assign(v, efectoHero()); Object.assign(v, logicaCookies(this)); Object.assign(v, logicaFormularios(this, {"forms": ["E"], "pre": {"E": {"2": "0"}}, "home": false, "auto": null})); return v; } }

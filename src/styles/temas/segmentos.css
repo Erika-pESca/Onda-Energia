@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #16323A;outline-offset:3p
 @keyframes drawB{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .hb .ph{transform:translate(calc(var(--px,0) * -34px),calc(var(--py,0) * -22px));transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .hb .ol{transform:translate(calc(var(--px,0) * 10px),calc(var(--py,0) * 7px));transition:transform .6s cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:reduce){.hb *{animation:none !important;transition:none !important;transform:none !important}}
+@media (prefers-reduced-motion:reduce){.hb *:not(svg *){animation:none !important;transition:none !important;transform:none !important}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 
 .dd{position:relative;display:flex;align-items:center;height:68px}

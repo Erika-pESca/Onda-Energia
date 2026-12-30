@@ -1,0 +1,248 @@
+{
+  "comunes": {
+    "consentimiento": [
+      "Política de privacidad",
+      10
+    ],
+    "llamar": [
+      "Quiere que le llamen",
+      10
+    ],
+    "comercial": [
+      "Acepta comunicaciones comerciales",
+      10
+    ],
+    "idioma": [
+      "Idioma",
+      5
+    ],
+    "pagina": [
+      "Página",
+      200
+    ]
+  },
+  "formatos": {
+    "pdf": {
+      "extensiones": [
+        "pdf"
+      ],
+      "mime": [
+        "application/pdf"
+      ]
+    },
+    "jpg": {
+      "extensiones": [
+        "jpg",
+        "jpeg"
+      ],
+      "mime": [
+        "image/jpeg"
+      ]
+    },
+    "png": {
+      "extensiones": [
+        "png"
+      ],
+      "mime": [
+        "image/png"
+      ]
+    },
+    "webp": {
+      "extensiones": [
+        "webp"
+      ],
+      "mime": [
+        "image/webp"
+      ]
+    },
+    "heic": {
+      "extensiones": [
+        "heic",
+        "heif"
+      ],
+      "mime": [
+        "image/heic",
+        "image/heif"
+      ]
+    }
+  },
+  "tipos": {
+    "factura": {
+      "nombre": "Revisa tu factura",
+      "obligatorios": [
+        "nombre",
+        "consentimiento"
+      ],
+      "campos": {
+        "nombre": [
+          "Nombre",
+          120
+        ],
+        "email": [
+          "Email",
+          160
+        ],
+        "telefono": [
+          "Teléfono",
+          30
+        ],
+        "empresa": [
+          "Empresa o comunidad",
+          160
+        ],
+        "cp": [
+          "Código postal",
+          10
+        ],
+        "respuestas": [
+          "Respuestas",
+          2500
+        ]
+      },
+      "archivos": {
+        "factura": {
+          "etiqueta": "Factura",
+          "tipos": [
+            "pdf",
+            "jpg",
+            "png",
+            "webp",
+            "heic"
+          ]
+        }
+      }
+    },
+    "tejado": {
+      "nombre": "Calcula tu tejado",
+      "obligatorios": [
+        "nombre",
+        "consentimiento"
+      ],
+      "campos": {
+        "nombre": [
+          "Nombre",
+          120
+        ],
+        "email": [
+          "Email",
+          160
+        ],
+        "telefono": [
+          "Teléfono",
+          30
+        ],
+        "cp": [
+          "Código postal",
+          10
+        ],
+        "direccion": [
+          "Dirección",
+          250
+        ],
+        "tejado_coordenadas": [
+          "Punto del tejado",
+          80
+        ],
+        "respuestas": [
+          "Respuestas",
+          2500
+        ]
+      },
+      "archivos": {
+        "factura": {
+          "etiqueta": "Factura",
+          "tipos": [
+            "pdf",
+            "jpg",
+            "png",
+            "webp",
+            "heic"
+          ]
+        }
+      }
+    },
+    "caes": {
+      "nombre": "CAEs",
+      "obligatorios": [
+        "nombre",
+        "consentimiento"
+      ],
+      "campos": {
+        "nombre": [
+          "Nombre",
+          120
+        ],
+        "email": [
+          "Email",
+          160
+        ],
+        "telefono": [
+          "Teléfono",
+          30
+        ],
+        "empresa": [
+          "Empresa o comunidad",
+          160
+        ],
+        "fecha": [
+          "Fecha de la mejora",
+          30
+        ],
+        "respuestas": [
+          "Respuestas",
+          2500
+        ]
+      },
+      "archivos": {
+        "factura": {
+          "etiqueta": "Factura",
+          "tipos": [
+            "pdf",
+            "jpg",
+            "png",
+            "webp",
+            "heic"
+          ]
+        }
+      }
+    },
+    "colaborar": {
+      "nombre": "Quiero colaborar",
+      "obligatorios": [
+        "nombre",
+        "consentimiento"
+      ],
+      "campos": {
+        "nombre": [
+          "Nombre",
+          120
+        ],
+        "email": [
+          "Email",
+          160
+        ],
+        "telefono": [
+          "Teléfono",
+          30
+        ],
+        "empresa": [
+          "Empresa o comunidad",
+          160
+        ],
+        "zona": [
+          "Zona",
+          120
+        ],
+        "mensaje": [
+          "Mensaje",
+          3000
+        ],
+        "respuestas": [
+          "Respuestas",
+          2500
+        ]
+      },
+      "archivos": {}
+    }
+  }
+}

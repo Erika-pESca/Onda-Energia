@@ -7,6 +7,8 @@
  * estado de la lógica de la página (src/scripts/logica/paginas/comunidades-luz.js).
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { contacto } from '@data/contacto.js';
+import Foto from '@components/comun/Foto.astro';
 import BotonContacto from '@components/comun/BotonContacto.astro';
 import Cabecera from '@components/comun/Cabecera.astro';
 import Cookies from '@components/comun/Cookies.astro';
@@ -33,7 +35,7 @@ const enlace = (id: string) => rutaDe(id, idioma);
 const v = valoresIniciales(Logica, idioma);
 const { b } = crearEnlazador(v);
 ---
-<BaseLayout pagina="comunidades-luz">
+<BaseLayout pagina="comunidades-luz" descripcion={t('revisamos-gratis-la-potencia-y-el-precio')}>
   <BotonContacto />
 
   <FormularioFactura v={v} />
@@ -41,74 +43,74 @@ const { b } = crearEnlazador(v);
   <Cookies v={v} />
 
   {/* ── La luz del portal, el ascensor y el garaje, por fin bien ajustada ── */}
-  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
-<div class="ph" aria-hidden="true" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${portalDeEdificioConAscensor.src}') center / cover no-repeat;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}></div>
+  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;min-height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
+<div class="ph" aria-hidden="true" style={`position:absolute;inset:-40px -60px;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}><Foto src={portalDeEdificioConAscensor} alt="" prioridad /></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,50,58,.90) 0%,rgba(30,78,88,.78) 44%,rgba(38,112,125,.32) 100%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>&quot;);opacity:.07;mix-blend-mode:overlay"></div>
 <DefinicionesHero estilo="position:absolute" />
-<div style="position:absolute;inset:0;clip-path:url(#wclip);-webkit-clip-path:url(#wclip)">
-      <div class="ph" role="img" aria-label={t('portal-de-un-edificio-con-ascensor')} style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${portalDeEdificioConAscensor.src}') center / cover no-repeat`}></div>
+<div class="ola-foto">
+      <div class="ph" role="img" aria-label={t('portal-de-un-edificio-con-ascensor')} style={`position:absolute;inset:-40px -60px;`}><Foto src={portalDeEdificioConAscensor} alt="" prioridad /></div>
     </div>
-<OlasHero estilo="position:absolute;inset:0;width:1440px;height:760px;filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
+<OlasHero estilo="filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
 <Cabecera pagina="comunidades-luz" />
-<div style="position:absolute;left:72px;top:190px;width:620px;color:#fff">
+<div class="hero-texto" style="--arriba:190px;--ancho:620px;color:#fff">
 <nav aria-label={t('ruta')} style="font-size:13.5px;margin-bottom:24px"><a href={enlace('inicio')} style="color:#D7EEF2">{t('inicio')}</a><span aria-hidden="true" style="margin:0 8px;opacity:.6">›</span><a href={enlace('comunidades')} style="color:#D7EEF2">{t('comunidades')}</a></nav>
 <p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
         <IconoOnda estilo="width:28.8px;height:21.0px;flex:none;" />{t('luz-para-comunidades-de-vecinos')}</p>
-<h1 class="dsp" style="margin:22px 0 0;font-size:50px;line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('la-luz-del-portal-el-ascensor-y')}</h1>
+<h1 class="dsp" style="margin:22px 0 0;font-size:var(--f-50);line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('la-luz-del-portal-el-ascensor-y')}</h1>
 <p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">{t('revisamos-gratis-la-potencia-y-el-precio')}</p>
-<div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:24px;margin-top:var(--e-34);flex-wrap:wrap">
         <button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('compara-la-tarifa-de-mi-comunidad')}</button>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
       </div></div>
 </section>
 
   {/* ── Cuatro cosas que miramos en la factura de tu comunidad ── */}
-  <section style="padding:130px 72px 110px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('cuatro-cosas-que-miramos-en-la-factura')}</h2>
-<div style="display:grid;grid-template-columns:1fr 560px;gap:40px;margin-top:48px;align-items:stretch">
-<div role="tablist" aria-label={t('lo-que-revisamos')} style="display:flex;flex-direction:column;gap:10px">
-        <div role="tab" tabindex="0" {...b('aria-selected', `{{oS0}}`)} data-ev-mouseenter="o0" data-ev-click="o0" data-ev-focus="o0" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ0}};transition:background .3s,box-shadow .3s`)}>
+  <section style="padding:var(--e-130) var(--lado) var(--e-110)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('cuatro-cosas-que-miramos-en-la-factura')}</h2>
+<div style="display:grid;--cols:minmax(0,672fr) minmax(0,560fr);--red:uno-uno;gap:var(--e-40);margin-top:var(--e-48);align-items:stretch">
+<div role="group" aria-label={t('lo-que-revisamos')} style="display:flex;flex-direction:column;gap:10px">
+        <div role="button" tabindex="0" {...b('aria-pressed', `{{oS0}}`)} data-ev-mouseenter="o0" data-ev-click="o0" data-ev-focus="o0" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ0}};transition:background .3s,box-shadow .3s`)}>
           <div style="display:flex;align-items:center;gap:14px">
             <span class="dsp" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;{{oN0}};font-size:16px`)}>1</span>
-            <h3 class="dsp" style="margin:0;font-size:21px;color:#16323A">{t('la-potencia')}</h3>
+            <h3 class="dsp" style="margin:0;font-size:var(--f-21);color:#16323A">{t('la-potencia')}</h3>
           </div>
           <div {...b('style', `overflow:hidden;max-height:{{oH0}};transition:max-height .5s`)}>
-            <p style="margin:10px 0 0 50px;font-size:16.5px;line-height:1.55;color:#40575F">{t('ajustada-a-lo-que-necesitan-el-ascensor')}</p>
+            <p style="margin:10px 0 0 var(--e-50);font-size:16.5px;line-height:1.55;color:#40575F">{t('ajustada-a-lo-que-necesitan-el-ascensor')}</p>
           </div>
         </div>
-        <div role="tab" tabindex="0" {...b('aria-selected', `{{oS1}}`)} data-ev-mouseenter="o1" data-ev-click="o1" data-ev-focus="o1" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ1}};transition:background .3s,box-shadow .3s`)}>
+        <div role="button" tabindex="0" {...b('aria-pressed', `{{oS1}}`)} data-ev-mouseenter="o1" data-ev-click="o1" data-ev-focus="o1" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ1}};transition:background .3s,box-shadow .3s`)}>
           <div style="display:flex;align-items:center;gap:14px">
             <span class="dsp" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;{{oN1}};font-size:16px`)}>2</span>
-            <h3 class="dsp" style="margin:0;font-size:21px;color:#16323A">{t('la-tarifa-de-acceso')}</h3>
+            <h3 class="dsp" style="margin:0;font-size:var(--f-21);color:#16323A">{t('la-tarifa-de-acceso')}</h3>
           </div>
           <div {...b('style', `overflow:hidden;max-height:{{oH1}};transition:max-height .5s`)}>
-            <p style="margin:10px 0 0 50px;font-size:16.5px;line-height:1.55;color:#40575F">{t('2-0td-si-teneis-hasta-15-kw')}</p>
+            <p style="margin:10px 0 0 var(--e-50);font-size:16.5px;line-height:1.55;color:#40575F">{t('2-0td-si-teneis-hasta-15-kw')}</p>
           </div>
         </div>
-        <div role="tab" tabindex="0" {...b('aria-selected', `{{oS2}}`)} data-ev-mouseenter="o2" data-ev-click="o2" data-ev-focus="o2" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ2}};transition:background .3s,box-shadow .3s`)}>
+        <div role="button" tabindex="0" {...b('aria-pressed', `{{oS2}}`)} data-ev-mouseenter="o2" data-ev-click="o2" data-ev-focus="o2" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ2}};transition:background .3s,box-shadow .3s`)}>
           <div style="display:flex;align-items:center;gap:14px">
             <span class="dsp" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;{{oN2}};font-size:16px`)}>3</span>
-            <h3 class="dsp" style="margin:0;font-size:21px;color:#16323A">{t('el-precio-de-la-energia')}</h3>
+            <h3 class="dsp" style="margin:0;font-size:var(--f-21);color:#16323A">{t('el-precio-de-la-energia')}</h3>
           </div>
           <div {...b('style', `overflow:hidden;max-height:{{oH2}};transition:max-height .5s`)}>
-            <p style="margin:10px 0 0 50px;font-size:16.5px;line-height:1.55;color:#40575F">{t('lo-comparamos-con-lo-que-os-podemos')}</p>
+            <p style="margin:10px 0 0 var(--e-50);font-size:16.5px;line-height:1.55;color:#40575F">{t('lo-comparamos-con-lo-que-os-podemos')}</p>
           </div>
         </div>
-        <div role="tab" tabindex="0" {...b('aria-selected', `{{oS3}}`)} data-ev-mouseenter="o3" data-ev-click="o3" data-ev-focus="o3" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ3}};transition:background .3s,box-shadow .3s`)}>
+        <div role="button" tabindex="0" {...b('aria-pressed', `{{oS3}}`)} data-ev-mouseenter="o3" data-ev-click="o3" data-ev-focus="o3" {...b('style', `padding:22px 26px;border-radius:18px;cursor:pointer;{{oZ3}};transition:background .3s,box-shadow .3s`)}>
           <div style="display:flex;align-items:center;gap:14px">
             <span class="dsp" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;{{oN3}};font-size:16px`)}>4</span>
-            <h3 class="dsp" style="margin:0;font-size:21px;color:#16323A">{t('la-energia-reactiva')}</h3>
+            <h3 class="dsp" style="margin:0;font-size:var(--f-21);color:#16323A">{t('la-energia-reactiva')}</h3>
           </div>
           <div {...b('style', `overflow:hidden;max-height:{{oH3}};transition:max-height .5s`)}>
-            <p style="margin:10px 0 0 50px;font-size:16.5px;line-height:1.55;color:#40575F">{t('en-edificios-con-ascensores-o-motores-antiguos')}</p>
+            <p style="margin:10px 0 0 var(--e-50);font-size:16.5px;line-height:1.55;color:#40575F">{t('en-edificios-con-ascensores-o-motores-antiguos')}</p>
           </div>
         </div>
 <div style="margin-top:10px"><button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('revisa-la-factura-de-mi-comunidad')}</button></div>
       </div>
 <div class="lift" style="position:relative;border-radius:28px;overflow:hidden;min-height:460px">
-        <div style="margin:0;height:560px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url('${vestibuloConAscensor.src}') center / cover no-repeat`}></div></div>
+        <div style="margin:0;height:var(--h-560);border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" aria-hidden="true" style={`width:100%;height:100%;position:relative;`}><Foto src={vestibuloConAscensor} alt="" /></div></div>
         <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 45%,rgba(22,50,58,.85))"></div>
         <div style="position:absolute;left:26px;right:26px;bottom:24px;display:flex;gap:10px;flex-wrap:wrap">
           <span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9);font-size:14px;font-weight:600;color:#16323A">{t('ascensor')}</span>
@@ -120,9 +122,9 @@ const { b } = crearEnlazador(v);
     </div></section>
 
   {/* ── ¿Qué le conviene a una comunidad? ── */}
-  <section style="padding:110px 72px;background:#EAF3F5"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('que-le-conviene-a-una-comunidad')}</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px">
-<div class="lift" style="position:relative;padding:36px;border-radius:26px;background:#fff;box-shadow:0 30px 60px -40px rgba(22,50,58,.45)"><span style="position:absolute;right:24px;top:24px;padding:6px 12px;border-radius:999px;background:#FCEBDF;font-size:13px;font-weight:600;color:#B03F0E">{t('el-preferido-por-muchas-comunidades')}</span><h3 class="dsp" style="margin:0;font-size:28px;color:#16323A">{t('precio-fijo-1-3-o-5-anos')}</h3><div aria-hidden="true" style="display:flex;align-items:flex-end;gap:6px;height:90px;margin:24px 0">
+  <section style="padding:var(--e-110) var(--lado);background:#EAF3F5"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('que-le-conviene-a-una-comunidad')}</h2>
+<div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:24px;margin-top:var(--e-44)">
+<div class="lift" style="position:relative;padding:var(--e-36);border-radius:26px;background:#fff;box-shadow:0 30px 60px -40px rgba(22,50,58,.45)"><span class="etiqueta-tarjeta" style="padding:6px 12px;border-radius:999px;background:#FCEBDF;font-size:13px;font-weight:600;color:#B03F0E">{t('el-preferido-por-muchas-comunidades')}</span><h3 class="dsp" style="margin:0;font-size:var(--f-28);color:#16323A">{t('precio-fijo-1-3-o-5-anos')}</h3><div aria-hidden="true" style="display:flex;align-items:flex-end;gap:6px;height:90px;margin:24px 0">
           <span style="flex:1;height:60px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#7FD3E4,#318B9C)"></span>
           <span style="flex:1;height:60px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#7FD3E4,#318B9C)"></span>
           <span style="flex:1;height:60px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#7FD3E4,#318B9C)"></span>
@@ -136,7 +138,7 @@ const { b } = crearEnlazador(v);
           <span style="flex:1;height:60px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#7FD3E4,#318B9C)"></span>
           <span style="flex:1;height:60px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#7FD3E4,#318B9C)"></span>
         </div><p style="margin:0;font-size:17px;line-height:1.62;color:#40575F">{t('el-presupuesto-anual-no-se-mueve-y')}</p></div>
-<div class="lift" style="padding:36px;border-radius:26px;background:linear-gradient(160deg,#26707D,#16323A);color:#fff"><h3 class="dsp" style="margin:0;font-size:28px">{t('indexado')}</h3><div aria-hidden="true" style="display:flex;align-items:flex-end;gap:6px;height:90px;margin:24px 0">
+<div class="lift" style="padding:var(--e-36);border-radius:26px;background:linear-gradient(160deg,#26707D,#16323A);color:#fff"><h3 class="dsp" style="margin:0;font-size:var(--f-28)">{t('indexado')}</h3><div aria-hidden="true" style="display:flex;align-items:flex-end;gap:6px;height:90px;margin:24px 0">
           <span style="flex:1;height:48px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F7B57A,#B03F0E)"></span>
           <span style="flex:1;height:62px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F7B57A,#B03F0E)"></span>
           <span style="flex:1;height:40px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F7B57A,#B03F0E)"></span>
@@ -153,8 +155,8 @@ const { b } = crearEnlazador(v);
     </div>
 <p style="margin:26px 0 0;font-size:15.5px;line-height:1.6;color:#2A4148">{t('la-parte-regulada-peajes-cargos-e-impuestos')}</p></section>
 
-  <section style="padding:90px 72px 30px"><div class="lift" style="display:grid;grid-template-columns:420px 1fr auto;gap:40px;align-items:center;padding:0 44px 0 0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 80% at 100% 0%,rgba(235,112,28,.55) 0%,rgba(235,112,28,0) 55%),linear-gradient(160deg,#B03F0E 0%,#8E3209 100%);color:#fff">
-      <div style="margin:0;height:220px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url('${panelesSolaresEnAzoteaDeLaCiudad.src}') center / cover no-repeat`}></div></div>
+  <section style="padding:var(--e-90) var(--lado) var(--e-30)"><div class="lift" style="display:grid;--cols:420px minmax(0,1fr) auto;--red:auto-auto;gap:var(--e-40);align-items:center;padding:0 var(--e-44) 0 0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 80% at 100% 0%,rgba(235,112,28,.55) 0%,rgba(235,112,28,0) 55%),linear-gradient(160deg,#B03F0E 0%,#8E3209 100%);color:#fff">
+      <div style="margin:0;height:220px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" aria-hidden="true" style={`width:100%;height:100%;position:relative;`}><Foto src={panelesSolaresEnAzoteaDeLaCiudad} alt="" /></div></div>
       <p style="margin:0;font-size:18px;line-height:1.6;color:#FFF4EC">{t('si-el-tejado-lo-permite-las-placas')}</p>
       <a href={enlace('comunidades-autoconsumo-colectivo')} class="b bw" style="display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#fff;color:#16323A;border:1.5px solid #fff;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('ver-autoconsumo-colectivo')}</a>
     </div></section>
@@ -162,8 +164,8 @@ const { b } = crearEnlazador(v);
   <SeparadorOnda />
 
   {/* ── Preguntas frecuentes ── */}
-  <section style="display:grid;grid-template-columns:380px 1fr;gap:72px;padding:130px 72px 120px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
-<h2 class="dsp" style="margin:0;font-size:42px;line-height:1.1;letter-spacing:-0.02em;color:#16323A">{t('preguntas-frecuentes')}</h2>
+  <section style="display:grid;--cols:minmax(0,380fr) minmax(0,844fr);--red:uno-uno;gap:var(--e-72);padding:var(--e-130) var(--lado) var(--e-120);background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-42);line-height:1.1;letter-spacing:-0.02em;color:#16323A">{t('preguntas-frecuentes')}</h2>
     <div><div class="fq" style="padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx0}}`)} data-ev-click="ft0" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
           <span style="font-size:17.5px;font-weight:600;color:#16323A">{t('cuanta-potencia-necesita-un-ascensor')}</span>
           <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi0}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
@@ -186,13 +188,13 @@ const { b } = crearEnlazador(v);
   </section>
 
   {/* ── Que la luz de todos cueste lo justo ── */}
-  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
-<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
-<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
-<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('que-la-luz-de-todos-cueste-lo')}</h2>
-<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+  <section class="cierre" style="--alto:560px;border-radius:32px">
+<Foto src={costaDeVigoYBarcelonaAlAtardecer} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%" />
+<div class="cierre-tarjeta" style="--ancho:620px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-40);line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('que-la-luz-de-todos-cueste-lo')}</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:var(--e-28)">
         <button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('compara-la-tarifa-de-mi-comunidad')}</button>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
       </div>

@@ -5,5 +5,13 @@
   "auditoria.te-lo-confirmamos": "T'ho confirmem",
   "auditoria.probablemente-no": "Probablement no",
   "hogares-luz.de-lunes-a-viernes": "de dilluns a divendres",
-  "hogares-luz.todo-el-dia-en-valle": "tot el dia en vall"
+  "hogares-luz.todo-el-dia-en-valle": "tot el dia en vall",
+  "formularios.enviar": "Enviar",
+  "formularios.enviando": "S'està enviant…",
+  "formularios.error-privacidad": "Per enviar el formulari, accepta la política de privacitat.",
+  "formularios.error-nombre": "Escriu el teu nom.",
+  "formularios.error-contacto": "Deixa'ns un telèfon o un correu vàlid per poder-te respondre.",
+  "formularios.error-archivo": "L'arxiu ha de ser un PDF o una foto de menys de 10 MB.",
+  "formularios.error-limite": "Has enviat diversos formularis seguits. Espera uns minuts i torna-ho a provar.",
+  "formularios.error-envio": "No hem pogut enviar la teva sol·licitud. Les teves dades continuen aquí: torna-ho a provar d'aquí a un moment."
 }

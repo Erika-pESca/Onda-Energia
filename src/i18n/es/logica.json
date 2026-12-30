@@ -5,5 +5,13 @@
   "auditoria.te-lo-confirmamos": "Te lo confirmamos",
   "auditoria.probablemente-no": "Probablemente no",
   "hogares-luz.de-lunes-a-viernes": "de lunes a viernes",
-  "hogares-luz.todo-el-dia-en-valle": "todo el día en valle"
+  "hogares-luz.todo-el-dia-en-valle": "todo el día en valle",
+  "formularios.enviar": "Enviar",
+  "formularios.enviando": "Enviando…",
+  "formularios.error-privacidad": "Para enviar el formulario, acepta la política de privacidad.",
+  "formularios.error-nombre": "Escribe tu nombre.",
+  "formularios.error-contacto": "Déjanos un teléfono o un email válido para poder responderte.",
+  "formularios.error-archivo": "El archivo tiene que ser un PDF o una foto de menos de 10 MB.",
+  "formularios.error-limite": "Has enviado varios formularios seguidos. Espera unos minutos y vuelve a intentarlo.",
+  "formularios.error-envio": "No hemos podido enviar tu solicitud. Tus datos siguen aquí: vuelve a intentarlo en un momento."
 }

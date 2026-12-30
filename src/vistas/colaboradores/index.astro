@@ -7,6 +7,8 @@
  * estado de la lógica de la página (src/scripts/logica/paginas/colaboradores.js).
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { contacto } from '@data/contacto.js';
+import Foto from '@components/comun/Foto.astro';
 import BotonContacto from '@components/comun/BotonContacto.astro';
 import Cabecera from '@components/comun/Cabecera.astro';
 import CaptamosBien from '@components/secciones/colaboradores/CaptamosBien.astro';
@@ -40,7 +42,7 @@ const enlace = (id: string) => rutaDe(id, idioma);
 const v = valoresIniciales(Logica, idioma);
 const { b } = crearEnlazador(v);
 ---
-<BaseLayout pagina="colaboradores">
+<BaseLayout pagina="colaboradores" descripcion={t('asesores-energeticos-administradores-de-fincas-i')}>
   <BotonContacto accion="colaborar" />
 
   <FormularioFactura v={v} />
@@ -50,50 +52,50 @@ const { b } = crearEnlazador(v);
   <Cookies v={v} />
 
   {/* ── Tus clientes pagan luz y gas . Rememos juntos. ── */}
-  <section class="hc2" style="position:relative;height:760px;overflow:hidden;background:#0F2329">
+  <section class="hc2" style="position:relative;min-height:760px;overflow:hidden;background:#0F2329">
 <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(127,211,228,.16) 1.2px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%)"></div>
-<div aria-hidden="true" style="position:absolute;right:120px;top:120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(235,112,28,.30),rgba(235,112,28,0))"></div>
-<div class="rib" aria-hidden="true" style="position:absolute;left:640px;top:330px;opacity:.95;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))"><IconoOndaNaranja estilo="width:760px;height:503px;overflow:visible" /></div>
-<div style="position:absolute;right:96px;top:120px;width:460px;height:600px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px rgba(242,166,90,.45),0 40px 90px -40px rgba(235,112,28,.65)">
-      <div class="pf" role="img" aria-label={t('persona-del-equipo-atendiendo-por-telefono')} style={`position:absolute;inset:0;background:url('${apretonDeManosCierreDeAcuerdo.src}') center / cover no-repeat`}></div>
+<div aria-hidden="true" style="position:absolute;right:120px;top:120px;width:min(620px,100%);height:var(--h-620);border-radius:50%;background:radial-gradient(closest-side,rgba(235,112,28,.30),rgba(235,112,28,0))"></div>
+<div class="rib" aria-hidden="true" style="position:absolute;left:640px;top:330px;opacity:.95;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))"><IconoOndaNaranja estilo="width:min(760px,100%);height:var(--h-503);overflow:visible" /></div>
+<div style="position:absolute;right:96px;top:120px;width:min(460px,100%);height:var(--h-600);border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px rgba(242,166,90,.45),0 40px 90px -40px rgba(235,112,28,.65)">
+      <div class="pf" role="img" aria-label={t('persona-del-equipo-atendiendo-por-telefono')} style={`position:absolute;inset:0;`}><Foto src={apretonDeManosCierreDeAcuerdo} alt="" prioridad /></div>
       <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,41,0) 55%,rgba(15,35,41,.55))"></div>
     </div>
 <Cabecera pagina="colaboradores" />
-<div style="position:absolute;left:72px;top:186px;width:640px;color:#fff;z-index:3"><nav aria-label={t('ruta')} style="font-size:13.5px;margin-bottom:24px"><a href={enlace('inicio')} style="color:#D7EEF2">{t('inicio')}</a></nav><p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
-        <IsotipoOnda estilo="width:23px;height:21px;flex:none" />{t('programa-de-colaboradores')}</p><h1 class="dsp" style="margin:22px 0 0;font-size:50px;line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('tus-clientes-pagan')} <span style="white-space:nowrap">{t('luz')}<IconoOnda estilo="width:16.4px;height:12px;flex:none;display:inline-block;vertical-align:.05em;margin:0 0 0 .2em;height:.5em;width:auto" /></span> {t('y')} <span style="white-space:nowrap">{t('gas')}<IconoLlama estilo="width:8.2px;height:17px;flex:none;display:inline-block;vertical-align:-0.05em;margin:0 0 0 .14em;height:.92em;width:auto" /></span>{t('rememos-juntos')}</h1><p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">{t('asesores-energeticos-administradores-de-fincas-i')}</p><div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+<div class="hero-texto" style="--arriba:186px;--ancho:640px;color:#fff;z-index:3"><nav aria-label={t('ruta')} style="font-size:13.5px;margin-bottom:24px"><a href={enlace('inicio')} style="color:#D7EEF2">{t('inicio')}</a></nav><p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
+        <IsotipoOnda estilo="width:23px;height:21px;flex:none" />{t('programa-de-colaboradores')}</p><h1 class="dsp" style="margin:22px 0 0;font-size:var(--f-50);line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('tus-clientes-pagan')} <span style="white-space:nowrap">{t('luz')}<IconoOnda estilo="width:16.4px;height:12px;flex:none;display:inline-block;vertical-align:.05em;margin:0 0 0 .2em;height:.5em;width:auto" /></span> {t('y')} <span style="white-space:nowrap">{t('gas')}<IconoLlama estilo="width:8.2px;height:17px;flex:none;display:inline-block;vertical-align:-0.05em;margin:0 0 0 .14em;height:.92em;width:auto" /></span>{t('rememos-juntos')}</h1><p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">{t('asesores-energeticos-administradores-de-fincas-i')}</p><div style="display:flex;align-items:center;gap:24px;margin-top:var(--e-34);flex-wrap:wrap">
         <button type="button" data-ev-click="fmOpenK" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('quiero-colaborar-con-onda')}</button>
-        <a href="tel:+34900000000" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.telefono} style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('llamanos')}</a>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
       </div></div>
   </section>
 
   {/* ── ¿Qué tipo de negocio tienes? ── */}
-  <section style="padding:130px 72px 100px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:860px">{t('que-tipo-de-negocio-tienes')}</h2><div role="tablist" aria-label={t('tipo-de-negocio')} style="display:flex;gap:12px;margin-top:44px">
-      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps0}}`)} aria-label={t('asesor-o-asesoria-energetica')} data-ev-mouseenter="pg0" data-ev-click="pg0" data-ev-focus="pg0" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf0}};background:url('${asesorEnergeticoConClientes.src}') center / cover no-repeat`)}>
+  <section style="padding:var(--e-130) var(--lado) var(--e-100)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:860px">{t('que-tipo-de-negocio-tienes')}</h2><div role="tablist" aria-label={t('tipo-de-negocio')} style="display:flex;gap:12px;margin-top:var(--e-44)">
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps0}}`)} data-ev-mouseenter="pg0" data-ev-click="pg0" data-ev-focus="pg0" class="xp" {...b('style', `position:relative;height:var(--h-460);border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf0}};`)}><Foto src={asesorEnergeticoConClientes} alt="" />
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
 <div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt0}};line-height:1.15;transition:font-size .4s`)}>{t('asesor-o-asesoria-energetica-2')}</h3>
 <div {...b('style', `overflow:hidden;max-height:{{pm0}};opacity:{{po0}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('tu-cartera-tus-clientes-nuestro-back-office')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
       </div>
-      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps1}}`)} aria-label={t('administrador-de-fincas')} data-ev-mouseenter="pg1" data-ev-click="pg1" data-ev-focus="pg1" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf1}};background:url('${administradorDeFincasEnPortal.src}') center / cover no-repeat`)}>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps1}}`)} data-ev-mouseenter="pg1" data-ev-click="pg1" data-ev-focus="pg1" class="xp" {...b('style', `position:relative;height:var(--h-460);border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf1}};`)}><Foto src={administradorDeFincasEnPortal} alt="" />
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
 <div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt1}};line-height:1.15;transition:font-size .4s`)}>{t('administrador-de-fincas-2')}</h3>
 <div {...b('style', `overflow:hidden;max-height:{{pm1}};opacity:{{po1}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px" set:html={t('la-energia-de-todas-tus-comunidades-en')}></p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
       </div>
-      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps2}}`)} aria-label={t('inmobiliaria')} data-ev-mouseenter="pg2" data-ev-click="pg2" data-ev-focus="pg2" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf2}};background:url('${agenteInmobiliarioEntregandoLlaves.src}') center / cover no-repeat`)}>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps2}}`)} data-ev-mouseenter="pg2" data-ev-click="pg2" data-ev-focus="pg2" class="xp" {...b('style', `position:relative;height:var(--h-460);border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf2}};`)}><Foto src={agenteInmobiliarioEntregandoLlaves} alt="" />
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
 <div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt2}};line-height:1.15;transition:font-size .4s`)}>{t('inmobiliaria-2')}</h3>
 <div {...b('style', `overflow:hidden;max-height:{{pm2}};opacity:{{po2}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('luz-y-gas-listos-el-dia-de')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
       </div>
-      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps3}}`)} aria-label={t('empresa-de-servicios-telecomunicaciones-seguros')} data-ev-mouseenter="pg3" data-ev-click="pg3" data-ev-focus="pg3" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf3}};background:url('${asesoraAtendiendoACliente.src}') center / cover no-repeat`)}>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps3}}`)} data-ev-mouseenter="pg3" data-ev-click="pg3" data-ev-focus="pg3" class="xp" {...b('style', `position:relative;height:var(--h-460);border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf3}};`)}><Foto src={asesoraAtendiendoACliente} alt="" />
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
 <div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt3}};line-height:1.15;transition:font-size .4s`)}>{t('empresa-de-servicios-telecomunicaciones-seguros-2')}</h3>
 <div {...b('style', `overflow:hidden;max-height:{{pm3}};opacity:{{po3}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('completa-tu-oferta-con-energia')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
       </div>
-      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps4}}`)} aria-label={t('agencia-de-marketing')} data-ev-mouseenter="pg4" data-ev-click="pg4" data-ev-focus="pg4" class="xp" {...b('style', `position:relative;height:460px;border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf4}};background:url('${equipoDeAgenciaDeMarketing.src}') center / cover no-repeat`)}>
+      <div role="tab" tabindex="0" {...b('aria-selected', `{{ps4}}`)} data-ev-mouseenter="pg4" data-ev-click="pg4" data-ev-focus="pg4" class="xp" {...b('style', `position:relative;height:var(--h-460);border-radius:24px;overflow:hidden;cursor:pointer;flex:{{pf4}};`)}><Foto src={equipoDeAgenciaDeMarketing} alt="" />
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,58,0) 30%,rgba(22,50,58,.9) 100%)"></div>
 <div style="position:absolute;left:24px;right:24px;bottom:24px;color:#fff"><h3 class="dsp" {...b('style', `margin:0;font-size:{{pt4}};line-height:1.15;transition:font-size .4s`)}>{t('agencia-de-marketing-2')}</h3>
 <div {...b('style', `overflow:hidden;max-height:{{pm4}};opacity:{{po4}};transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s`)}><p style="margin:10px 0 16px;font-size:16.5px;line-height:1.55;color:#EAF8FB;max-width:440px">{t('convierte-tus-contactos-en-negocio')}</p><span style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.05);color:#F2FAFB;font-weight:600;font-size:14.5px">{t('ver-mas')}</span></div></div>
@@ -101,9 +103,9 @@ const { b } = crearEnlazador(v);
     </div></section>
 
   {/* ── Lo que ganas colaborando con Onda ── */}
-  <section style="padding:110px 72px;background:#13303A">
-    <div style="display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center">
-<div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:600px">{t('lo-que-ganas-colaborando-con-onda')}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px">
+  <section style="padding:var(--e-110) var(--lado);background:#13303A">
+    <div style="display:grid;--cols:minmax(0,712fr) minmax(0,520fr);--red:uno-uno;gap:var(--e-56);align-items:center">
+<div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:600px">{t('lo-que-ganas-colaborando-con-onda')}</h2><div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:14px;margin-top:var(--e-30)">
           <div class="lift" style="padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.10);"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#EB701C,#B03F0E)">
               <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
                 <circle cx="14.2" cy="10.2" r="5.6" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
@@ -187,21 +189,21 @@ const { b } = crearEnlazador(v);
   </section>
 
   {/* ── Empezar es sencillo ── */}
-  <section style="padding:110px 72px 60px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:860px">{t('empezar-es-sencillo')}</h2><div style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px">
-<svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;top:30px;width:100%;height:20px">
+  <section style="padding:var(--e-110) var(--lado) var(--e-60)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#F2FAFB;max-width:860px">{t('empezar-es-sencillo')}</h2><div style="position:relative;display:grid;--cols:repeat(4,minmax(0,1fr));--red:dos-uno;gap:24px;margin-top:var(--e-56)">
+<svg class="linea-pasos" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;top:30px;width:100%;height:20px">
         <path class="ln" pathLength="1" d="M20,10 L980,10" stroke="#3EADC7" style="stroke-width:3;stroke-dasharray:1;animation:drawW 6s ease-in-out infinite"></path>
       </svg>
-<div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">1</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('rellenas-el-formulario')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('en-1-minuto')}</p></div>
-      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">2</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('te-llamamos-en-un-maximo-de-24')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-te-explicamos-las-condiciones-para-tu')}</p></div>
-      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">3</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('firmamos-el-acuerdo')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-te-damos-acceso-a-las-herramientas')}</p></div>
-      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#EB701C,#B03F0E);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">4</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#F2FAFB">{t('recomiendas-onda')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-nosotros-nos-ocupamos-del-resto')}</p></div>
-    </div><div style="margin-top:40px"><button type="button" data-ev-click="fmOpenK" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('quiero-colaborar-con-onda')}</button></div></section>
+<div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">1</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#F2FAFB">{t('rellenas-el-formulario')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('en-1-minuto')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">2</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#F2FAFB">{t('te-llamamos-en-un-maximo-de-24')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-te-explicamos-las-condiciones-para-tu')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">3</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#F2FAFB">{t('firmamos-el-acuerdo')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-te-damos-acceso-a-las-herramientas')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#EB701C,#B03F0E);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">4</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#F2FAFB">{t('recomiendas-onda')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#A9CBD2">{t('y-nosotros-nos-ocupamos-del-resto')}</p></div>
+    </div><div style="margin-top:var(--e-40)"><button type="button" data-ev-click="fmOpenK" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('quiero-colaborar-con-onda')}</button></div></section>
 
   {/* ── Recomendar Onda te deja bien con tus clientes ── */}
-  <section style="position:relative;margin:24px 24px 0;padding:110px 72px;border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#7A2C0A 0%,#3A1C10 50%,#1A1512 100%);color:#fff;overflow:hidden">
-    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:560px;height:370px;opacity:1.0;" /></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
-      <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:560px">{t('recomendar-onda-te-deja-bien-con-tus')}</h2></div>
+  <section style="position:relative;margin:24px var(--margen) 0;padding:var(--e-110) var(--lado-panel);border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#7A2C0A 0%,#3A1C10 50%,#1A1512 100%);color:#fff;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:min(560px,100%);height:var(--h-370);opacity:1.0;" /></div>
+    <div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:var(--e-64);align-items:center">
+      <div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:560px">{t('recomendar-onda-te-deja-bien-con-tus')}</h2></div>
       <p style="margin:0;font-size:19px;line-height:1.65;color:#EAF8FB" set:html={t('primero-revisamos-la-factura-y-despues-proponemo')}></p>
     </div>
   </section>
@@ -211,8 +213,8 @@ const { b } = crearEnlazador(v);
   <SeparadorOnda color="naranja" />
 
   {/* ── Preguntas frecuentes ── */}
-  <section style="display:grid;grid-template-columns:380px 1fr;gap:72px;padding:130px 72px 120px;background:#13303A">
-<h2 class="dsp" style="margin:0;font-size:42px;line-height:1.1;letter-spacing:-0.02em;color:#F2FAFB">{t('preguntas-frecuentes')}</h2>
+  <section style="display:grid;--cols:minmax(0,380fr) minmax(0,844fr);--red:uno-uno;gap:var(--e-72);padding:var(--e-130) var(--lado) var(--e-120);background:#13303A">
+<h2 class="dsp" style="margin:0;font-size:var(--f-42);line-height:1.1;letter-spacing:-0.02em;color:#F2FAFB">{t('preguntas-frecuentes')}</h2>
     <div><div class="fq" style="padding:22px 26px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx0}}`)} data-ev-click="ft0" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
           <span style="font-size:17.5px;font-weight:600;color:#F2FAFB">{t('cuanto-gano')}</span>
           <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi0}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
@@ -235,13 +237,13 @@ const { b } = crearEnlazador(v);
   </section>
 
   {/* ── Una ola sola no llega lejos. Muchas, en la misma dirección, mueven el  ── */}
-  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
-<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
-<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
-<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('una-ola-sola-no-llega-lejos-muchas')}</h2>
-<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+  <section class="cierre" style="--alto:560px;border-radius:32px">
+<Foto src={costaDeVigoYBarcelonaAlAtardecer} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%" />
+<div class="cierre-tarjeta" style="--ancho:620px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-40);line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('una-ola-sola-no-llega-lejos-muchas')}</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:var(--e-28)">
         <button type="button" data-ev-click="fmOpenK" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('quiero-colaborar-con-onda')}</button>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
       </div>

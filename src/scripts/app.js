@@ -1,13 +1,14 @@
 /**
  * Punto de entrada en el navegador (lo carga BaseLayout.astro).
- * En cada página: escala el lienzo, anima el logo, carga la lógica de la página,
+ * En cada página: anima el logo, conecta el menú del móvil, carga la lógica de la página,
  * repinta los enlaces de estado y conecta los eventos.
  * Con <ClientRouter /> la navegación no recarga: se monta en astro:page-load
  * y se desmonta en astro:before-swap.
  */
 import { aplicarEnlaces } from './motor/enlaces.js';
 import { conectarEventos } from './motor/eventos.js';
-import { ajustarEscala } from './motor/escala.js';
+import { conectarMenu } from './motor/menu.js';
+import { conectarVentanas } from './motor/ventanas.js';
 import { OndaLogoIgnite } from './animaciones/estela-logo.js';
 import { iniciarMapasTejado } from './componentes/mapa-tejado.js';
 
@@ -51,7 +52,7 @@ async function montarPagina() {
   const limpiezas = [];
   paginaActual = { desmontar: () => limpiezas.forEach((limpiar) => limpiar && limpiar()) };
 
-  ajustarEscala(app);
+  limpiezas.push(conectarMenu(app));
   animarLogo(app);
   limpiezas.push(animarFondo(app));
   limpiezas.push(iniciarMapasTejado(app));
@@ -76,11 +77,14 @@ async function montarPagina() {
   const pagina = new Logica({ idioma: app.dataset.idioma });
   let valores = {};
   let pendiente = false;
+  const ventanas = conectarVentanas(app);
+  limpiezas.push(ventanas.desconectar);
   const pintar = () => {
     pendiente = false;
     try { valores = pagina.renderVals() || {}; } catch (error) { console.error(error); valores = {}; }
     reiniciarEfectosRaton();
     aplicarEnlaces(app, valores);
+    ventanas.revisar();
   };
   pagina.alCambiar = () => {
     if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
@@ -95,8 +99,4 @@ document.addEventListener('astro:before-swap', () => {
   if (paginaActual) paginaActual.desmontar();
   paginaActual = null;
 });
-document.addEventListener('astro:after-swap', () => {
-  marcarCookiesGuardadas();
-  ajustarEscala();
-});
-window.addEventListener('resize', () => ajustarEscala());
+document.addEventListener('astro:after-swap', marcarCookiesGuardadas);

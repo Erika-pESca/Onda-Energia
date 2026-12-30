@@ -1,21 +1,28 @@
 ---
 /**
  * Estructura común de todas las páginas: <head> en el idioma de la URL, enlaces hreflang
- * a los otros idiomas, fuentes, navegación sin recarga (ClientRouter) y el lienzo de 1440 px
- * que se escala al ancho de la ventana.
+ * a los otros idiomas, fuentes y navegación sin recarga (ClientRouter).
+ * El diseño se adapta al ancho de la ventana: ver styles/medidas.css y styles/adaptable.css.
  */
+import { getImage } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import { paginas, rutaDe } from '@data/paginas.js';
 import { idiomas, idiomaPorDefecto, idiomaDeUrl } from '@i18n/idiomas.js';
 import { crearTraductor } from '@i18n/traductor.js';
+import fuenteTitulos from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+import fuenteTexto from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import fotoCompartir from '@imagenes/paisajes/costa-de-vigo-y-barcelona-al-atardecer.jpg';
 import '@styles/base.css';
+import '@styles/adaptable.css';
 
 interface Props {
   /** Identificador de la página (clave de src/data/paginas.js). */
   pagina: string;
+  /** Texto para buscadores (la entradilla de la página). Si falta, la descripción general de la web. */
+  descripcion?: string;
 }
 
-const { pagina } = Astro.props;
+const { pagina, descripcion } = Astro.props;
 const datos = paginas[pagina];
 if (!datos) throw new Error(`Página desconocida: ${pagina}`);
 const idioma = idiomaDeUrl(Astro.url);
@@ -26,12 +33,24 @@ const esError = pagina === 'error-404';
 const url = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).href : ruta);
 const alternativas = idiomas.map((codigo) => ({ codigo, href: url(rutaDe(pagina, codigo)) }));
 
+/** Sin etiquetas y cortada en una palabra: los buscadores muestran unos 160 caracteres. */
+function resumir(texto: string, maximo = 158) {
+  const limpio = texto.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  return limpio.length <= maximo ? limpio : `${limpio.slice(0, limpio.lastIndexOf(' ', maximo - 1)).replace(/[\s,;:.·–-]+$/, '')}…`;
+}
+const resumen = resumir(descripcion ?? t('descripcion'));
+const titulo = `${t(pagina)} · Onda Energía`;
+const canonica = url(rutaDe(pagina, idioma));
+/** Páginas de agradecimiento y error, y toda la web en las copias de revisión (npm run build:revision). */
+const sinIndexar = esError || pagina.startsWith('gracias-') || import.meta.env.PUBLIC_SITE_NOINDEX === '1';
+
 /** Contenedor raíz según la variante de color de la página. */
 const raices: Record<string, { clase?: string; estilo: string }> = {
-  luz: { clase: undefined, estilo: "position:relative;width:1440px;background:#fff;color:#16323A;font-family:'Outfit',system-ui,sans-serif" },
-  gas: { clase: undefined, estilo: "position:relative;width:1440px;background:#fff;color:#3D2213;font-family:'Outfit',system-ui,sans-serif" },
-  colaboradores: { clase: 'coldark', estilo: "position:relative;width:1440px;background:#0F2329;color:#16323A;font-family:'Outfit',system-ui,sans-serif" },
+  luz: { clase: undefined, estilo: "position:relative;background:#fff;color:#16323A;font-family:'Outfit',system-ui,sans-serif" },
+  gas: { clase: undefined, estilo: "position:relative;background:#fff;color:#3D2213;font-family:'Outfit',system-ui,sans-serif" },
+  colaboradores: { clase: 'coldark', estilo: "position:relative;background:#0F2329;color:#16323A;font-family:'Outfit',system-ui,sans-serif" },
 };
+const imagenCompartir = await getImage({ src: fotoCompartir, format: 'jpg', width: 1200, height: 630, fit: 'cover', quality: 78 });
 const raiz = raices[datos.variante];
 ---
 <!doctype html>
@@ -40,14 +59,23 @@ const raiz = raices[datos.variante];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content={t('descripcion')} />
-    <title>{`${t(pagina)} · Onda Energía`}</title>
+    <meta name="description" content={resumen} />
+    <title>{titulo}</title>
+    {sinIndexar && <meta name="robots" content="noindex, nofollow" />}
+    {!esError && Astro.site && <link rel="canonical" href={canonica} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Onda Energía" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={resumen} />
+    <meta property="og:locale" content={`${idioma}_ES`} />
+    {!esError && Astro.site && <meta property="og:url" content={canonica} />}
+    {Astro.site && <meta property="og:image" content={url(imagenCompartir.src)} />}
+    <meta name="twitter:card" content="summary_large_image" />
     {!esError && alternativas.map((alt) => <link rel="alternate" hreflang={alt.codigo} href={alt.href} />)}
     {!esError && <link rel="alternate" hreflang="x-default" href={alternativas[0].href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" />
+    <link rel="preload" as="font" type="font/woff2" href={fuenteTitulos} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fuenteTexto} crossorigin />
     {/* Una dirección inexistente dentro de /ca/ o /gl/ muestra la página de error en su idioma */}
     {esError && idioma === idiomaPorDefecto && (
       <script is:inline>(function(){var m=location.pathname.match(/^\/(ca|gl)(\/|$)/);if(m)location.replace('/'+m[1]+'/404/');})();</script>
@@ -58,12 +86,10 @@ const raiz = raices[datos.variante];
   </head>
   <body>
     <div id="app" data-pagina={pagina} data-logica={datos.logica} data-idioma={idioma}>
-      <div data-root="1" class={raiz.clase} style={raiz.estilo}>
+      <main data-root="1" class={raiz.clase} style={raiz.estilo}>
         <slot />
-      </div>
+      </main>
     </div>
-    <!-- Escala el diseño de 1440 px al ancho de la ventana antes de pintar -->
-    <script is:inline>(function(){var a=document.getElementById('app');if(a)a.style.zoom=document.documentElement.clientWidth/1440;})();</script>
     <script>
       import '../scripts/app.js';
     </script>

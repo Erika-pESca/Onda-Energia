@@ -14,7 +14,7 @@ export default class PaginaGrandesEmpresasLuz extends ComponenteBase {
     for (let i = 0; i < 2; i++) { const on = this.state.f === i;
       v['ft' + i] = () => this.setState({ f: this.state.f === i ? -1 : i });
       v['fx' + i] = on ? 'true' : 'false';
-      v['fh' + i] = on ? '260px' : '0px';
+      v['fh' + i] = on ? '520px' : '0px';
       v['fi' + i] = on ? 'background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;transform:rotate(45deg)' : 'background:#EAF3F5;color:#26707D';
     }
     const k = this.state.k;
@@ -24,5 +24,5 @@ export default class PaginaGrandesEmpresasLuz extends ComponenteBase {
     const o = this.state.o;
     for (let i = 0; i < 5; i++) { const on = i === o; v['o' + i] = () => { if (this.state.o !== i) this.setState({ o: i }); }; v['oS' + i] = on ? 'true' : 'false';
       v['oZ' + i] = on ? 'background:#fff;box-shadow:0 24px 48px -30px rgba(22,50,58,.45),inset 4px 0 0 #318B9C' : 'background:rgba(255,255,255,.55)';
-      v['oN' + i] = on ? 'background:#16323A;color:#fff' : 'background:#fff;color:#26707D'; v['oH' + i] = on ? '160px' : '0px'; }
+      v['oN' + i] = on ? 'background:#16323A;color:#fff' : 'background:#fff;color:#26707D'; v['oH' + i] = on ? '520px' : '0px'; }
     Object.assign(v, efectoHero()); Object.assign(v, logicaCookies(this)); Object.assign(v, logicaFormularios(this, {"forms": ["E"], "pre": {"E": {"0": "0", "2": "2"}}, "home": false, "auto": null})); return v; } }

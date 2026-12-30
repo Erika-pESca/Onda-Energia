@@ -1,0 +1,7 @@
+# Solo el endpoint es accesible: la lista de campos y cualquier otro archivo de api/ no se sirven.
+<IfModule mod_authz_core.c>
+  Require all denied
+  <Files "enviar-formulario.php">
+    Require all granted
+  </Files>
+</IfModule>

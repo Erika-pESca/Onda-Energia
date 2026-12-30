@@ -26,7 +26,7 @@ const t = crearTraductor(idioma, 'paginas/atencion-al-cliente');
 const enlace = (id: string) => rutaDe(id, idioma);
 const v = valoresIniciales(Logica, idioma);
 ---
-<BaseLayout pagina="atencion-al-cliente">
+<BaseLayout pagina="atencion-al-cliente" descripcion={t('siempre-puedes-hablar-con-una-persona-en')}>
   <BotonContacto />
 
   <FormularioFactura v={v} />
@@ -34,27 +34,27 @@ const v = valoresIniciales(Logica, idioma);
   <Cookies v={v} />
 
   {/* ── Estamos para ayudarte. Y para escucharte cuando algo no va bien. ── */}
-  <section style="position:relative;height:620px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
+  <section style="position:relative;min-height:620px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
     <Cabecera pagina="atencion-al-cliente" />
-<div style="position:absolute;left:96px;top:200px;width:700px;color:#fff"><h1 class="dsp" style="margin:0;font-size:54px;line-height:1.06">{t('estamos-para-ayudarte-y-para-escucharte-cuando')}</h1><p style="margin:20px 0 0;font-size:18.5px;line-height:1.62;color:#EAF8FB;max-width:620px">{t('siempre-puedes-hablar-con-una-persona-en')}</p></div>
-<div data-ev-mousemove="pvm" data-ev-mouseleave="pvl" style="position:absolute;right:-110px;bottom:-120px;width:720px;height:476px;padding:50px;z-index:1;cursor:crosshair"><IlustracionOndaDePuntos estilo="width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(127,211,228,.45))" /></div>
+<div class="hero-texto" style="--arriba:200px;--ancho:700px;color:#fff"><h1 class="dsp" style="margin:0;font-size:var(--f-54);line-height:1.06">{t('estamos-para-ayudarte-y-para-escucharte-cuando')}</h1><p style="margin:20px 0 0;font-size:18.5px;line-height:1.62;color:#EAF8FB;max-width:620px">{t('siempre-puedes-hablar-con-una-persona-en')}</p></div>
+<div data-ev-mousemove="pvm" data-ev-mouseleave="pvl" style="position:absolute;right:-110px;bottom:-120px;width:min(720px,100%);height:var(--h-476);padding:var(--e-50);z-index:1;cursor:crosshair"><IlustracionOndaDePuntos estilo="width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(127,211,228,.45))" /></div>
   </section>
 
   {/* ── Cómo contactar con nosotros ── */}
-  <section style="padding:110px 96px 80px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('como-contactar-con-nosotros')}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px">
-      <div class="lift" style="padding:30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
+  <section style="padding:var(--e-110) var(--lado) var(--e-80)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('como-contactar-con-nosotros')}</h2><div style="display:grid;--cols:repeat(3,minmax(0,1fr));--red:tres-uno;gap:22px;margin-top:var(--e-40)">
+      <div class="lift" style="padding:var(--e-30);border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
             <rect x="8" y="5" width="8" height="10" rx="1" style="fill:#FFFFFF;opacity:.24;stroke:none"></rect>
             <path d="M8 2.5h8a2 2 0 012 2v15a2 2 0 01-2 2H8a2 2 0 01-2-2v-15a2 2 0 012-2z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
             <path d="M11 18.3h2" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
           </svg>
         </span><p style="margin:18px 0 0;font-size:17px;line-height:1.55;color:#2A4148" set:html={t('area-de-cliente-y-app-proximamente-para')}></p></div>
-      <div class="lift" style="padding:30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
+      <div class="lift" style="padding:var(--e-30);border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
             <path class="ln" d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" style="stroke-width:1.8"></path>
           </svg>
         </span><p style="margin:18px 0 0;font-size:17px;line-height:1.55;color:#2A4148" set:html={t('si-ya-eres-cliente-de-empresa-tu')}></p></div>
-      <div class="lift" style="padding:30px;border-radius:24px;background:linear-gradient(160deg,#26707D,#16323A);color:#fff"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14)">
+      <div class="lift" style="padding:var(--e-30);border-radius:24px;background:linear-gradient(160deg,#26707D,#16323A);color:#fff"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px">
             <circle cx="11" cy="11" r="5" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
             <path d="M11 18a7 7 0 100-14 7 7 0 000 14z" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
@@ -65,11 +65,11 @@ const v = valoresIniciales(Logica, idioma);
     </div></section>
 
   {/* ── Cómo presentar una reclamación ── */}
-  <section style="position:relative;margin:24px 24px 0;padding:110px 72px;border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#1E4E58 45%,#16323A 100%);color:#fff;overflow:hidden">
-    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:560px;height:370px;opacity:1.0;" /></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
-      <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:560px">{t('como-presentar-una-reclamacion')}</h2>
-<div style="margin-top:28px">
+  <section style="position:relative;margin:24px var(--margen) 0;padding:var(--e-110) var(--lado-panel);border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#1E4E58 45%,#16323A 100%);color:#fff;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:min(560px,100%);height:var(--h-370);opacity:1.0;" /></div>
+    <div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:var(--e-56);align-items:start">
+      <div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:560px">{t('como-presentar-una-reclamacion')}</h2>
+<div style="margin-top:var(--e-28)">
           <div style="display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(255,255,255,.2)">
             <span class="dsp" style="flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#3EADC7,#26707D);font-size:18px">1</span>
             <p style="margin:10px 0 0;font-size:17px;line-height:1.55;color:#EAF8FB">{t('te-damos-un-numero-de-referencia-para')}</p>
@@ -79,13 +79,13 @@ const v = valoresIniciales(Logica, idioma);
             <p style="margin:10px 0 0;font-size:17px;line-height:1.55;color:#EAF8FB">{t('te-respondemos-por-escrito-en-un-plazo')}</p>
           </div>
         </div></div>
-<div style="padding:30px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)"><h3 class="dsp" style="margin:0;font-size:24px">{t('si-no-estas-de-acuerdo-con-nuestra')}</h3><p style="margin:12px 0 0;font-size:16.5px;line-height:1.6;color:#EAF8FB">{t('puedes-acudir-a-un-sistema-de-resolucion')}</p></div>
+<div style="padding:var(--e-30);border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)"><h3 class="dsp" style="margin:0;font-size:var(--f-24)">{t('si-no-estas-de-acuerdo-con-nuestra')}</h3><p style="margin:12px 0 0;font-size:16.5px;line-height:1.6;color:#EAF8FB">{t('puedes-acudir-a-un-sistema-de-resolucion')}</p></div>
     </div>
   </section>
 
   {/* ── Otros trámites ── */}
-  <section style="padding:100px 96px 60px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('otros-tramites')}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px">
-<div class="lift" style="padding:30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#EB701C,#B03F0E)">
+  <section style="padding:var(--e-100) var(--lado) var(--e-60)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('otros-tramites')}</h2><div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:22px;margin-top:var(--e-40)">
+<div class="lift" style="padding:var(--e-30);border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#EB701C,#B03F0E)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px">
             <path d="M6.5 11h11v.5a5.5 5.5 0 01-11 0z" style="fill:#FFFFFF;opacity:.24;stroke:none"></path>
             <path d="M9 2.5V8M15 2.5V8" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
@@ -93,13 +93,13 @@ const v = valoresIniciales(Logica, idioma);
             <path d="M12 17v4.5" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
           </svg>
         </span><p style="margin:16px 0 0;font-size:17px;line-height:1.55;color:#2A4148" set:html={t('averias-y-cortes-de-suministro-los-atiende')}></p></div>
-<div class="lift" style="padding:30px;border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
+<div class="lift" style="padding:var(--e-30);border-radius:24px;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)"><span class="ibx" style="display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px">
             <path class="ln" d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" style="stroke-width:1.8"></path>
           </svg>
         </span><p style="margin:16px 0 0;font-size:17px;line-height:1.55;color:#2A4148" set:html={t('cambio-de-titular-potencia-o-cuenta-bancaria')}></p></div>
     </div>
-<div style="margin-top:28px"><a href={enlace('transparencia')} style="color:#16323A;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px">{t('ver-transparencia')}<svg viewBox="0 0 16 16" aria-hidden="true" style="width:15px;height:15px;margin-left:8px;vertical-align:-2px">
+<div style="margin-top:var(--e-28)"><a href={enlace('transparencia')} style="color:#16323A;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px">{t('ver-transparencia')}<svg viewBox="0 0 16 16" aria-hidden="true" style="width:15px;height:15px;margin-left:8px;vertical-align:-2px">
           <path class="ln" d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" style="stroke-width:1.8"></path>
         </svg></a></div></section>
 

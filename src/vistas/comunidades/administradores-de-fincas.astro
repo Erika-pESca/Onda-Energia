@@ -7,6 +7,8 @@
  * estado de la lógica de la página (src/scripts/logica/paginas/comunidades-administradores-de-fincas.js).
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { contacto } from '@data/contacto.js';
+import Foto from '@components/comun/Foto.astro';
 import BotonContacto from '@components/comun/BotonContacto.astro';
 import Cabecera from '@components/comun/Cabecera.astro';
 import Cookies from '@components/comun/Cookies.astro';
@@ -33,7 +35,7 @@ const enlace = (id: string) => rutaDe(id, idioma);
 const v = valoresIniciales(Logica, idioma);
 const { b } = crearEnlazador(v);
 ---
-<BaseLayout pagina="comunidades-administradores-de-fincas">
+<BaseLayout pagina="comunidades-administradores-de-fincas" descripcion={t('cuantos-mas-contratos-llevas-mas-olas-pasan')}>
   <BotonContacto />
 
   <FormularioFactura v={v} />
@@ -41,42 +43,42 @@ const { b } = crearEnlazador(v);
   <Cookies v={v} />
 
   {/* ── Decenas de suministros, una sola app Próximamente y un solo gestor ── */}
-  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
-<div class="ph" aria-hidden="true" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${gestoraConTabletEnUrbanizacion.src}') center / cover no-repeat;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}></div>
+  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;min-height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
+<div class="ph" aria-hidden="true" style={`position:absolute;inset:-40px -60px;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}><Foto src={gestoraConTabletEnUrbanizacion} alt="" prioridad /></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,50,58,.90) 0%,rgba(30,78,88,.78) 44%,rgba(38,112,125,.32) 100%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>&quot;);opacity:.07;mix-blend-mode:overlay"></div>
 <DefinicionesHero estilo="position:absolute" />
-<div style="position:absolute;inset:0;clip-path:url(#wclip);-webkit-clip-path:url(#wclip)">
-      <div class="ph" role="img" aria-label={t('gestora-atendiendo-por-telefono')} style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${gestoraConTabletEnUrbanizacion.src}') center / cover no-repeat`}></div>
+<div class="ola-foto">
+      <div class="ph" role="img" aria-label={t('gestora-atendiendo-por-telefono')} style={`position:absolute;inset:-40px -60px;`}><Foto src={gestoraConTabletEnUrbanizacion} alt="" prioridad /></div>
     </div>
-<OlasHero estilo="position:absolute;inset:0;width:1440px;height:760px;filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
+<OlasHero estilo="filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
 <Cabecera pagina="comunidades-administradores-de-fincas" />
-<div style="position:absolute;left:72px;top:190px;width:620px;color:#fff">
+<div class="hero-texto" style="--arriba:190px;--ancho:620px;color:#fff">
 <nav aria-label={t('ruta')} style="font-size:13.5px;margin-bottom:24px"><a href={enlace('inicio')} style="color:#D7EEF2">{t('inicio')}</a><span aria-hidden="true" style="margin:0 8px;opacity:.6">›</span><a href={enlace('comunidades')} style="color:#D7EEF2">{t('comunidades')}</a></nav>
 <p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
         <IsotipoOnda estilo="width:23px;height:21px;flex:none" />{t('para-administradores-de-fincas-alquiler-vacacion')}</p>
-<h1 class="dsp" style="margin:22px 0 0;font-size:50px;line-height:1.04;letter-spacing:-0.03em;color:#fff" set:html={t('decenas-de-suministros-una-sola-app-proximamente')}></h1>
+<h1 class="dsp" style="margin:22px 0 0;font-size:var(--f-50);line-height:1.04;letter-spacing:-0.03em;color:#fff" set:html={t('decenas-de-suministros-una-sola-app-proximamente')}></h1>
 <p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">{t('cuantos-mas-contratos-llevas-mas-olas-pasan')}</p>
-<div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:24px;margin-top:var(--e-34);flex-wrap:wrap">
         <button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('revisa-todos-mis-suministros')}</button>
-        <a href="tel:+34900000000" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.telefono} style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('llamanos')}</a>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
       </div></div>
 </section>
 
   {/* ── Menos tiempo con las compañías, más tiempo para tus comunidades ── */}
-  <section style="padding:130px 72px 110px">
+  <section style="padding:var(--e-130) var(--lado) var(--e-110)">
 <div role="tablist" aria-label={t('tipo-de-cliente')} style="display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#EAF3F5">
       <button type="button" role="tab" {...b('aria-selected', `{{aS0}}`)} data-ev-click="a0" {...b('style', `{{aB0}}`)}>{t('administradores-de-fincas')}</button>
       <button type="button" role="tab" {...b('aria-selected', `{{aS1}}`)} data-ev-click="a1" {...b('style', `{{aB1}}`)}>{t('alquiler-vacacional-y-varios-pisos')}</button>
     </div>
 <div {...b('style', `{{aT0}}`)}>
-      <div style="display:grid;grid-template-columns:1fr 560px;gap:64px;margin-top:40px;align-items:center">
-        <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:640px">{t('menos-tiempo-con-las-companias-mas-tiempo')}</h2><div style="margin-top:24px">
+      <div style="display:grid;--cols:minmax(0,672fr) minmax(0,560fr);--red:uno-uno;gap:var(--e-64);margin-top:var(--e-40);align-items:center">
+        <div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:640px">{t('menos-tiempo-con-las-companias-mas-tiempo')}</h2><div style="margin-top:24px">
             <div style="display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-top:1px solid #E3ECEE">
               <span style="flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
                 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px">
@@ -124,14 +126,14 @@ const { b } = crearEnlazador(v);
                 <path class="ln" d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" style="stroke-width:1.8"></path>
               </svg></a>
           </div></div>
-<div class="lift" style="border-radius:28px;overflow:hidden;height:520px;box-shadow:0 40px 70px -36px rgba(22,50,58,.55)">
-          <div style="margin:0;height:520px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url('${profesionalRevisandoPlanosEnOficina.src}') center / cover no-repeat`}></div></div>
+<div class="lift" style="border-radius:28px;overflow:hidden;height:var(--h-520);box-shadow:0 40px 70px -36px rgba(22,50,58,.55)">
+          <div style="margin:0;height:var(--h-520);border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" aria-hidden="true" style={`width:100%;height:100%;position:relative;`}><Foto src={profesionalRevisandoPlanosEnOficina} alt="" /></div></div>
         </div>
       </div>
     </div>
 <div {...b('style', `{{aT1}}`)}>
-      <div style="display:grid;grid-template-columns:1fr 560px;gap:64px;margin-top:40px;align-items:center">
-        <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:640px">{t('cada-piso-con-su-factura-todos-en')}</h2><div style="margin-top:24px">
+      <div style="display:grid;--cols:minmax(0,672fr) minmax(0,560fr);--red:uno-uno;gap:var(--e-64);margin-top:var(--e-40);align-items:center">
+        <div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:640px">{t('cada-piso-con-su-factura-todos-en')}</h2><div style="margin-top:24px">
             <div style="display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-top:1px solid #E3ECEE">
               <span style="flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%)">
                 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px">
@@ -157,18 +159,18 @@ const { b } = crearEnlazador(v);
               <p style="margin:3px 0 0;font-size:16.5px;line-height:1.55;color:#2A4148" set:html={t('precio-fijo-para-saber-cuanto-te-cuesta')}></p>
             </div>
           </div></div>
-<div class="lift" style="border-radius:28px;overflow:hidden;height:520px;box-shadow:0 40px 70px -36px rgba(22,50,58,.55)">
-          <div style="margin:0;height:520px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url('${profesionalRevisandoPlanosEnOficina.src}') center / cover no-repeat`}></div></div>
+<div class="lift" style="border-radius:28px;overflow:hidden;height:var(--h-520);box-shadow:0 40px 70px -36px rgba(22,50,58,.55)">
+          <div style="margin:0;height:var(--h-520);border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" aria-hidden="true" style={`width:100%;height:100%;position:relative;`}><Foto src={profesionalRevisandoPlanosEnOficina} alt="" /></div></div>
         </div>
       </div>
     </div></section>
 
   {/* ── Lo que puedes hacer desde la app Próximamente ── */}
-  <section style="position:relative;margin:24px 24px 0;padding:110px 72px;border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#1E4E58 45%,#16323A 100%);color:#fff;overflow:hidden">
-    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:560px;height:370px;opacity:1.0;" /></div>
-    <div style="display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:center">
-      <div><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:620px" set:html={t('lo-que-puedes-hacer-desde-la-app')}></h2><p style="margin:22px 0 0;font-size:18px;line-height:1.65;color:#EAF8FB">{t('consultar-y-descargar-todas-las-facturas-ver')}</p></div>
-<div aria-hidden="true" style="position:relative;width:300px;height:560px;margin:0 auto;border-radius:44px;background:#0F2329;padding:14px;box-shadow:0 50px 90px -40px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.18)">
+  <section style="position:relative;margin:24px var(--margen) 0;padding:var(--e-110) var(--lado-panel);border-radius:32px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#1E4E58 45%,#16323A 100%);color:#fff;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10;pointer-events:none"><IconoOndaBlanca estilo="width:min(560px,100%);height:var(--h-370);opacity:1.0;" /></div>
+    <div style="display:grid;--cols:minmax(0,768fr) minmax(0,400fr);--red:uno-uno;gap:var(--e-80);align-items:center">
+      <div><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#fff;max-width:620px" set:html={t('lo-que-puedes-hacer-desde-la-app')}></h2><p style="margin:22px 0 0;font-size:18px;line-height:1.65;color:#EAF8FB">{t('consultar-y-descargar-todas-las-facturas-ver')}</p></div>
+<div aria-hidden="true" style="position:relative;width:min(300px,100%);height:var(--h-560);margin:0 auto;border-radius:44px;background:#0F2329;padding:14px;box-shadow:0 50px 90px -40px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.18)">
         <div style="height:100%;border-radius:32px;background:#fff;padding:22px 18px;box-sizing:border-box;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center">
             <IsotipoOnda estilo="width:39px;height:35px;flex:none" />
             <span style="width:34px;height:34px;border-radius:50%;background:#EAF3F5"></span>
@@ -250,8 +252,8 @@ const { b } = crearEnlazador(v);
   <SeparadorOnda />
 
   {/* ── Preguntas frecuentes ── */}
-  <section style="display:grid;grid-template-columns:380px 1fr;gap:72px;padding:130px 72px 120px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
-<h2 class="dsp" style="margin:0;font-size:42px;line-height:1.1;letter-spacing:-0.02em;color:#16323A">{t('preguntas-frecuentes')}</h2>
+  <section style="display:grid;--cols:minmax(0,380fr) minmax(0,844fr);--red:uno-uno;gap:var(--e-72);padding:var(--e-130) var(--lado) var(--e-120);background:linear-gradient(180deg,#FFFFFF 0%,#EAF3F5 100%)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-42);line-height:1.1;letter-spacing:-0.02em;color:#16323A">{t('preguntas-frecuentes')}</h2>
     <div><div class="fq" style="padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(22,50,58,.06);margin-bottom:12px"><button type="button" {...b('aria-expanded', `{{fx0}}`)} data-ev-click="ft0" style="width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit">
           <span style="font-size:17.5px;font-weight:600;color:#16323A">{t('puedo-empezar-con-unas-pocas-comunidades')}</span>
           <span aria-hidden="true" {...b('style', `flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;{{fi0}};font-size:18px;transition:transform .3s,background .3s`)}>+</span>
@@ -274,13 +276,13 @@ const { b } = crearEnlazador(v);
   </section>
 
   {/* ── Todos tus suministros, a buen puerto ── */}
-  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
-<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
-<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
-<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('todos-tus-suministros-a-buen-puerto')}</h2>
-<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+  <section class="cierre" style="--alto:560px;border-radius:32px">
+<Foto src={costaDeVigoYBarcelonaAlAtardecer} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%" />
+<div class="cierre-tarjeta" style="--ancho:620px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-40);line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('todos-tus-suministros-a-buen-puerto')}</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:var(--e-28)">
         <button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('revisa-todos-mis-suministros')}</button>
-        <a href="https://wa.me/34600000000" target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.whatsapp} target="_blank" rel="noopener" style="color:#16323A;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('whatsapp')}</a>
       </div>

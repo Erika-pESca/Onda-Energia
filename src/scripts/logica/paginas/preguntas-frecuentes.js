@@ -18,7 +18,7 @@ export default class PaginaPreguntasFrecuentes extends ComponenteBase {
     let shown = 0;
     for (let k = 0; k < 32; k++) { const vis = qq ? X[k].indexOf(qq) >= 0 : T[k] === s.tp; if (vis) shown++;
       const on = s.o === k; v['qd' + k] = vis ? 'display:block' : 'display:none';
-      v['qt' + k] = () => this.setState({ o: this.state.o === k ? -1 : k }); v['qx' + k] = on ? 'true' : 'false'; v['qh' + k] = on ? '300px' : '0px';
+      v['qt' + k] = () => this.setState({ o: this.state.o === k ? -1 : k }); v['qx' + k] = on ? 'true' : 'false'; v['qh' + k] = on ? '520px' : '0px';
       v['qi' + k] = on ? 'background:linear-gradient(135deg,#3EADC7,#26707D);color:#fff;transform:rotate(45deg)' : 'background:#EAF3F5;color:#26707D'; }
     v.fe = shown === 0 ? 'display:block;margin:0 0 20px;font-size:17px;color:#2A4148' : 'display:none';
     Object.assign(v, efectoHero(), efectoPuntos()); Object.assign(v, logicaCookies(this)); Object.assign(v, logicaFormularios(this, {"forms": ["E"], "pre": {}, "home": false, "auto": null})); return v; } }

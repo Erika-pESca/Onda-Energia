@@ -7,6 +7,8 @@
  * estado de la lógica de la página (src/scripts/logica/paginas/grandes-empresas-caes.js).
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { contacto } from '@data/contacto.js';
+import Foto from '@components/comun/Foto.astro';
 import BotonContacto from '@components/comun/BotonContacto.astro';
 import Cabecera from '@components/comun/Cabecera.astro';
 import Cookies from '@components/comun/Cookies.astro';
@@ -32,7 +34,7 @@ const t = crearTraductor(idioma, 'paginas/grandes-empresas-caes');
 const enlace = (id: string) => rutaDe(id, idioma);
 const v = valoresIniciales(Logica, idioma);
 ---
-<BaseLayout pagina="grandes-empresas-caes">
+<BaseLayout pagina="grandes-empresas-caes" descripcion={t('cada-kwh-que-ahorras-con-una-mejora')}>
   <BotonContacto />
 
   <FormularioCaes v={v} />
@@ -42,79 +44,79 @@ const v = valoresIniciales(Logica, idioma);
   <Cookies v={v} />
 
   {/* ── Convierte tu plan de eficiencia en un activo con valor económico ── */}
-  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
-<div class="ph" aria-hidden="true" style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${tecnicaRevisandoMaquinariaEnNave.src}') center / cover no-repeat;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}></div>
+  <section class="hb" data-ev-mousemove="hvmm" data-ev-mouseleave="hvml" style="position:relative;min-height:760px;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%)">
+<div class="ph" aria-hidden="true" style={`position:absolute;inset:-40px -60px;opacity:.42;filter:grayscale(1) contrast(1.05) brightness(1.1)`}><Foto src={tecnicaRevisandoMaquinariaEnNave} alt="" prioridad /></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,50,58,.90) 0%,rgba(30,78,88,.78) 44%,rgba(38,112,125,.32) 100%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>&quot;);opacity:.07;mix-blend-mode:overlay"></div>
 <DefinicionesHero estilo="position:absolute" />
-<div style="position:absolute;inset:0;clip-path:url(#wclip);-webkit-clip-path:url(#wclip)">
-      <div class="ph" role="img" aria-label={t('tecnicos-revisando-una-instalacion')} style={`position:absolute;left:-60px;top:-40px;width:1560px;height:840px;background:url('${tecnicaRevisandoMaquinariaEnNave.src}') center / cover no-repeat`}></div>
+<div class="ola-foto">
+      <div class="ph" role="img" aria-label={t('tecnicos-revisando-una-instalacion')} style={`position:absolute;inset:-40px -60px;`}><Foto src={tecnicaRevisandoMaquinariaEnNave} alt="" prioridad /></div>
     </div>
-<OlasHero estilo="position:absolute;inset:0;width:1440px;height:760px;filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
+<OlasHero estilo="filter:drop-shadow(0 0 10px rgba(127,211,228,.45))" />
 <Cabecera pagina="grandes-empresas-caes" />
-<div style="position:absolute;left:72px;top:190px;width:620px;color:#fff">
+<div class="hero-texto" style="--arriba:190px;--ancho:620px;color:#fff">
 <nav aria-label={t('ruta')} style="font-size:13.5px;margin-bottom:24px"><a href={enlace('inicio')} style="color:#D7EEF2">{t('inicio')}</a><span aria-hidden="true" style="margin:0 8px;opacity:.6">›</span><a href={enlace('grandes-empresas')} style="color:#D7EEF2">{t('grandes-empresas')}</a></nav>
 <p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14.5px;font-weight:600;color:#BFEAF3">
         <IsotipoOnda estilo="width:23px;height:21px;flex:none" />{t('certificados-de-ahorro-energetico-para-grandes-e')}</p>
-<h1 class="dsp" style="margin:22px 0 0;font-size:50px;line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('convierte-tu-plan-de-eficiencia-en-un')}</h1>
+<h1 class="dsp" style="margin:22px 0 0;font-size:var(--f-50);line-height:1.04;letter-spacing:-0.03em;color:#fff">{t('convierte-tu-plan-de-eficiencia-en-un')}</h1>
 <p style="margin:24px 0 0;font-size:18px;line-height:1.62;color:#D7EEF2;max-width:540px">{t('cada-kwh-que-ahorras-con-una-mejora')}</p>
-<div style="display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:24px;margin-top:var(--e-34);flex-wrap:wrap">
         <button type="button" data-ev-click="fmOpenC" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('solicita-una-evaluacion-de-tu-potencial-de')}</button>
-        <a href="tel:+34900000000" style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
+        <a href={contacto.telefono} style="color:#fff;font-weight:600"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">
             <path class="ln" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" style="stroke-width:1.7"></path>
           </svg>{t('habla-con-un-gestor')}</a>
       </div></div>
 </section>
 
   {/* ── El sistema de CAEs, en pocas líneas ── */}
-  <section style="padding:130px 72px 100px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('el-sistema-de-caes-en-pocas-lineas')}</h2>
-<div style="display:grid;grid-template-columns:420px 1fr;gap:56px;margin-top:44px;align-items:center">
-<div><p class="dsp" style="margin:0;font-size:54px;line-height:1;color:#26707D">{t('1-cae-1-kwh')}</p><p style="margin:8px 0 0;font-size:16px;color:#40575F">{t('de-ahorro-de-energia-final')}</p><p style="margin:24px 0 0;font-size:17.5px;line-height:1.65;color:#2A4148">{t('las-comercializadoras-de-energia-y-otras-empresa')}</p></div>
-<div aria-hidden="true" style="position:relative;height:400px;border-radius:28px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#16323A 100%);overflow:hidden">
+  <section style="padding:var(--e-130) var(--lado) var(--e-100)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('el-sistema-de-caes-en-pocas-lineas')}</h2>
+<div style="display:grid;--cols:minmax(0,420fr) minmax(0,812fr);--red:uno-uno;gap:var(--e-56);margin-top:var(--e-44);align-items:center">
+<div><p class="dsp" style="margin:0;font-size:var(--f-54);line-height:1;color:#26707D">{t('1-cae-1-kwh')}</p><p style="margin:8px 0 0;font-size:16px;color:#40575F">{t('de-ahorro-de-energia-final')}</p><p style="margin:24px 0 0;font-size:17.5px;line-height:1.65;color:#2A4148">{t('las-comercializadoras-de-energia-y-otras-empresa')}</p></div>
+<div aria-hidden="true" style="position:relative;height:var(--h-400);border-radius:28px;background:radial-gradient(120% 100% at 100% 0%,#26707D 0%,#16323A 100%);overflow:hidden">
 <svg viewBox="0 0 940 400" style="position:absolute;inset:0;width:100%;height:100%">
           <path d="M140,190 L470,80" style="fill:none;stroke:#7FD3E4;stroke-width:2.5;stroke-dasharray:8 16;animation:dashflow 1.6s linear infinite;opacity:.8"></path>
           <path d="M470,80 L800,190" style="fill:none;stroke:#7FD3E4;stroke-width:2.5;stroke-dasharray:8 16;animation:dashflow 1.6s linear infinite;opacity:.8"></path>
           <path d="M800,190 L470,300" style="fill:none;stroke:#7FD3E4;stroke-width:2.5;stroke-dasharray:8 16;animation:dashflow 1.6s linear infinite;opacity:.8"></path>
           <path d="M470,300 L140,190" style="fill:none;stroke:#7FD3E4;stroke-width:2.5;stroke-dasharray:8 16;animation:dashflow 1.6s linear infinite;opacity:.8"></path>
         </svg>
-<div style="position:absolute;left:14.9%;top:47.5%;transform:translate(-50%,-50%);width:200px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#EB701C"></span><p class="dsp" style="margin:0;font-size:16px">{t('tu-empresa')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('propietario-del-ahorro')}</p></div>
-        <div style="position:absolute;left:50.0%;top:20.0%;transform:translate(-50%,-50%);width:200px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#3EADC7"></span><p class="dsp" style="margin:0;font-size:16px">{t('verificador')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('acreditado-por-enac')}</p></div>
-        <div style="position:absolute;left:85.1%;top:47.5%;transform:translate(-50%,-50%);width:200px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#318B9C"></span><p class="dsp" style="margin:0;font-size:16px">{t('comunidad-autonoma')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('emite-los-certificados')}</p></div>
-        <div style="position:absolute;left:50.0%;top:75.0%;transform:translate(-50%,-50%);width:200px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#26707D"></span><p class="dsp" style="margin:0;font-size:16px">{t('sujeto-obligado-o-delegado')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('compra-caes-para-cumplir')}</p></div>
+<div style="position:absolute;left:14.9%;top:47.5%;transform:translate(-50%,-50%);width:min(200px,100%);padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#EB701C"></span><p class="dsp" style="margin:0;font-size:16px">{t('tu-empresa')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('propietario-del-ahorro')}</p></div>
+        <div style="position:absolute;left:50.0%;top:20.0%;transform:translate(-50%,-50%);width:min(200px,100%);padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#3EADC7"></span><p class="dsp" style="margin:0;font-size:16px">{t('verificador')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('acreditado-por-enac')}</p></div>
+        <div style="position:absolute;left:85.1%;top:47.5%;transform:translate(-50%,-50%);width:min(200px,100%);padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#318B9C"></span><p class="dsp" style="margin:0;font-size:16px">{t('comunidad-autonoma')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('emite-los-certificados')}</p></div>
+        <div style="position:absolute;left:50.0%;top:75.0%;transform:translate(-50%,-50%);width:min(200px,100%);padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center"><span style="display:block;width:12px;height:12px;margin:0 auto 8px;border-radius:50%;background:#26707D"></span><p class="dsp" style="margin:0;font-size:16px">{t('sujeto-obligado-o-delegado')}</p><p style="margin:4px 0 0;font-size:12.5px;color:#D7EEF2">{t('compra-caes-para-cumplir')}</p></div>
       </div>
     </div></section>
 
   {/* ── Actuaciones singulares ── */}
-  <section style="padding:100px 72px;background:linear-gradient(180deg,#EAF3F5,#FFFFFF)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch">
+  <section style="padding:var(--e-100) var(--lado);background:linear-gradient(180deg,#EAF3F5,#FFFFFF)"><div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:24px;align-items:stretch">
 <div class="lift" style="border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#26707D,#16323A);color:#fff">
-        <div style="margin:0;height:260px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url('${intercambiadorDeCalorEnPlanta.src}') center / cover no-repeat`}></div></div>
-        <div style="padding:28px 32px 32px"><h3 class="dsp" style="margin:0;font-size:24px">{t('actuaciones-singulares')}</h3><p style="margin:10px 0 0;font-size:16.5px;line-height:1.6;color:#EAF8FB">{t('mejoras-de-proceso-recuperacion-de-calor-o')}</p></div>
+        <div style="margin:0;height:260px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" aria-hidden="true" style={`width:100%;height:100%;position:relative;`}><Foto src={intercambiadorDeCalorEnPlanta} alt="" /></div></div>
+        <div style="padding:var(--e-28) var(--e-32) var(--e-32)"><h3 class="dsp" style="margin:0;font-size:var(--f-24)">{t('actuaciones-singulares')}</h3><p style="margin:10px 0 0;font-size:16.5px;line-height:1.6;color:#EAF8FB">{t('mejoras-de-proceso-recuperacion-de-calor-o')}</p></div>
       </div>
 <div class="lift" style="border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -34px rgba(22,50,58,.35),0 0 0 1px rgba(22,50,58,.05)">
-        <div style="margin:0;height:260px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" role="img" aria-label="" style={`width:100%;height:100%;background:url('${tecnicaRevisandoCuadrosEnNave.src}') center / cover no-repeat`}></div></div>
-        <div style="padding:28px 32px 32px"><h3 class="dsp" style="margin:0;font-size:24px;color:#16323A">{t('conexion-con-la-auditoria-y-la-iso')}</h3><p style="margin:10px 0 0;font-size:16.5px;line-height:1.6;color:#40575F">{t('tu-auditoria-energetica-obligatoria-o-tu-sistema')}</p></div>
+        <div style="margin:0;height:260px;border-radius:24px 24px 0 0;overflow:hidden"><div class="cimg" aria-hidden="true" style={`width:100%;height:100%;position:relative;`}><Foto src={tecnicaRevisandoCuadrosEnNave} alt="" /></div></div>
+        <div style="padding:var(--e-28) var(--e-32) var(--e-32)"><h3 class="dsp" style="margin:0;font-size:var(--f-24);color:#16323A">{t('conexion-con-la-auditoria-y-la-iso')}</h3><p style="margin:10px 0 0;font-size:16.5px;line-height:1.6;color:#40575F">{t('tu-auditoria-energetica-obligatoria-o-tu-sistema')}</p></div>
       </div>
     </div>
 <p style="margin:26px 0 0;display:inline-block;padding:12px 18px;border-radius:14px;background:#FCEBDF;font-size:16px;color:#3F332B">{t('las-placas-solares-no-generan-caes')}</p></section>
 
   {/* ── Proceso ── */}
-  <section style="padding:110px 72px 40px"><h2 class="dsp" style="margin:0;font-size:44px;line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('proceso')}</h2><div style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px">
-<svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;top:30px;width:100%;height:20px">
+  <section style="padding:var(--e-110) var(--lado) var(--e-40)"><h2 class="dsp" style="margin:0;font-size:var(--f-44);line-height:1.08;letter-spacing:-0.02em;color:#16323A;max-width:860px">{t('proceso')}</h2><div style="position:relative;display:grid;--cols:repeat(4,minmax(0,1fr));--red:dos-uno;gap:24px;margin-top:var(--e-56)">
+<svg class="linea-pasos" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;top:30px;width:100%;height:20px">
         <path class="ln" pathLength="1" d="M20,10 L980,10" stroke="#3EADC7" style="stroke-width:3;stroke-dasharray:1;animation:drawW 6s ease-in-out infinite"></path>
       </svg>
-<div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">1</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">{t('evaluacion-del-potencial')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('medidas-y-ahorro-estimado')}</p></div>
-      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">2</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">{t('preparacion-del-expediente')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('y-de-la-documentacion-tecnica')}</p></div>
-      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">3</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">{t('verificacion')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('por-una-entidad-acreditada')}</p></div>
-      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#EB701C,#B03F0E);color:#fff;font-size:24px;box-shadow:0 0 0 8px #fff">4</span><h3 class="dsp" style="margin:24px 0 0;font-size:21px;color:#16323A">{t('emision-y-venta')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('de-los-caes')}</p></div>
+<div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">1</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#16323A">{t('evaluacion-del-potencial')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('medidas-y-ahorro-estimado')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">2</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#16323A">{t('preparacion-del-expediente')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('y-de-la-documentacion-tecnica')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3EADC7 0%,#318B9C 45%,#26707D 100%);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">3</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#16323A">{t('verificacion')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('por-una-entidad-acreditada')}</p></div>
+      <div style="position:relative"><span class="dsp" style="position:relative;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#EB701C,#B03F0E);color:#fff;font-size:var(--f-24);box-shadow:0 0 0 8px #fff">4</span><h3 class="dsp" style="margin:24px 0 0;font-size:var(--f-21);color:#16323A">{t('emision-y-venta')}</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#40575F">{t('de-los-caes')}</p></div>
     </div>
-<p style="margin:40px 0 0;font-size:16px;line-height:1.6;color:#2A4148;max-width:820px;padding:16px 20px;border-radius:14px;background:#EAF3F5">{t('el-precio-de-los-caes-se-negocia')}</p></section>
+<p style="margin:var(--e-40) 0 0;font-size:16px;line-height:1.6;color:#2A4148;max-width:820px;padding:16px 20px;border-radius:14px;background:#EAF3F5">{t('el-precio-de-los-caes-se-negocia')}</p></section>
 
   {/* ── Que cada kWh ahorrado cuente dos veces ── */}
-  <section style="position:relative;height:560px;margin:24px 24px 0;border-radius:32px;overflow:hidden">
-<img src={`${costaDeVigoYBarcelonaAlAtardecer.src}`} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
-<div style="position:absolute;left:56px;top:50%;transform:translateY(-50%);width:620px;padding:48px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
-<h2 class="dsp" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('que-cada-kwh-ahorrado-cuente-dos-veces')}</h2>
-<div style="display:flex;align-items:center;gap:22px;margin-top:28px">
+  <section class="cierre" style="--alto:560px;border-radius:32px">
+<Foto src={costaDeVigoYBarcelonaAlAtardecer} alt={t('costas-de-vigo-y-barcelona-al-atardecer')} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%" />
+<div class="cierre-tarjeta" style="--ancho:620px;border-radius:26px;box-sizing:border-box;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -30px rgba(22,50,58,.45),inset 0 1px 0 rgba(255,255,255,.9)">
+<h2 class="dsp" style="margin:0;font-size:var(--f-40);line-height:1.08;letter-spacing:-0.02em;color:#16323A">{t('que-cada-kwh-ahorrado-cuente-dos-veces')}</h2>
+<div style="display:flex;align-items:center;gap:22px;margin-top:var(--e-28)">
         <button type="button" data-ev-click="fmOpenC" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('solicita-una-evaluacion-de-tu-potencial-de')}</button>
       </div>
 <p class="dsp" style="margin:26px 0 0;display:flex;align-items:center;gap:12px;font-size:16px;color:#16323A">

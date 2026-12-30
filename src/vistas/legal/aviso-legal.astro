@@ -32,8 +32,8 @@ const v = valoresIniciales(Logica, idioma);
   <Cookies v={v} />
 
   {/* ── Aviso legal ── */}
-  <section style="position:relative;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%);padding:190px 96px 110px;color:#fff"><Cabecera pagina="legal-aviso-legal" />
-<div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10"><IconoOndaBlanca estilo="width:520px;height:344px;opacity:1.0;" /></div>
+  <section style="position:relative;overflow:hidden;background:radial-gradient(90% 120% at 75% 40%,#3E8E9C 0%,#26707D 45%,#1E4E58 100%);padding:var(--e-190) var(--lado) var(--e-110);color:#fff"><Cabecera pagina="legal-aviso-legal" />
+<div aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;opacity:.10"><IconoOndaBlanca estilo="width:min(520px,100%);height:var(--h-344);opacity:1.0;" /></div>
 <p style="margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);font-size:14.5px;font-weight:600;color:#BFEAF3">
       <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px">
         <circle cx="11" cy="11" r="5" style="fill:#FFFFFF;opacity:.24;stroke:none"></circle>
@@ -41,7 +41,7 @@ const v = valoresIniciales(Logica, idioma);
         <path d="M16.2 16.2l4.3 4.3" class="ln" stroke="#BFEAF3" style="stroke-width:1.8"></path>
         <path d="M8 9.2a3.6 3.6 0 013.2-2" class="ln" stroke="#BFEAF3" style="stroke-width:1.8"></path>
       </svg>{t('texto-legal-en-revision')}</p>
-<h1 class="dsp" style="position:relative;margin:22px 0 0;font-size:54px;line-height:1.06">{t('aviso-legal')}</h1></section>
+<h1 class="dsp" style="position:relative;margin:22px 0 0;font-size:var(--f-54);line-height:1.06">{t('aviso-legal')}</h1></section>
 
   <TextoEnRevision />
 

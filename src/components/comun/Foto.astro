@@ -1,0 +1,39 @@
+---
+/**
+ * Foto que rellena su contenedor (como background-size: cover), en WebP y en varios tamaños:
+ * cada pantalla baja solo el que necesita. `prioridad` es para las de la cabecera (se ven al entrar);
+ * el resto se carga al acercarse. El contenedor tiene que llevar position.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt?: string;
+  prioridad?: boolean;
+  /** object-position: '50% 30%'. Admite {{claves}} de la lógica si se pasa en `b`. */
+  posicion?: string;
+  style?: string;
+  class?: string;
+}
+
+const { src, alt = '', prioridad = false, posicion, style = '', class: clase = '' } = Astro.props;
+const anchos = [480, 800, 1200, 1600].filter((ancho) => ancho < src.width);
+const foto = await getImage({
+  src, format: 'webp', quality: prioridad ? 62 : 68, width: Math.min(src.width, 1600), widths: [...anchos, Math.min(src.width, 1920)],
+});
+const estilo = [style, posicion && `object-position:${posicion}`].filter(Boolean).join(';') || undefined;
+---
+<img
+  src={foto.src}
+  srcset={foto.srcSet.attribute}
+  sizes={prioridad ? '100vw' : 'auto, (max-width: 700px) 92vw, 60vw'}
+  alt={alt}
+  width={src.width}
+  height={src.height}
+  class={`foto ${clase}`.trim()}
+  style={estilo}
+  loading={prioridad ? 'eager' : 'lazy'}
+  fetchpriority={prioridad ? 'high' : undefined}
+  decoding="async"
+/>

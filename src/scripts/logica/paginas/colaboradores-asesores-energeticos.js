@@ -14,7 +14,7 @@ export default class PaginaColaboradoresAsesoresEnergeticos extends ComponenteBa
     for (let i = 0; i < 2; i++) { const on = this.state.f === i;
       v['ft' + i] = () => this.setState({ f: this.state.f === i ? -1 : i });
       v['fx' + i] = on ? 'true' : 'false';
-      v['fh' + i] = on ? '260px' : '0px';
+      v['fh' + i] = on ? '520px' : '0px';
       v['fi' + i] = on ? 'background:linear-gradient(135deg,#D9621A 0%,#B03F0E 55%,#8E3209 100%);color:#fff;transform:rotate(45deg)' : 'background:rgba(255,255,255,.14);color:#FFFFFF';
     }
     Object.assign(v, efectoHero()); Object.assign(v, logicaCookies(this)); Object.assign(v, logicaFormularios(this, {"forms": ["E", "K"], "pre": {"K": {"0": "3"}}, "home": false, "auto": null})); return v; } }

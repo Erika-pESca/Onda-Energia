@@ -35,8 +35,8 @@ const v = valoresIniciales(Logica, idioma);
   {/* ── Esta página se la ha llevado la marea ── */}
   <section style="position:relative;min-height:1120px;overflow:hidden;background:radial-gradient(60% 100% at 82% 42%,#3E8E9C 0%,#26707D 38%,#1A3F48 72%,#16323A 100%)">
     <Cabecera pagina="error-404" />
-<div style="position:relative;z-index:2;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center;padding:200px 96px 260px;color:#fff">
-<div><p class="dsp" style="margin:0;font-size:120px;line-height:1;color:rgba(255,255,255,.14)">404</p><h1 class="dsp" style="margin:-20px 0 0;font-size:54px;line-height:1.05">{t('esta-pagina-se-la-ha-llevado-la')}</h1><p style="margin:20px 0 0;font-size:18.5px;line-height:1.62;color:#EAF8FB;max-width:620px">{t('no-encontramos-lo-que-buscas-puede-que')}</p>
+<div style="position:relative;z-index:2;display:grid;--cols:minmax(0,764fr) minmax(0,420fr);--red:uno-uno;gap:var(--e-64);align-items:center;padding:var(--e-200) var(--lado) var(--e-260);color:#fff">
+<div><p class="dsp" style="margin:0;font-size:var(--f-120);line-height:1;color:rgba(255,255,255,.14)">404</p><h1 class="dsp" style="margin:-20px 0 0;font-size:var(--f-54);line-height:1.05">{t('esta-pagina-se-la-ha-llevado-la')}</h1><p style="margin:20px 0 0;font-size:18.5px;line-height:1.62;color:#EAF8FB;max-width:620px">{t('no-encontramos-lo-que-buscas-puede-que')}</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px">
           <a href={enlace('inicio')} style='padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font-weight:600;font-size:15px'>{t('inicio')}</a>
           <a href={enlace('pymes')} style='padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font-weight:600;font-size:15px'>{t('pymes')}</a>
@@ -48,18 +48,18 @@ const v = valoresIniciales(Logica, idioma);
 <div style="margin-top:26px"><button type="button" data-ev-click="fmOpenE" class="b bp" style="cursor:pointer;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:#B03F0E;color:#fff;border:1.5px solid #B03F0E;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;white-space:nowrap">{t('revisa-mi-factura-gratis')}</button></div></div>
 <div></div>
     </div>
-    <div data-ev-mousemove="pvm" data-ev-mouseleave="pvl" style="position:absolute;right:-90px;bottom:330px;width:780px;height:516px;padding:50px;z-index:3;cursor:crosshair"><IlustracionOndaDePuntos estilo="width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(127,211,228,.45))" /></div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:480px;overflow:hidden">
-      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:2160px;height:460px;animation:waveMove 16s linear 0.00s infinite">
+    <div data-ev-mousemove="pvm" data-ev-mouseleave="pvl" style="position:absolute;right:-90px;bottom:330px;width:min(780px,100%);height:var(--h-516);padding:var(--e-50);z-index:3;cursor:crosshair"><IlustracionOndaDePuntos estilo="width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(127,211,228,.45))" /></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:var(--h-480);overflow:hidden">
+      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:max(2160px,150%);height:var(--h-460);animation:waveMove 16s linear 0.00s infinite">
         <path d="M0,100 C-540.0,74 -540.0,74 -360.0,100 C-180.0,126 -180.0,126 0,100 C180.0,74 180.0,74 360.0,100 C540.0,126 540.0,126 720,100 C900.0,74 900.0,74 1080.0,100 C1260.0,126 1260.0,126 1440,100 C1620.0,74 1620.0,74 1800.0,100 C1980.0,126 1980.0,126 2160,100 C2340.0,74 2340.0,74 2520.0,100 C2700.0,126 2700.0,126 2880,100 L2160,200 L0,200 Z" style="fill:#7FD3E4;opacity:0.45"></path>
       </svg>
-      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:2160px;height:380px;animation:waveMove 12s linear -4.00s infinite">
+      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:max(2160px,150%);height:var(--h-380);animation:waveMove 12s linear -4.00s infinite">
         <path d="M0,100 C-540.0,76 -540.0,76 -360.0,100 C-180.0,124 -180.0,124 0,100 C180.0,76 180.0,76 360.0,100 C540.0,124 540.0,124 720,100 C900.0,76 900.0,76 1080.0,100 C1260.0,124 1260.0,124 1440,100 C1620.0,76 1620.0,76 1800.0,100 C1980.0,124 1980.0,124 2160,100 C2340.0,76 2340.0,76 2520.0,100 C2700.0,124 2700.0,124 2880,100 L2160,200 L0,200 Z" style="fill:#3EADC7;opacity:0.7"></path>
       </svg>
-      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:2160px;height:300px;animation:waveMove 9s linear -6.00s infinite">
+      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:max(2160px,150%);height:var(--h-300);animation:waveMove 9s linear -6.00s infinite">
         <path d="M0,100 C-540.0,78 -540.0,78 -360.0,100 C-180.0,122 -180.0,122 0,100 C180.0,78 180.0,78 360.0,100 C540.0,122 540.0,122 720,100 C900.0,78 900.0,78 1080.0,100 C1260.0,122 1260.0,122 1440,100 C1620.0,78 1620.0,78 1800.0,100 C1980.0,122 1980.0,122 2160,100 C2340.0,78 2340.0,78 2520.0,100 C2700.0,122 2700.0,122 2880,100 L2160,200 L0,200 Z" style="fill:#26707D;opacity:0.85"></path>
       </svg>
-      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:2160px;height:200px;animation:waveMove 7s linear -1.17s infinite">
+      <svg viewBox="0 0 2160 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:max(2160px,150%);height:200px;animation:waveMove 7s linear -1.17s infinite">
         <path d="M0,100 C-540.0,82 -540.0,82 -360.0,100 C-180.0,118 -180.0,118 0,100 C180.0,82 180.0,82 360.0,100 C540.0,118 540.0,118 720,100 C900.0,82 900.0,82 1080.0,100 C1260.0,118 1260.0,118 1440,100 C1620.0,82 1620.0,82 1800.0,100 C1980.0,118 1980.0,118 2160,100 C2340.0,82 2340.0,82 2520.0,100 C2700.0,118 2700.0,118 2880,100 L2160,200 L0,200 Z" style="fill:#FFFFFF;opacity:1"></path>
       </svg>
     </div>

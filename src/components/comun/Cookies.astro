@@ -23,30 +23,18 @@ const color = temas[tema];
 const { b } = crearEnlazador(v);
 ---
 <div role="region" aria-label={t('aviso-de-cookies')} data-aviso-cookies {...b('style', `{{ckB}}`)}>
-  <div style={`position:absolute;right:32px;top:112px;z-index:60;width:500px;padding:30px;border-radius:30px;background:#fff;border:1px solid ${color.bordeSuave};box-shadow:0 40px 80px -30px rgba(0,0,0,.5);font-family:Outfit,sans-serif`}>
-    <div style="display:flex;gap:18px;align-items:flex-start">
-      <span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#FCEBDF">
-        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px">
-          <path d="M12 3a9 9 0 109 9 3 3 0 01-3-3 3 3 0 01-3-3 3 3 0 01-3-3z" style="fill:none;stroke:#B03F0E;stroke-width:1.8;stroke-linejoin:round"></path>
-          <circle cx="8.5" cy="10" r="1.1" style="fill:#B03F0E"></circle>
-          <circle cx="11" cy="15" r="1.1" style="fill:#B03F0E"></circle>
-          <circle cx="15.5" cy="13.5" r="1.1" style="fill:#B03F0E"></circle>
-        </svg>
-      </span>
-      <div style="flex:1"><p class="dsp" style={`margin:6px 0 0;font-size:24px;color:${color.tinta}`}>{t('nos-dejas-usar-cookies')}</p><p style={`margin:12px 0 0;font-size:16.5px;line-height:1.6;color:${color.textoSecundario}`}>{t('usamos-cookies-tecnicas-para-que-la-web')} <a href={enlace('legal-cookies')} style={`color:${color.acento};font-weight:700`}>{t('mas-informacion')}</a></p></div>
-    </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
-      <button type="button" data-ev-click="ckReject" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.fondoSuave};color:${color.tinta};border:0`}>{t('rechazar')}</button>
-      <button type="button" data-ev-click="ckAccept" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.acento};color:#fff;border:0`}>{t('aceptar')}</button>
-      <div style="grid-column:span 2;display:grid">
-        <button type="button" data-ev-click="ckOpen" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:#fff;color:${color.acento};border:2px solid ${color.iconoTenue}`}>{t('configurar')}</button>
-      </div>
+  <div class="aviso-cookies">
+    <p><strong>{t('nos-dejas-usar-cookies')}</strong> {t('usamos-cookies-tecnicas-para-que-la-web')} <a href={enlace('legal-cookies')}>{t('mas-informacion')}</a></p>
+    <div class="aviso-cookies-botones">
+      <button type="button" class="configurar" data-ev-click="ckOpen">{t('configurar')}</button>
+      <button type="button" class="rechazar" data-ev-click="ckReject">{t('rechazar')}</button>
+      <button type="button" class="aceptar" data-ev-click="ckAccept">{t('aceptar')}</button>
     </div>
   </div>
 </div>
 <div {...b('style', `{{ckP}}`)}>
-  <div style="position:absolute;inset:0;z-index:70;background:rgba(12,30,35,.55)"></div>
-<div role="dialog" aria-modal="true" aria-label={t('configura-tus-cookies')} {...b('style', `position:absolute;left:50%;top:{{ckTop}};z-index:71;transform:translateX(-50%);width:620px;padding:34px;border-radius:32px;background:#fff;box-shadow:0 60px 120px -50px rgba(0,0,0,.7);font-family:Outfit,sans-serif`)}>
+  <div style="position:fixed;inset:0;z-index:100;background:rgba(12,30,35,.55)"></div>
+<div role="dialog" tabindex="-1" class="ventana" aria-modal="true" aria-label={t('configura-tus-cookies')} {...b('style', `--ancho:620px;padding:var(--e-34);border-radius:32px;background:#fff;box-shadow:0 60px 120px -50px rgba(0,0,0,.7);font-family:Outfit,sans-serif`)}>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
       <div style="display:flex;gap:18px;align-items:flex-start">
         <span style="flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#FCEBDF">
@@ -57,7 +45,7 @@ const { b } = crearEnlazador(v);
             <circle cx="15.5" cy="13.5" r="1.1" style="fill:#B03F0E"></circle>
           </svg>
         </span>
-        <div style="flex:1"><p class="dsp" style={`margin:6px 0 0;font-size:24px;color:${color.tinta}`}>{t('configura-tus-cookies')}</p><p style={`margin:12px 0 0;font-size:16.5px;line-height:1.6;color:${color.textoSecundario}`}>{t('usamos-cookies-tecnicas-para-que-la-web')} <a href={enlace('legal-cookies')} style={`color:${color.acento};font-weight:700`}>{t('mas-informacion')}</a></p></div>
+        <div style="flex:1"><p class="dsp" style={`margin:6px 0 0;font-size:var(--f-24);color:${color.tinta}`}>{t('configura-tus-cookies')}</p><p style={`margin:12px 0 0;font-size:16.5px;line-height:1.6;color:${color.textoSecundario}`}>{t('usamos-cookies-tecnicas-para-que-la-web')} <a href={enlace('legal-cookies')} style={`color:${color.acento};font-weight:700`}>{t('mas-informacion')}</a></p></div>
       </div>
       <button type="button" aria-label={t('cerrar')} data-ev-click="ckClose" style="flex:none;width:40px;height:40px;border-radius:50%;border:0;background:transparent;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px">
           <path d="M6 6l12 12M18 6L6 18" style={`fill:none;stroke:${color.textoSecundario};stroke-width:2;stroke-linecap:round`}></path>
@@ -86,7 +74,7 @@ const { b } = crearEnlazador(v);
         <button type="button" role="switch" aria-label={t('marketing')} {...b('aria-checked', `{{ckMa}}`)} data-ev-click="ckTm" {...b('style', `{{ckMs}}`)}><span {...b('style', `{{ckMk}}`)}></span></button>
       </div>
     </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
+<div style="display:grid;--cols:minmax(0,1fr) minmax(0,1fr);--red:uno-uno;gap:12px;margin-top:22px">
       <button type="button" data-ev-click="ckReject" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.fondoSuave};color:${color.tinta};border:0`}>{t('rechazar')}</button>
       <button type="button" data-ev-click="ckAccept" style={`height:56px;border-radius:999px;cursor:pointer;font:800 17px Sora,sans-serif;background:${color.acento};color:#fff;border:0`}>{t('aceptar')}</button>
       <div style="grid-column:span 2;display:grid">

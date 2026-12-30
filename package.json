@@ -10,6 +10,7 @@
     "prebuild": "node herramientas/i18n/validar.mjs",
     "build": "astro build",
     "postbuild": "node herramientas/i18n/comprobar-sitio.mjs",
+    "build:revision": "node herramientas/revision.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -20,6 +21,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource-variable/sora": "^6.0.1",
     "astro": "^7.3.6"
   },
   "allowScripts": {

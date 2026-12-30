@@ -7,7 +7,7 @@ import { crearTraductor } from '@i18n/traductor.js';
 const idioma = idiomaDeUrl(Astro.url);
 const t = crearTraductor(idioma, 'componentes/captamos-bien');
 ---
-<section style="padding:30px 72px 20px"><div class="lift" style="display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding:36px 44px;border-radius:28px;background:linear-gradient(120deg,#6E2808,#8E3209 60%,#A33A0D);color:#fff">
+<section style="padding:var(--e-30) var(--lado) 20px"><div class="lift" style="display:grid;--cols:auto minmax(0,1fr);--red:auto-auto;gap:var(--e-32);align-items:center;padding:var(--e-36) var(--e-44);border-radius:28px;background:linear-gradient(120deg,#6E2808,#8E3209 60%,#A33A0D);color:#fff">
     <span style="display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)">
       <svg viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px">
         <path d="M12 2.8l8 3.2v6c0 5-3.5 8-8 9.2z" style="fill:#FFFFFF;opacity:.24;stroke:none"></path>
@@ -15,5 +15,5 @@ const t = crearTraductor(idioma, 'componentes/captamos-bien');
         <path d="M8.6 12.2l2.4 2.4 4.6-5" class="ln" stroke="#fff" style="stroke-width:1.8"></path>
       </svg>
     </span>
-    <div><h2 class="dsp" style="margin:0;font-size:28px">{t('captamos-bien-sin-molestar')}</h2><p style="margin:10px 0 0;font-size:17px;line-height:1.6;color:#EAF8FB">{t('en-onda-no-hacemos-llamadas-comerciales-que')}</p></div>
+    <div><h2 class="dsp" style="margin:0;font-size:var(--f-28)">{t('captamos-bien-sin-molestar')}</h2><p style="margin:10px 0 0;font-size:17px;line-height:1.6;color:#EAF8FB">{t('en-onda-no-hacemos-llamadas-comerciales-que')}</p></div>
   </div></section>
